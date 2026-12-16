@@ -11,8 +11,8 @@ export const SITE = {
   street: '3 bis rue Magnier Bedu',
   postalCode: '95410',
   city: 'Groslay',
-  hours: ['Du lundi au vendredi', '9 h – 12 h 30 et 14 h – 17 h'],
-  openingHours: ['Mo-Fr 09:00-12:30', 'Mo-Fr 14:00-17:00'],
+  hours: ['Du lundi au vendredi', '9 h – 12 h 30 et 14 h – 17 h 30'],
+  openingHours: ['Mo-Fr 09:00-12:30', 'Mo-Fr 14:00-17:30'],
 };
 
 /** Tracés SVG (24×24, trait) utilisés par le composant Icon. */
