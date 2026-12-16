@@ -20,7 +20,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (clean(f.website)) return json({ ok: true });
 
   const prenom = clean(f.prenom, 80), nom = clean(f.nom, 80), tel = clean(f.tel, 30);
-  if (!prenom || !nom || !PHONE.test(tel)) return json({ ok: false, error: 'Coordonnées incomplètes.' }, 422);
+  const email = clean(f.email, 160);
+  if (!prenom || !nom || !PHONE.test(tel) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: 'Coordonnées incomplètes.' }, 422);
   if (f.consentement !== true) return json({ ok: false, error: 'Consentement requis.' }, 422);
 
   try {
@@ -29,7 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
       prenom,
       nom,
       telephone: tel,
-      email: clean(f.email, 160) || null,
+      email,
       code_postal: clean(f.cp, 5),
       commune: clean(f.commune, 120),
       travaux: Array.isArray(f.travaux) ? f.travaux.map((v) => clean(v, 40)) : [],

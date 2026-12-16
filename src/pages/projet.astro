@@ -101,6 +101,8 @@ a{color:inherit}
 .stepper{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px}
 .stepper button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font:600 20px Inter,sans-serif;cursor:pointer;color:var(--blue)}
 .stepper output{min-width:110px;text-align:center;font-weight:600}
+.opt-l{font:500 13px Inter,sans-serif;font-style:normal;color:var(--mute)}
+h3.sep{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--soft);margin-top:18px;cursor:pointer}
 .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
 .consent.bad{color:#B42318}
@@ -238,12 +240,13 @@ const F = {travaux: [], prio: [], creneau: [], personnes: 2};
   } catch (_) {}
 }
 const STEPS = [
-  {t:'Vos travaux', lb:'Travaux'}, {t:'Vos priorités', lb:'Priorités'}, {t:'Votre logement', lb:'Logement'}, {t:'Votre foyer', lb:'Foyer', opt:true}, {t:'Vos coordonnées', lb:'Contact'}
+  {t:'Vos travaux', lb:'Travaux'}, {t:'Votre logement', lb:'Logement'}, {t:'Vos coordonnées', lb:'Contact'}
 ];
+const LAST = STEPS.length - 1;
 let cur = 0, dir = 1;
-/* Depuis le résultat du simulateur (« Être contacté par un conseiller ») : on va directement aux coordonnées */
-const DIRECT = new URLSearchParams(location.search).get('etape') === 'contact' && !!F.sim;
-if (DIRECT) cur = 4;
+/* Le visiteur a fait une simulation : il arrive directement sur ses coordonnées, ses réponses sont reprises */
+const DIRECT = !!F.sim;
+if (DIRECT) cur = LAST;
 const CAT = [['tm','Très modestes'],['m','Modestes'],['i','Intermédiaires'],['s','Supérieurs']];
 function tile(id, val, label, ic, sub, on, radio){
   return `<button type="button" class="tile${radio ? ' radio' : ''}" data-f="${id}" data-v="${val}" aria-pressed="${on}"><span class="ti">${I(IC[ic])}</span><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ck">${I(IC.chk)}</span></button>`;
@@ -263,32 +266,28 @@ function simBox(){
     <button type="button" class="sbe" id="sbe">Compléter mon projet (facultatif)</button></div>`;
 }
 function body(){
-  if (cur === 0) return `<span class="num">Étape 1 sur 5</span><h2>Quels travaux envisagez-vous ?${RQ}</h2><p class="hint">Plusieurs choix possibles. Vous hésitez encore ? Un conseiller vous aide à choisir.</p>
+  if (cur === 0) return `<span class="num">Étape 1 sur 3</span><h2>Quels travaux envisagez-vous ?${RQ}</h2><p class="hint">Plusieurs choix possibles. Vous hésitez encore ? Un conseiller vous aide à choisir.</p>
     ${F.sim ? `<div class="from">${I(IC.calc)}Nous avons repris les réponses de votre simulation. Vous pouvez les compléter.</div>` : ''}
     ${FAM.map(([t, ids]) => `<h4 class="fam">${t}</h4><div class="tiles">${ids.map(v => { const x = v === 'nsp' ? NSP : TRAV.find(y => y[0] === v); return tile('travaux', x[0], x[1], x[2], x[3], F.travaux.includes(v)); }).join('')}</div>`).join('')}
+    <h3>Quand souhaitez-vous réaliser vos travaux ? <em class="opt-l">(facultatif)</em></h3>${chips('delai', DELAI)}
     <div class="fd full" style="margin-top:20px"><label for="pr">Dites-nous en plus <em>(facultatif)</em></label><textarea id="pr" placeholder="Par exemple : ma chaudière a 20 ans, les chambres à l'étage sont froides…">${esc(F.precisions || '')}</textarea></div>`;
-  if (cur === 1) return `<span class="num">Étape 2 sur 5</span><h2>Qu'attendez-vous de vos travaux ?</h2><p class="hint">Vos priorités guident nos conseils. Plusieurs choix possibles.</p>
-    ${chips('prio', PRIO, true)}<h3>Quand souhaitez-vous réaliser vos travaux ?${RQ}</h3>${chips('delai', DELAI)}`;
-  if (cur === 2) return `<span class="num">Étape 3 sur 5</span><h2>Parlez-nous de votre logement.</h2><p class="hint">Quelques repères suffisent : le conseiller affinera avec vous.</p><h3 style="margin-top:0">Type de logement${RQ}</h3>
+  if (cur === 1) return `<span class="num">Étape 2 sur 3</span><h2>Parlez-nous de votre logement.</h2><p class="hint">Quelques repères suffisent : le conseiller affinera avec vous.</p><h3 style="margin-top:0">Type de logement${RQ}</h3>
     <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${tile('logement','maison','Une maison','maison','',F.logement === 'maison',1)}${tile('logement','appart','Un appartement','appart','',F.logement === 'appart',1)}</div>
     <h3>Vous êtes</h3>${chips('statut', STATUT)}
     <h3>Votre logement a été construit il y a</h3>${chips('age', AGE)}
     <div class="fields" style="margin-top:22px"><div class="fd"><label for="sf">Surface habitable <em>(environ)</em></label><div class="unit"><input id="sf" type="number" inputmode="numeric" min="10" max="1000" value="${esc(F.surface || '')}" placeholder="100"><span>m²</span></div></div></div>
     <h3>Votre chauffage actuel</h3>${chips('chauffage', CHAUF)}
-    <h3>Votre étiquette énergie (DPE), si vous la connaissez</h3><div class="dpe">${DPE.map(([v,c]) => `<button type="button" class="chip" style="background:${c}" data-f="dpe" data-v="${v}" aria-pressed="${F.dpe === v}">${v}</button>`).join('')}<button type="button" class="chip nsp" data-f="dpe" data-v="nsp" aria-pressed="${F.dpe === 'nsp'}">Je ne sais pas</button></div>`;
-  if (cur === 3) return `<span class="num">Étape 4 sur 5 · facultative</span><h2>Votre foyer</h2><p class="hint">Ces informations permettent au conseiller de préparer les aides auxquelles vous avez droit (Prime énergie et son Coup de pouce).</p>
+    <h3 class="sep">Votre foyer <em class="opt-l">(facultatif)</em></h3><p class="hint" style="margin-top:-6px">Pour préparer les aides auxquelles vous avez droit (Prime énergie et son Coup de pouce).</p>
     <div class="fields"><div class="fd"><label>Personnes dans le foyer</label><div class="stepper"><button type="button" data-p="-1" aria-label="Une personne de moins">−</button><output id="pp">${F.personnes} personne${F.personnes > 1 ? 's' : ''}</output><button type="button" data-p="1" aria-label="Une personne de plus">+</button></div></div>
     </div>
-    <h3>Vos revenus${F.sim && F.cat ? ' <em class="fsim">repris de votre simulation</em>' : ''}</h3>${chips('cat', CAT)}
-    <div class="fields" style="margin-top:22px"><div class="fd"><label for="rf">Revenu fiscal de référence <em>(facultatif)</em></label><div class="unit"><input id="rf" type="number" inputmode="numeric" value="${esc(F.rfr || '')}" placeholder="30000"><span>€</span></div></div></div>
-    <div class="info">${I(IC.info)}<span>Le revenu fiscal de référence figure en haut de votre dernier avis d'impôt. Il sert uniquement à calculer vos aides.</span></div>`;
-  return `<span class="num">${DIRECT ? 'Dernière étape' : 'Étape 5 sur 5'}</span><h2>Où pouvons-nous vous joindre ?</h2><p class="hint">Un conseiller Pyramide Énergie vous rappelle pour faire le point sur votre projet${F.sim ? ' et confirmer vos aides' : ''}.</p>
+    <h3>Vos revenus${F.sim && F.cat ? ' <em class="fsim">repris de votre simulation</em>' : ''}</h3>${chips('cat', CAT)}`;
+  return `<span class="num">${DIRECT ? 'Dernière étape' : 'Étape 3 sur 3'}</span><h2>Où pouvons-nous vous joindre ?</h2><p class="hint">Un conseiller Pyramide Énergie vous rappelle pour faire le point sur votre projet${F.sim ? ' et confirmer vos aides' : ''}.</p>
     ${F.sim ? simBox() : ''}
     <div class="fields">
       <div class="fd"><label for="cp1">Prénom${RQ}</label><input id="cp1" autocomplete="given-name" value="${esc(F.prenom || '')}"><span class="err">Indiquez votre prénom.</span></div>
       <div class="fd"><label for="cp2">Nom${RQ}</label><input id="cp2" autocomplete="family-name" value="${esc(F.nom || '')}"><span class="err">Indiquez votre nom.</span></div>
       <div class="fd"><label for="cp3">Téléphone${RQ}</label><input id="cp3" type="tel" autocomplete="tel" inputmode="tel" value="${esc(F.tel || '')}" placeholder="06 12 34 56 78"><span class="err">Indiquez un numéro de téléphone valide.</span></div>
-      <div class="fd"><label for="cp4">E-mail <em>(facultatif)</em></label><input id="cp4" type="email" autocomplete="email" value="${esc(F.email || '')}"><span class="err">Cette adresse e-mail semble incomplète.</span></div>
+      <div class="fd"><label for="cp4">E-mail${RQ}</label><input id="cp4" type="email" autocomplete="email" inputmode="email" value="${esc(F.email || '')}" placeholder="vous@exemple.fr"><span class="err">Indiquez une adresse e-mail valide.</span></div>
       <div class="fd"><label for="cp5">Code postal${RQ}</label><input id="cp5" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(F.cp || '')}" placeholder="95400"><span class="err">Indiquez un code postal à 5 chiffres.</span></div>
       <div class="fd"><label for="cp6">Commune</label><input id="cp6" autocomplete="address-level2" value="${esc(F.commune || '')}" placeholder="Saisissez d'abord le code postal"><select id="cp6s" hidden aria-label="Choisissez votre commune"></select></div>
     </div>
@@ -299,15 +298,14 @@ function body(){
 }
 function valid(){
   if (cur === 0) return F.travaux.length > 0;
-  if (cur === 1) return !!F.delai;
-  if (cur === 2) return !!F.logement;
+  if (cur === 1) return !!F.logement;
   return true;
 }
 function render(){
   const c = $('card');
-  if (cur === 5) return done();
-  c.innerHTML = `<div class="bar"><i style="width:${(cur + (cur ? .5 : .15)) / 5 * 100}%"></i></div><div class="st${dir < 0 ? ' rev' : ''}">${body()}</div>
-    ${cur !== 3 ? '<p class="reqn"><span class="req">*</span> obligatoire</p>' : ''}<div class="nav"><button class="back" type="button" id="bk" ${cur ? '' : 'hidden'}>${I(IC.back)}Retour</button>${cur === 3 ? '<button class="skip" type="button" id="sk">Passer cette étape</button>' : ''}<button class="btn ${cur === 4 ? 'b-blue' : 'b-green'}" type="button" id="nx" ${valid() ? '' : 'disabled'}>${cur === 4 ? 'Envoyer ma fiche projet' : 'Continuer'}</button></div>`;
+  if (cur > LAST) return done();
+  c.innerHTML = `<div class="bar"><i style="width:${(cur + (cur ? .5 : .15)) / STEPS.length * 100}%"></i></div><div class="st${dir < 0 ? ' rev' : ''}">${body()}</div>
+    <p class="reqn"><span class="req">*</span> obligatoire</p><div class="nav"><button class="back" type="button" id="bk" ${cur ? '' : 'hidden'}>${I(IC.back)}Retour</button><button class="btn ${cur === LAST ? 'b-blue' : 'b-green'}" type="button" id="nx" ${valid() ? '' : 'disabled'}>${cur === LAST ? 'Envoyer ma demande' : 'Continuer'}</button></div>`;
   $('stl').innerHTML = STEPS.map((s, i) => `<li class="${i === cur ? 'cur' : i < cur ? 'done' : ''}"><button type="button" data-go="${i}" ${i < cur ? '' : 'tabindex="-1"'}><i>${i < cur ? I(IC.chk) : i + 1}</i><span class="lb">${s.t}</span>${s.opt ? '<span class="opt">facultatif</span>' : ''}</button></li>`).join('');
   live();
   bind();
@@ -316,11 +314,11 @@ function live(){
   const j = (...x) => x.filter(Boolean).join(' · ');
   const rows = [
     [0, 'Travaux', F.travaux.map(v => v === 'nsp' ? 'À définir' : L(TRAV, v)).join(', ') + (F.precisions ? ' · « ' + F.precisions.slice(0, 60) + (F.precisions.length > 60 ? '…' : '') + ' »' : '')],
-    [1, 'Priorités', j(F.prio.map(v => L(PRIO, v)).join(', '), F.delai && L(DELAI, F.delai))],
-    [2, 'Logement', j(F.logement && (F.logement === 'maison' ? 'Maison' : 'Appartement'), F.statut && L(STATUT, F.statut), F.age && F.age !== 'nsp' && L(AGE, F.age), F.surface && F.surface + ' m²')],
-    [2, 'Énergie', j(F.chauffage && L(CHAUF, F.chauffage), F.dpe && F.dpe !== 'nsp' && 'DPE ' + F.dpe)],
-    [3, 'Foyer', cur > 3 || F.rfr || F.cat ? j(F.personnes + ' pers.', F.cat && 'revenus ' + L(CAT, F.cat).toLowerCase(), F.rfr && 'RFR ' + Number(F.rfr).toLocaleString('fr-FR') + ' €') : ''],
-    [4, 'Contact', j([F.prenom, F.nom].filter(Boolean).join(' '), F.tel, [F.cp, F.commune].filter(Boolean).join(' '), F.creneau.length && 'rappel ' + F.creneau.map(v => L(CRE, v).toLowerCase()).join(', '))],
+    [0, 'Délai', F.delai && L(DELAI, F.delai)],
+    [1, 'Logement', j(F.logement && (F.logement === 'maison' ? 'Maison' : 'Appartement'), F.statut && L(STATUT, F.statut), F.age && F.age !== 'nsp' && L(AGE, F.age), F.surface && F.surface + ' m²')],
+    [1, 'Chauffage', F.chauffage && L(CHAUF, F.chauffage)],
+    [1, 'Foyer', cur > 1 || F.cat ? j(F.personnes + ' pers.', F.cat && 'revenus ' + L(CAT, F.cat).toLowerCase()) : ''],
+    [2, 'Contact', j([F.prenom, F.nom].filter(Boolean).join(' '), F.tel, F.email, [F.cp, F.commune].filter(Boolean).join(' '), F.creneau.length && 'rappel ' + F.creneau.map(v => L(CRE, v).toLowerCase()).join(', '))],
   ].filter(r => r[2]);
   $('live').innerHTML = rows.length ? `<dl>${rows.map(([st, t, v]) => `<div class="${st < cur ? 'go' : ''}" ${st < cur ? `data-go="${st}" role="button" tabindex="0" title="Modifier"` : ''}><dt>${t}</dt><dd title="${esc(v)}">${esc(v)}</dd>${st < cur ? '<i aria-hidden="true">✎</i>' : ''}</div>`).join('')}</dl>` : '<p class="none">Vos choix apparaîtront ici au fil des étapes.</p>';
   $('live').querySelectorAll('[data-go]').forEach(r => r.addEventListener('click', () => { readFields(); dir = -1; cur = +r.dataset.go; render(); top(); }));
@@ -328,9 +326,8 @@ function live(){
 function readFields(){
   const v = id => ($(id) || {}).value;
   if (cur === 0) F.precisions = v('pr') || '';
-  if (cur === 2) F.surface = v('sf') ? +v('sf') : '';
-  if (cur === 3) F.rfr = v('rf') ? +v('rf') : '';
-  if (cur === 4) Object.assign(F, {prenom: v('cp1').trim(), nom: v('cp2').trim(), tel: v('cp3').trim(), email: v('cp4').trim(), cp: v('cp5').trim(), commune: v('cp6').trim(), ok: $('ok').checked});
+  if (cur === 1) F.surface = v('sf') ? +v('sf') : '';
+  if (cur === LAST) Object.assign(F, {prenom: v('cp1').trim(), nom: v('cp2').trim(), tel: v('cp3').trim(), email: v('cp4').trim(), cp: v('cp5').trim(), commune: v('cp6').trim(), ok: $('ok').checked});
 }
 function bind(){
   const c = $('card');
@@ -370,7 +367,6 @@ function bind(){
   $('ok') && $('ok').addEventListener('change', e => { if (e.target.checked) { $('cs').classList.remove('bad'); $('cerr').hidden = true; } });
   $('sbe') && $('sbe').addEventListener('click', () => { readFields(); dir = -1; cur = 0; render(); top(); });
   $('bk') && $('bk').addEventListener('click', () => { readFields(); dir = -1; cur--; render(); top(); });
-  $('sk') && $('sk').addEventListener('click', () => { F.rfr = ''; dir = 1; cur++; render(); top(); });
   $('stl').querySelectorAll('li.done button').forEach(b => b.addEventListener('click', () => { readFields(); dir = -1; cur = +b.dataset.go; render(); top(); }));
   c.querySelectorAll('input[type=text], input:not([type]), input[type=tel], input[type=number], textarea').forEach(x => x.addEventListener('input', () => { readFields(); live(); }));
 }
@@ -379,10 +375,10 @@ async function communes(){ if (!CMN) { const t = await (await fetch('/communes.c
 function top(){ const r = $('app').getBoundingClientRect(); if (r.top < 0) scrollTo({top: scrollY + r.top - 90, behavior: 'smooth'}); }
 function next(){
   readFields();
-  if (cur === 4) {
+  if (cur === LAST) {
     const bad = [];
     const mark = (id, ok) => { const fd = $(id).closest('.fd'); fd.classList.toggle('bad', !ok); if (!ok) bad.push(id); };
-    mark('cp1', !!F.prenom); mark('cp2', !!F.nom); mark('cp3', F.tel.replace(/\D/g, '').length >= 10); mark('cp4', !F.email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email)); mark('cp5', /^\d{5}$/.test(F.cp));
+    mark('cp1', !!F.prenom); mark('cp2', !!F.nom); mark('cp3', F.tel.replace(/\D/g, '').length >= 10); mark('cp4', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email)); mark('cp5', /^\d{5}$/.test(F.cp));
     $('cs').classList.toggle('bad', !F.ok); $('cerr').hidden = F.ok;
     if (bad.length) { $(bad[0]).focus(); return; }
     if (!F.ok) { $('ok').focus(); return; }
@@ -409,13 +405,13 @@ async function send(){
     ok = r.ok;
   } catch (_) {}
   if (!ok) {
-    b.disabled = false; b.textContent = 'Envoyer ma fiche projet';
+    b.disabled = false; b.textContent = 'Envoyer ma demande';
     let e = document.getElementById('senderr');
     if (!e) { e = document.createElement('p'); e.id = 'senderr'; e.className = 'cerr'; e.setAttribute('role', 'alert'); b.closest('.nav').before(e); }
     e.innerHTML = 'L\'envoi n\'a pas abouti. Réessayez dans un instant, ou appelez-nous au <a href="tel:+33188812100">01 88 81 21 00</a>.';
     return;
   }
-  saved = fi; cur = 5; render();
+  saved = fi; cur = LAST + 1; render();
   try { sessionStorage.removeItem('pe_sim'); } catch (_) {}
   top();
 }
