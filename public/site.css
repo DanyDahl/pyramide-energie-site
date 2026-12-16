@@ -312,24 +312,24 @@ details.mj>*:not(summary){margin-top:6px!important}
 /* coin vert décoratif : masqué sur mobile et tablette, il recouvrait le bouton du menu */
 @media(max-width:1100px){.tri{display:none!important}}
 
-/* ---------- bouton « Estimer mes aides » dans l'en-tête mobile / tablette ---------- */
+/* ---------- en-tête : logo agrandi + bouton « Estimer mes aides » (toujours sur une ligne) ---------- */
+header.top.px .logo img{height:56px}
 .hest{display:none}
+.hest .hest-s{display:none}
 @media(max-width:1100px){
-  .hest{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:var(--green);color:#16200A;font:600 14.5px/1.1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+  header.top.px .logo img{height:50px}
+  .hest{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:var(--green);color:#16200A;font:600 14.5px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
   .hest svg{width:18px;height:18px;flex:none}
-  .hest .sbr{display:none}
 }
 @media(max-width:560px){
-  header.top.px .wrap{gap:8px}
-  header.top.px .logo img{height:34px}
+  header.top.px .wrap{gap:8px;padding-left:16px;padding-right:16px}
+  header.top.px .logo img{height:42px}
   .hcta{gap:6px}
   .htel,.burger{width:42px;height:42px}
-  .hest{height:42px;padding:0 12px 0 10px;font-size:13.5px}
+  .hest{height:42px;padding:0 14px 0 11px;font-size:14px;gap:6px}
+  .hest svg{width:17px;height:17px}
 }
-@media(max-width:420px){
-  header.top.px .logo img{height:30px}
-  .hest{padding:0 11px 0 9px;font-size:12.5px;line-height:1.12;text-align:left}
-  .hest .sbr{display:inline}
-  .hest svg{width:16px;height:16px}
-}
-@media(max-width:350px){.hest svg{display:none}}
+@media(max-width:470px){.hest .hest-l{display:none}.hest .hest-s{display:inline}.hest{padding:0 13px 0 11px}}
+@media(max-width:420px){header.top.px .logo img{height:40px}}
+@media(max-width:374px){header.top.px .logo img{height:36px}.hcta{gap:5px}}
+@media(max-width:340px){header.top.px .logo img{height:32px}.htel{display:none!important}}
