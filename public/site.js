@@ -226,4 +226,41 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 // Contenus rendus plus tard (simulateur, schémas)
 const main = $('main');
 if (main) new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) { pcards(main); norm(main); cards(main); mjust(main); } }).observe(main, {childList: true, subtree: true});
+
+/* ---------------- Opportunité pompe à chaleur air/eau ----------------
+   Encart discret, seulement sur les pages où il prolonge naturellement la visite,
+   après que le visiteur a lu une partie de la page. Une fois par session ; fermé = 14 jours sans le revoir. */
+(() => {
+  const P = location.pathname.replace(/\/$/, '') || '/';
+  const MSG = {
+    def: ['Le bon moment pour la pompe à chaleur', 'Depuis le 11 décembre 2026, la prime pour remplacer une chaudière gaz ou fioul est renforcée : votre pompe à chaleur air/eau peut être financée jusqu\'à 100 %, selon vos revenus.'],
+    aa: ['Vous chauffez avec une chaudière ?', 'Pour remplacer une chaudière gaz ou fioul, la pompe à chaleur air/eau bénéficie d\'une prime renforcée depuis le 11 décembre 2026 : jusqu\'à 100 % financée, selon vos revenus.'],
+    mpr: ['La pompe à chaleur reste très aidée', 'MaPrimeRénov\' ne la finance plus seule, mais la prime énergie a été renforcée : votre pompe à chaleur air/eau peut être financée jusqu\'à 100 %, selon vos revenus.'],
+    cet: ['Et si vous changiez aussi de chauffage ?', 'Une pompe à chaleur air/eau chauffe la maison et produit l\'eau chaude. Depuis le 11 décembre 2026, elle peut être financée jusqu\'à 100 %, selon vos revenus.'],
+  };
+  const PAGES = {'/': 'def', '/chauffage': 'def', '/financements': 'def', '/financement-prime-energie': 'def', '/financement-eco-ptz': 'def', '/financement-autres-aides': 'def',
+    '/financement-maprimerenov': 'mpr', '/pompe-a-chaleur-air-air': 'aa', '/chauffe-eau-thermodynamique': 'cet',
+    '/flash-renovation': 'def', '/flash-pac-2027-cee': 'def', '/flash-pac-agreees': 'def', '/flash-offre-integree-pac': 'def', '/flash-categories-cee': 'def', '/qui-sommes-nous': 'def'};
+  const k = PAGES[P]; if (!k) return;
+  let st = {}; try { st = {s: sessionStorage.getItem('pe_opp'), l: +localStorage.getItem('pe_opp_x') || 0}; } catch (_) {}
+  if (st.s || Date.now() - (st.l || 0) < 14 * 864e5) return;
+  const [t, m] = MSG[k];
+  const show = () => {
+    if (document.querySelector('.opp') || document.documentElement.style.overflow === 'hidden') return;
+    try { sessionStorage.setItem('pe_opp', '1'); } catch (_) {}
+    const el = document.createElement('aside'); el.className = 'opp'; el.setAttribute('aria-label', 'Information sur les aides');
+    el.innerHTML = `<span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3.2"/><path d="M15 10h3M15 14h3"/></svg></span>
+      <div><b>${t}</b><p class="ol">${m}</p><p class="os">Pompe à chaleur air/eau : jusqu'à 100 % financée selon vos revenus, depuis le 11 décembre 2026.</p><a href="/simulateur?produit=pac-air-eau">Vérifier mon éligibilité <span aria-hidden="true">→</span></a><small>Sous conditions · estimation en 2 minutes</small></div>
+      <button type="button" class="ox" aria-label="Fermer">×</button>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    el.querySelector('.ox').addEventListener('click', () => { el.classList.remove('on'); setTimeout(() => el.remove(), 500); try { localStorage.setItem('pe_opp_x', String(Date.now())); } catch (_) {} });
+  };
+  /* déclenchement : le visiteur a lu une bonne partie de la page (ou y est resté 40 s) */
+  const seuil = P === '/' ? .45 : .35;
+  const onS = () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0 && scrollY / h >= seuil) { off(); show(); } };
+  const tmr = setTimeout(() => { off(); show(); }, 40000);
+  const off = () => { removeEventListener('scroll', onS); clearTimeout(tmr); };
+  addEventListener('scroll', onS, {passive: true});
+})();
 })();

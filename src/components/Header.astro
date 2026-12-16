@@ -29,7 +29,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
                 <a class="ml all" href={more.href}><span class="mi"><Icon name="grid" /></span><span><b>{more.title}</b></span></a>
               )}
               {items.map((l) => (
-                <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+                <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}{l.tag && <em class="tagn">{l.tag}</em>}</b><small>{l.sub}</small></span></a>
               ))}
             </div>
           ))}
@@ -45,7 +45,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
         <button class="lk" type="button" aria-expanded="false" aria-current={current('fin')}>Aides &amp; Primes<Icon name="cv" class="cv" /></button>
         <div class="mega fin">
           {FINANCEMENTS.map((l) => (
-            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}{l.tag && <em class="tagn">{l.tag}</em>}</b><small>{l.sub}</small></span></a>
           ))}
         </div>
       </div>
@@ -54,7 +54,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
         <button class="lk" type="button" aria-expanded="false" aria-current={current('ab')}>À propos<Icon name="cv" class="cv" /></button>
         <div class="mega ab">
           {ABOUT.map((l) => (
-            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}{l.tag && <em class="tagn">{l.tag}</em>}</b><small>{l.sub}</small></span></a>
           ))}
         </div>
       </div>
@@ -87,7 +87,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
             <>
               <p class="h6">{group}</p>
               {more && <a href={more.href}><span class="mi"><Icon name="grid" /></span>{more.title}</a>}
-              {items.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}</a>)}
+              {items.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}{l.tag && <em class="tagn">{l.tag}</em>}</a>)}
             </>
           ))}
         </div>

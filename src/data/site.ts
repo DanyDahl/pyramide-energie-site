@@ -46,7 +46,7 @@ export const ICONS: Record<string, string> = {
   "brush": "<path d=\"M14 4l6 6-8 8H6v-6z\"/><path d=\"M4 20l2-2\"/>"
 };
 
-export type Link = { href: string; icon: string; title: string; sub: string };
+export type Link = { href: string; icon: string; title: string; sub: string; tag?: string };
 
 /** Menu « Rénovation énergétique ». */
 export const SOLUTIONS: { group: string; items: Link[]; more: { href: string; title: string } | null }[] = [
@@ -57,7 +57,8 @@ export const SOLUTIONS: { group: string; items: Link[]; more: { href: string; ti
         "href": "/pompe-a-chaleur-air-eau",
         "icon": "pac",
         "title": "Pompe à chaleur air/eau",
-        "sub": "Remplace votre chaudière"
+        "sub": "Remplace votre chaudière",
+        "tag": "Aides renforcées"
       },
       {
         "href": "/pompe-a-chaleur-air-air",
