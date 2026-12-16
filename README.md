@@ -56,3 +56,10 @@ Chaque modification poussée sur la branche `main` est mise en ligne automatique
 2. Découpage des styles et scripts propres à chaque page en composants réutilisables.
 3. Flashs en Markdown (collection de contenu Astro).
 4. Alerte e-mail à chaque nouvelle demande, puis Espace Pyramide (suivi client).
+
+## Performance et référencement (16/12/2026)
+- **Images** : toutes en WebP (`scripts/optimize_images.py` convertit les nouveaux .jpg déposés dans `public/`). L'image de partage `og-pyramide-energie.jpg` reste en JPEG.
+- **Film de l'accueil** : seuls l'ouverture et le premier plan se chargent à l'arrivée ; le reste du film se charge dès que le visiteur fait défiler.
+- **Polices** : Inter et Poppins hébergées dans `public/fonts` (plus de Google Fonts).
+- **Contenu pré-rendu** : le texte des pages produits (titre h1, chapitres, cartes) est inséré dans le HTML statique depuis `src/prerender/`. Après une modification de `window.DATA` ou des textes d'une page produit, relancer `scripts/prerender.py` (mode d'emploi en tête du fichier).
+- **Cache** : `npm run build` ajoute des en-têtes de cache (`scripts/headers.mjs`) : polices 1 an, images 1 semaine, CSS/JS 1 heure.

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pre } from '../lib/prerender';
 import EndBand from '../components/EndBand.astro';
 
 const schema = [
@@ -117,7 +118,7 @@ const schema = [
   }
 ];
 ---
-<Base title={"Solutions de chauffage : pompe à chaleur, chauffe-eau thermodynamique | Pyramide Énergie"} description={"Pompe à chaleur air/eau, pompe à chaleur air/air, chauffe-eau thermodynamique : comparez nos solutions de chauffage, leurs avantages et les aides (Prime énergie CEE et Coup de pouce Chauffage)."} section="sol" schema={schema} tri>
+<Base title={"Chauffage : pompe à chaleur et chauffe-eau | Pyramide Énergie"} description={"Pompe à chaleur air/eau, air/air ou chauffe-eau thermodynamique : le bon chauffage pour votre maison. Installateur RGE en Île-de-France."} section="sol" schema={schema} tri>
   <style is:inline slot="head">
 /* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
    IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
@@ -519,7 +520,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
     <div><span class="k">Nos solutions de chauffage</span><h1 id="t">Le bon chauffage, pour votre maison.</h1></div>
     <p>Des solutions éprouvées pour gagner en confort et alléger vos factures. Découvrez celle qui vous ressemble, et les aides auxquelles elle vous donne droit.</p>
   </div>
-  <div class="cards" id="cards"></div>
+  <div class="cards" id="cards"><Fragment set:html={pre('chauffage', 'cards')} /></div>
   <div class="pick" role="group" aria-label="Trouver ma solution"><span>Vous cherchez plutôt à…</span>
     <button class="chip" type="button" data-to="pac-air-eau">remplacer ma chaudière</button>
     <button class="chip" type="button" data-to="pac-air-eau">réduire mes factures de gaz</button>
@@ -558,33 +559,33 @@ const URG = () => { if (!CET_BONUS) return ''; const j = Math.ceil((new Date(CET
 const S = [
 {
   id:'pac-air-eau', name:'Pompe à chaleur air/eau', short:'PAC air/eau',
-  card:{img:'/sol-pac-ext.jpg', p:'Elle remplace votre chaudière et chauffe toute la maison et votre eau chaude, avec vos radiateurs actuels.'},
+  card:{img:'/sol-pac-ext.webp', p:'Elle remplace votre chaudière et chauffe toute la maison et votre eau chaude, avec vos radiateurs actuels.'},
   k:'Pompe à chaleur air/eau', h:'Toute la maison au chaud, pour une facture bien plus légère.',
   p:'Elle remplace votre chaudière fioul ou gaz et se branche sur vos radiateurs ou votre plancher chauffant. Elle chauffe toute la maison et produit votre eau chaude, avec une énergie puisée gratuitement dans l\'air.',
   ben:[['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Pour 1 kWh d\'électricité, elle restitue en moyenne 3 à 4 kWh de chaleur.'],['home','Vos radiateurs conservés','Elle s\'installe sur votre circuit de chauffage existant.'],['drop','L\'eau chaude en plus','Un ballon intégré couvre les besoins de toute la famille.'],['leaf','Fini le fioul et le gaz','Plus de livraisons, plus de cuve, une maison qui prend de la valeur.']],
-  fig:{img:'/sol-module.jpg', cap:'Le module intérieur, avec ballon d\'eau chaude intégré'},
+  fig:{img:'/sol-module.webp', cap:'Le module intérieur, avec ballon d\'eau chaude intégré'},
   aid:{total:'11 040 €', names:'Prime énergie (CEE) avec Coup de pouce Chauffage', lines:[['Prime énergie (CEE)','avec Coup de pouce Chauffage renforcé','11 040 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans en résidence principale, en remplacement d\'une chaudière fioul, gaz ou charbon, surface chauffée de 90 m² ou plus, dans les zones climatiques les plus froides (arrêté du 8 décembre 2026). Depuis le 11 décembre 2026, MaPrimeRénov\' ne finance plus la pompe à chaleur seule. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-eau">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="y">Toute la maison</span>', ecs:'<span class="y">En option</span> : selon la version, chauffage seul ou chauffage + eau chaude', cool:'<span class="n">Selon modèle</span>', on:'Vos radiateurs ou plancher chauffant', ideal:'Vous remplacez une chaudière fioul, gaz ou charbon', aid:'Prime énergie (CEE) avec Coup de pouce renforcé'}
 },
 {
   id:'pac-air-air', name:'Pompe à chaleur air/air', short:'PAC air/air',
-  card:{img:'/sol-split.jpg', p:'Des diffuseurs muraux discrets qui chauffent l\'hiver et rafraîchissent l\'été, pièce par pièce.'},
+  card:{img:'/sol-split.webp', p:'Des diffuseurs muraux discrets qui chauffent l\'hiver et rafraîchissent l\'été, pièce par pièce.'},
   k:'Pompe à chaleur air/air', h:'Bien au chaud l\'hiver, au frais l\'été.',
   p:'Idéale si vous chauffez à l\'électricité ou si vous n\'avez pas de radiateurs à eau. Des unités murales diffusent un air doux dans les pièces de vie et les chambres, et inversent leur fonctionnement pour vous rafraîchir en été.',
   ben:[['sun','Deux saisons de confort','Chauffage en hiver, rafraîchissement en été avec le même appareil.'],['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Bien plus économe que des convecteurs électriques.'],['room','Pièce par pièce','Chaque unité se règle séparément, à la bonne température.'],['quiet','Pose rapide et discrète','Pas de travaux de plomberie : quelques heures à une journée suffisent.']],
-  fig:{img:'/sol-split.jpg', cap:'Une unité murale dans le séjour'},
+  fig:{img:'/sol-split.webp', cap:'Une unité murale dans le séjour'},
   aid:{total:'1 770 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)','','1 770 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans dans les zones climatiques les plus froides, équipement à haute performance chauffant plus de 130 m². Cette solution n\'ouvre pas droit à MaPrimeRénov\'. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-air">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="y">Pièce par pièce</span>', ecs:'<span class="n">Non</span>', cool:'<span class="y">Oui, réversible</span>', on:'Unités murales, sans radiateurs à eau', ideal:'Vous chauffez à l\'électricité et voulez aussi du frais l\'été', aid:'Prime énergie (CEE)'}
 },
 {
   id:'ballon', name:'Chauffe-eau thermodynamique', short:'Chauffe-eau thermodynamique',
-  card:{img:'/sol-ballon.jpg', p:'Un chauffe-eau qui puise sa chaleur dans l\'air pour produire votre eau chaude à moindre coût.'},
+  card:{img:'/sol-ballon.webp', p:'Un chauffe-eau qui puise sa chaleur dans l\'air pour produire votre eau chaude à moindre coût.'},
   k:'Chauffe-eau thermodynamique', h:'Votre eau chaude, environ trois fois moins chère à produire.',
   p:'Il remplace votre cumulus électrique. Sa petite pompe à chaleur intégrée récupère la chaleur de l\'air pour chauffer l\'eau du ballon : douches, cuisine et salle de bains, sans changer vos habitudes.',
   ben:[['euro','Une facture d\'eau chaude allégée','Il consomme environ trois fois moins qu\'un chauffe-eau électrique classique.'],['drop','De l\'eau chaude pour toute la famille','Des réservoirs de 200 à 270 litres, adaptés à votre foyer.'],['home','S\'installe à la place du cumulus','Dans un garage, un cellier ou une buanderie.'],['leaf','Un geste simple pour la planète','Une énergie puisée dans l\'air, renouvelable et gratuite.']],
-  fig:{img:'/sol-ballon.jpg', cap:'Un ballon de 200 litres dans le cellier'},
+  fig:{img:'/sol-ballon.webp', cap:'Un ballon de 200 litres dans le cellier'},
   aid:{urg:true, total:CET_BONUS ? '1 420 €' : '200 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)', CET_BONUS ? 'avec bonification' : '', CET_BONUS ? '1 420 €' : '200 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans' + (CET_BONUS ? ', lorsque plus aucune chaudière fioul, gaz ou charbon ne produit l\'eau chaude après les travaux, pour un devis signé au plus tard le 31 décembre 2026.' : '.') + ' Non cumulable avec une pompe à chaleur air/eau qui produit déjà l\'eau chaude. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=ballon">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="n">Non</span>', ecs:'<span class="y">Oui, 200 à 270 litres</span>', cool:'<span class="n">Non</span>', on:'Votre réseau d\'eau, à la place du cumulus', ideal:'Vous voulez réduire la facture d\'eau chaude', aid:'Prime énergie (CEE)'}
@@ -748,7 +749,7 @@ const TECH = {
      a:['Silencieux à l\'intérieur','Ne refroidit pas la pièce','Le réservoir se loge même dans un placard'],
      i:'Vous n\'avez pas de grande pièce non chauffée, ou vous voulez le ballon au plus près de la salle de bain.'}]}
 };
-const LOGO = {Atlantic:'/logo/atlantic.png', Ariston:'/logo/ariston.png', Domusa:'/logo/domusa.png', 'De Dietrich':'/logo/dedietrich.png', Clivet:'/logo/clivet.png'};
+const LOGO = {Atlantic:'/logo/atlantic.webp', Ariston:'/logo/ariston.webp', Domusa:'/logo/domusa.webp', 'De Dietrich':'/logo/dedietrich.webp', Clivet:'/logo/clivet.webp'};
 /* Références et caractéristiques : catalogue du fournisseur (EcoNégoce). Puissance présentée à titre d'exemple, d'autres puissances existent. */
 const REF = {
   'pac-air-eau': {badge:'Toutes nos pompes à chaleur air/eau bénéficient de l\'agrément officiel ADEME', fams:[
@@ -797,7 +798,7 @@ const REF = {
 };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
 const PCARD = (it, f, id) => `<article class="pcard">
-  <div class="ph"><span class="lg"><img src="${LOGO[it.b]}" alt="${it.b}" class="${it.b === 'Ariston' ? 'sq' : ''}"></span><span class="pw2">${esc(it.pw)}</span></div>
+  <div class="ph"><span class="lg"><img loading="lazy" decoding="async" src="${LOGO[it.b]}" alt="${it.b}" class="${it.b === 'Ariston' ? 'sq' : ''}"></span><span class="pw2">${esc(it.pw)}</span></div>
   <h4>${esc(it.m)}</h4>
   <p class="hk">${esc(it.hook)}</p>
   <p class="ds">${esc(it.d)}</p>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title={"Simulateur d'aides : estimez vos primes en 2 minutes | Pyramide Énergie"} description={"Estimez gratuitement vos aides pour une pompe à chaleur, l'isolation ou la ventilation : Prime énergie (CEE), Coup de pouce, TVA à 5,5 %. Résultat immédiat."} section="sim" tri>
+<Base title={"Simulateur d'aides rénovation en 2 minutes | Pyramide Énergie"} description={"Estimez gratuitement vos aides pour une pompe à chaleur ou des travaux d'isolation en 2 minutes : prime énergie et reste à charge."} section="sim" tri>
   <style is:inline slot="head">
 /* VOICE: simple, rassurant, rapide ; une question à la fois
    IDEA: la maison du film devient le tableau de bord de vos aides
@@ -86,7 +86,7 @@ input[type=range]{width:100%;accent-color:var(--green);height:28px}
 .inc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.inc .opt{min-height:100px;padding-top:30px}
 /* panneau */
 .panel{position:sticky;top:96px;background:var(--blue);color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(23,74,101,.8)}
-.ph{position:relative;height:clamp(110px,22vh,200px);background:#0F3346 url(/env.jpg) center 60%/cover}
+.ph{position:relative;height:clamp(110px,22vh,200px);background:#0F3346 url(/env.webp) center 60%/cover}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,74,101,0) 35%,var(--blue))}
 .ph .tag{position:absolute;left:18px;top:16px;z-index:1;background:rgba(255,255,255,.92);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px}
 .pb{padding:0 26px 22px;display:flex;flex-direction:column;gap:10px;margin-top:-28px;position:relative;z-index:1}

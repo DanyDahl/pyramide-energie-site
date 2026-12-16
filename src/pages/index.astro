@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EndBand from '../components/EndBand.astro';
 ---
-<Base title={"Pyramide Énergie | Pompe à chaleur et rénovation énergétique en Île-de-France"} description={"Pompe à chaleur air/eau, isolation, ventilation : Pyramide Énergie, entreprise RGE à Groslay (95), conçoit votre projet, monte vos dossiers d'aides et réalise les travaux."} section="home" tri>
+<Base title={"Pompe à chaleur et rénovation énergétique | Pyramide Énergie"} description={"Installateur RGE de pompes à chaleur et rénovation énergétique à Groslay (95), en Île-de-France. Aides déduites du devis, estimation en 2 minutes."} section="home" tri>
   <style is:inline slot="head">
 /* VOICE: sérieux, chaleureux, rassurant ; le contenu d'abord
    IDEA: un seul plan-séquence : la maison s'ouvre, la caméra va voir chaque geste puis revient
@@ -194,7 +194,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
         <h1 class="punch">Bien chez soi toute l'année.</h1>
         <p class="lead"><strong style="color:var(--green-d)">Les économies en prime.</strong> Profitez de votre maison autrement et découvrez ce qui peut la rendre plus douce à vivre et plus légère à chauffer.</p>
         <div class="acts"><a class="btn b-green" href="/simulateur">Estimer mes aides</a><a class="btn b-blue" href="/projet">Parlons de votre projet</a></div>
-        <ul class="hlogos no-kw" aria-label="Nos qualifications et les aides que nous mobilisons"><li><img src="/partenaires/logo-maprimerenov.png" alt="MaPrimeRénov'"></li><li><img src="/partenaires/logo-cee.png" alt="Certificats d'économies d'énergie"></li><li><img src="/partenaires/logo-rge-qualibat.png" alt="RGE Qualibat"></li><li><img src="/partenaires/logo-rge-qualipac.png" alt="RGE QualiPAC"></li></ul>
+        <ul class="hlogos no-kw" aria-label="Nos qualifications et les aides que nous mobilisons"><li><img loading="lazy" decoding="async" src="/partenaires/logo-maprimerenov.webp" alt="MaPrimeRénov'"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-cee.webp" alt="Certificats d'économies d'énergie"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-rge-qualibat.webp" alt="RGE Qualibat"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-rge-qualipac.webp" alt="RGE QualiPAC"></li></ul>
       </div>
     </div>
     <div class="blk env" data-b="env" id="g-env">
@@ -268,7 +268,7 @@ const G = [
   {id:'g-ite', tab:'Isolation des murs', clip:'ite', o:[52,60], d:'/ite.jpg', k:'Isolation des murs', h:'Fini les murs froids et les courants d\'air.', p:'Bien isolée, votre maison garde la chaleur l\'hiver et la fraîcheur l\'été. Par l\'extérieur, la façade retrouve en plus un coup de neuf.', l:['Des factures plus légères','Plus de sensation de paroi froide','Une façade rénovée qui valorise votre bien'], sim:'/simulateur', trav:'murs', cta:'Estimer les aides pour l\'isolation de mes murs', more:'Nos solutions d\'isolation des murs', url:'/isolation-murs', cap:'Mur · les couches de l\'isolation extérieure'},
   {id:'g-combles', tab:'Combles', clip:'combles', o:[38,34], d:'/combles.jpg', k:'Isolation des combles', h:'Gardez la chaleur sous votre toit.', p:'Le toit est l\'un des premiers endroits par où la chaleur s\'échappe. L\'isoler, c\'est souvent le geste le plus rentable, rapide et sans gêne au quotidien.', l:['Des économies dès le premier hiver','Des chambres agréables, été comme hiver','Une intervention rapide, sans travaux dans vos pièces'], sim:'/simulateur?produit=combles', trav:'combles', cta:'Estimer les aides pour l\'isolation de mes combles', more:'Nos solutions d\'isolation des combles', url:'/isolation-combles', cap:'Combles · isolant déroulé'},
   {id:'g-plancher', tab:'Planchers bas', clip:'garage', o:[74,56], d:'/garage.jpg', k:'Isolation des planchers bas', h:'Fini les sols froids.', p:'Isoler le plafond du garage ou du sous-sol, c\'est retrouver au-dessus des pièces plus chaudes et plus agréables à vivre, pieds nus compris.', l:['Des sols plus tièdes','Des pièces plus confortables au-dessus du garage','Une intervention rapide, sans toucher à vos pièces'], sim:'/simulateur?produit=plancher', trav:'plancher', cta:'Estimer les aides pour l\'isolation de mon plancher', more:'Nos solutions d\'isolation des planchers', url:'/isolation-planchers', cap:'Garage · isolation du plafond'},
-  {id:'g-vmc', tab:'Ventilation', clip:'vmc', o:[46,24], d:'/vmc.jpg', k:'Ventilation', h:'Un air sain, une maison qui respire.', p:'Une bonne ventilation chasse l\'humidité et les odeurs, protège votre maison des moisissures et garde un air agréable dans chaque pièce.', l:['Un air plus sain pour toute la famille','Moins d\'humidité et de condensation','Une maison mieux protégée dans le temps'], sim:'/simulateur?produit=vmc', trav:'vmc', cta:'Estimer les aides pour ma ventilation', more:'Nos solutions de ventilation', url:'/ventilation', cap:'Combles · ventilation'},
+  {id:'g-vmc', tab:'Ventilation', clip:'vmc', o:[46,24], d:'/vmc.webp', k:'Ventilation', h:'Un air sain, une maison qui respire.', p:'Une bonne ventilation chasse l\'humidité et les odeurs, protège votre maison des moisissures et garde un air agréable dans chaque pièce.', l:['Un air plus sain pour toute la famille','Moins d\'humidité et de condensation','Une maison mieux protégée dans le temps'], sim:'/simulateur?produit=vmc', trav:'vmc', cta:'Estimer les aides pour ma ventilation', more:'Nos solutions de ventilation', url:'/ventilation', cap:'Combles · ventilation'},
   {id:'g-fenetre', tab:'Fenêtres', clip:'menuis', o:[22,52], k:'Fenêtres', h:'Plus de lumière, moins de courants d\'air.', p:'Des fenêtres performantes, c\'est la chaleur qui reste à l\'intérieur, le calme retrouvé et une maison plus belle.', l:['Fini les courants d\'air','Plus de calme à l\'intérieur','Une maison plus lumineuse et valorisée'], sim:'/simulateur?produit=fenetres', trav:'fenetres', cta:'Estimer les aides pour mes fenêtres', more:'Nos solutions de fenêtres', url:'/fenetres', cap:'Fenêtre · profilé et triple vitrage'},
   {id:'g-interieur', tab:'Rénovation intérieure', clip:'interieur', align:[.96679,21.03,19.79,.3], o:[22,62], k:'Rénovation intérieure', h:'Un intérieur qui vous ressemble.', p:'Cuisine, salle de bain, sols, pièces à repenser : nous transformons votre intérieur avec le même soin, du gros œuvre aux finitions.', l:['Un seul interlocuteur pour tous vos travaux','Des finitions soignées','Une maison plus agréable et valorisée'], trav:'interieur', cta:'Parlons de votre projet', more:'Nos réalisations intérieures', url:'', cap:'Le séjour · aménagement intérieur'}
 ];
@@ -298,15 +298,20 @@ const loadImg = src => { if (imgs[src]) return imgs[src];
 /* file de chargement : 6 images à la fois, dans l'ordre du film ; le plan demandé passe devant */
 const Q = []; let act = 0;
 function pump(){ while (act < 6 && Q.length) { const s = Q.shift(), im = imgs[s]; if (im.src) continue; act++; im.decoding = 'async'; im.src = s; } }
-function prio(list){ if (!list) return; const want = list.filter(s => !s.includes('#')); if (!want.length) return; const set = new Set(want); const rest = Q.filter(s => !set.has(s)); Q.length = 0; Q.push(...want.filter(s => !imgs[s].src), ...rest); pump(); }
+function prio(list){ if (!list) return; list.forEach(s => imgs[s] || loadImg(s)); const want = list.filter(s => !s.includes('#')); if (!want.length) return; const set = new Set(want); const rest = Q.filter(s => !set.has(s)); Q.length = 0; Q.push(...want.filter(s => !imgs[s].src), ...rest); pump(); }
 /* sur mobile : images allégées (768 px) et une image sur deux, pour un film fluide même en 4G */
 const LITE = matchMedia('(max-width:900px)').matches;
-const frames = name => { const c = CLIPS[name]; if (!c) return null; if (LITE) { const n = Math.ceil(c.n / 2); return Array.from({length:n}, (_,i) => `/fm/${c.dir.split('/').pop()}.jpg#${i}`); } return Array.from({length:c.n}, (_,i) => `${c.dir}/${String(i).padStart(3,'0')}.jpg`); };
+const frames = name => { const c = CLIPS[name]; if (!c) return null; if (LITE) { const n = Math.ceil(c.n / 2); return Array.from({length:n}, (_,i) => `/fm/${c.dir.split('/').pop()}.webp#${i}`); } return Array.from({length:c.n}, (_,i) => `${c.dir}/${String(i).padStart(3,'0')}.webp`); };
 const FR = {};
 ['reveal', ...G.map(g => g.clip)].forEach(n => { const f = frames(n); if (f) FR[n] = f; });
-['/house.jpg','/env.jpg','/env_hi.jpg'].forEach(loadImg);
+/* au chargement : seulement l'ouverture et le premier plan ; le reste du film dès que le visiteur fait défiler */
+['/house.webp','/env.webp'].forEach(loadImg);
 (FR.reveal || []).forEach(loadImg);
-G.forEach(g => { if (FR[g.clip]) FR[g.clip].forEach(loadImg); else if (g.d) loadImg(g.d); });
+if (FR[G[0].clip]) FR[G[0].clip].forEach(loadImg);
+let restQueued = false;
+const queueRest = () => { if (restQueued) return; restQueued = true; removeEventListener('scroll', queueRest);
+  loadImg('/env_hi.webp'); G.forEach(g => { if (FR[g.clip]) FR[g.clip].forEach(loadImg); else if (g.d) loadImg(g.d); }); };
+addEventListener('scroll', queueRest, {passive: true});
 /* canevas */
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 function size(){ dirty = true; const r = cv.getBoundingClientRect(), d = Math.min(LITE ? 1.5 : 2, devicePixelRatio || 1, Math.max(1, (LITE ? 768 : 1440) / Math.max(1, r.width))); cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); }
@@ -324,7 +329,7 @@ function render(scene, t){
   ctx.clearRect(0,0,cv.width,cv.height);
   if (scene === 'reveal') {
     if (FR.reveal) { draw(nearest(FR.reveal, Math.round(t*(FR.reveal.length-1)))); }
-    else { draw(imgs['/env.jpg']); draw(imgs['/house.jpg'], 1, 50, 50, 1 - t); }
+    else { draw(imgs['/env.webp']); draw(imgs['/house.webp'], 1, 50, 50, 1 - t); }
     return;
   }
   const g = G[scene];
@@ -332,7 +337,7 @@ function render(scene, t){
     /* raccord calculé : la caméra avance dans le plan de base jusqu'au cadrage exact de la 1re image du clip */
     const [tx, ty, tw, th, sp] = g.bridge;
     if (t < sp) {
-      const u = ease(t/sp), env = imgs['/env.jpg'], f0 = nearest(FR[g.clip], 0);
+      const u = ease(t/sp), env = imgs['/env.webp'], f0 = nearest(FR[g.clip], 0);
       const R = {x: tx*u, y: ty*u, w: 1 + (tw-1)*u, h: 1 + (th-1)*u}, W = cv.width, H = cv.height;
       const a = clamp((u - .72) / .28), bl = Math.sin(Math.PI*a) * 16 * (W/1400);
       if (bl > .3) ctx.filter = `blur(${bl.toFixed(1)}px)`;
@@ -345,7 +350,7 @@ function render(scene, t){
   }
   if (g.zoom) {
     /* le séjour : on s'approche dans le plan de base lui-même, puis on avance doucement vers l'intérieur */
-    const im = imgs['/env_hi.jpg']; if (!im || !im.complete || !im.naturalWidth) { draw(imgs['/env.jpg']); return; }
+    const im = imgs['/env_hi.webp']; if (!im || !im.complete || !im.naturalWidth) { draw(imgs['/env.webp']); return; }
     const [zx, zy, zw, zh] = g.zoom, u = ease(clamp(t/.85)), extra = 1 + .1*ease(clamp((t-.6)/.4));
     let w = 1 + (zw-1)*u, h = 1 + (zh-1)*u, x = zx*u, y = zy*u;
     const cx = x + w/2, cy = y + h/2; w /= extra; h /= extra; x = cx - w/2; y = cy - h/2;
@@ -363,7 +368,7 @@ function render(scene, t){
   if (FR[g.clip]) { draw(nearest(FR[g.clip], Math.round(t*(FR[g.clip].length-1)))); return; }
   /* repli sans vidéo : zoom progressif vers la zone, puis fondu lent sur le gros plan */
   const z = ease(clamp(t/.8)), f = ease(clamp((t-.45)/.55));
-  draw(imgs['/env.jpg'], 1 + z*1.6, g.o[0], g.o[1], 1);
+  draw(imgs['/env.webp'], 1 + z*1.6, g.o[0], g.o[1], 1);
   if (f > 0) draw(imgs[g.d], 1.15 - f*.15, 50, 50, f);
 }
 /* lecture lissée : on recule toujours au plan de base avant d'aller vers un autre geste */

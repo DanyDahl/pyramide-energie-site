@@ -6,7 +6,7 @@
   "description": "Site internet de Pyramide Énergie — rénovation énergétique et pompes à chaleur",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/headers.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

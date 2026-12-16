@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pre } from '../lib/prerender';
 import EndBand from '../components/EndBand.astro';
 
 const schema = [
@@ -163,7 +164,7 @@ const schema = [
   }
 ];
 ---
-<Base title={"Isolation des murs par l'extérieur (ITE) : procédé, avantages et aides | Pyramide Énergie"} description={"Isolation thermique par l'extérieur sous enduit ou bardage : toute la maison enveloppée, la façade rénovée. Procédé de pose étape par étape, isolants, Prime énergie (CEE)."} section="sol" schema={schema} tri>
+<Base title={"Isolation des murs par l'extérieur (ITE) | Pyramide Énergie"} description={"Isolation par l'extérieur : toute la maison enveloppée et la façade comme neuve. Procédé, avantages et aides déduites du devis."} section="sol" schema={schema} tri>
   <style is:inline slot="head">
 /* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
    IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
@@ -681,10 +682,10 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   </style>
 <main class="page">
 <nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/isolation-murs">Isolation des murs</a></li><li aria-current="page">Par l&#x27;extérieur</li></ol></nav>
-<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"></div></nav>
-<div id="chapters"></div>
+<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"><Fragment set:html={pre('isolation-murs-exterieur', 'sub')} /></div></nav>
+<div id="chapters"><Fragment set:html={pre('isolation-murs-exterieur', 'chapters')} /></div>
 <section class="wrap faq" aria-labelledby="faq-t"><div class="hd"><div><span class="k">Questions fréquentes</span><h2 id="faq-t">Vos questions, nos réponses</h2></div><a class="btn b-line" href="/simulateur?produit=ite">Estimer mes aides</a></div><div class="grid"><div><h3>Le procédé</h3><details><summary>Comment se déroule une isolation par l&#x27;extérieur ?</summary><div class="a">Après une visite technique, nous préparons la façade, fixons des panneaux isolants sur les murs (collés et chevillés), puis appliquons un sous-enduit armé d'un treillis et un enduit de finition dans la teinte de votre choix. Une variante consiste à poser l'isolant sur une ossature recouverte d'un bardage. Le schéma plus haut vous montre chaque étape.</div></details><details><summary>Quels sont les avantages de l&#x27;isolation par l&#x27;extérieur ?</summary><div class="a"><ul><li>Toute la maison est enveloppée : les ponts thermiques (jonctions entre murs et planchers) sont supprimés.</li><li>Aucune surface perdue à l'intérieur.</li><li>Vous restez chez vous, les travaux se font dehors.</li><li>Les murs gardent leur inertie : la maison reste plus fraîche l'été.</li><li>La façade est rénovée en même temps, ce qui valorise votre bien.</li></ul></div></details><details><summary>Quelle finition puis-je choisir ?</summary><div class="a">Un enduit minéral lisse ou gratté, dans un large choix de teintes, ou un bardage (bois, composite, fibre-ciment) pour transformer complètement l'aspect de la maison. Les deux peuvent se combiner sur une même façade.</div></details><details><summary>Quel isolant utilisez-vous ?</summary><div class="a">Selon votre maison et vos priorités : polystyrène graphité (excellent rapport performance-prix), laine de roche (isolation acoustique et résistance au feu) ou fibre de bois (naturelle, excellent confort d'été). Tous atteignent la performance exigée pour les aides.</div></details><details><summary>Faut-il une autorisation de la mairie ?</summary><div class="a">Oui, une déclaration préalable de travaux, car l'aspect de la façade change. Nous la préparons pour vous et vérifions les règles locales d'urbanisme avant de démarrer.</div></details><details><summary>Combien de temps durent les travaux ?</summary><div class="a">Une à trois semaines selon la surface et la finition. Les travaux se font entièrement depuis l'extérieur : votre quotidien n'est pas perturbé.</div></details><details><summary>Qu&#x27;advient-il des volets, gouttières et appuis de fenêtres ?</summary><div class="a">Nous les déposons puis les reposons, en adaptant les appuis de fenêtres et les fixations à la nouvelle épaisseur de façade. Tout est prévu dans notre offre.</div></details></div><div><h3>Les aides</h3><details><summary>Quelles aides pour une isolation par l&#x27;extérieur ?</summary><div class="a">La Prime énergie (CEE) : jusqu'à environ 22 € par m² d'isolant pour un foyer modeste ou très modeste dans les régions les plus froides, soit environ 2 200 € pour 100 m² de façade. S'y ajoute une TVA réduite à 5,5 %. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details><details><summary>Pourquoi faut-il se décider avant le 30 avril 2027 ?</summary><div class="a">Le barème actuel de la Prime énergie pour l'isolation des murs s'applique aux devis signés jusqu'au 30 avril 2027. Les conditions pourront évoluer ensuite.</div></details><details><summary>De quoi dépend le montant de la prime ?</summary><div class="a">De la surface d'isolant posée, de votre zone climatique (la prime est plus élevée dans les régions froides) et de vos revenus.</div></details><details><summary>Ai-je droit à MaPrimeRénov&#x27; ?</summary><div class="a">Pas pour une isolation des murs réalisée seule, depuis le 1er janvier 2026. Elle peut en revanche être financée dans le cadre d'une rénovation d'ampleur accompagnée, qui combine plusieurs travaux. Nos conseillers étudient avec vous la formule la plus avantageuse.</div></details><details><summary>Qui peut bénéficier de la prime ?</summary><div class="a">Tous les foyers, propriétaires comme locataires (avec l'accord du propriétaire), pour un logement de plus de 2 ans. Le montant est plus élevé pour les foyers modestes et très modestes.</div></details><details><summary>Quelles conditions pour obtenir la prime ?</summary><div class="a">L'isolation doit atteindre une résistance thermique R d'au moins 3,7 m².K/W et être posée par une entreprise certifiée RGE, ce qui est le cas de Pyramide Énergie. Une visite technique est réalisée avant le devis, et la pose démarre au moins 7 jours après sa signature. La prime doit être engagée avant la signature : nous nous en chargeons.</div></details><details><summary>Y a-t-il d&#x27;autres avantages financiers ?</summary><div class="a">Oui : la TVA réduite à 5,5 % sur le matériel et la pose, et la possibilité de financer le reste à charge avec un éco-prêt à taux zéro, jusqu'à 15 000 € pour ce seul poste de travaux.</div></details><details><summary>Est-ce que je dois avancer la prime ?</summary><div class="a">Non, la Prime énergie est déduite directement de notre offre.</div></details><details><summary>Le montant affiché par le simulateur est-il définitif ?</summary><div class="a">Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details></div></div></section>
-<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions</h2><div class="cards" id="cards"></div></section>
+<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions</h2><div class="cards" id="cards"><Fragment set:html={pre('isolation-murs-exterieur', 'cards')} /></div></section>
 <EndBand product="ite" />
 </main>
 <script is:inline>window.PAGE = "ite";</script>
@@ -713,7 +714,7 @@ const CEE_FIN = '2027-05-01', CEE_ON = new Date() < new Date(CEE_FIN);
 const URG = () => CEE_ON ? `<span class="urg"><i></i>Barème actuel de la prime valable jusqu'au 30 avril 2027</span>` : '';
 const S = [
 {
-  id:'ite', name:'Isolation des murs par l\'extérieur', short:'Par l\'extérieur', img:'/iso-ite.jpg',
+  id:'ite', name:'Isolation des murs par l\'extérieur', short:'Par l\'extérieur', img:'/iso-ite.webp',
   card:'Un manteau isolant posé sur la façade : toute la maison est enveloppée et la façade est rénovée en même temps.',
   k:'Isolation des murs par l\'extérieur', h:'Toute la maison enveloppée, la façade comme neuve.',
   p:'Nous posons un isolant performant sur vos murs extérieurs, puis une finition enduit ou bardage. La chaleur reste à l\'intérieur l\'hiver, la fraîcheur l\'été, et votre maison change de visage.',
@@ -728,7 +729,7 @@ const S = [
   cmp:{how:'Sur la façade, côté extérieur', space:'<span class="y">Aucune surface perdue</span>', bridges:'<span class="y">Supprimés</span>', facade:'<span class="y">Rénovée</span> (enduit ou bardage)', admin:'Déclaration préalable, nous la préparons', time:'1 à 3 semaines', ideal:'Vous voulez la meilleure performance et une façade neuve'}
 },
 {
-  id:'iti', name:'Isolation des murs par l\'intérieur', short:'Par l\'intérieur', img:'/iso-iti.jpg',
+  id:'iti', name:'Isolation des murs par l\'intérieur', short:'Par l\'intérieur', img:'/iso-iti.webp',
   card:'Un doublage isolant posé côté intérieur, pièce par pièce : la solution la plus économique, sans toucher à la façade.',
   k:'Isolation des murs par l\'intérieur', h:'Des pièces plus chaudes, sans toucher à votre façade.',
   p:'Nous posons un isolant performant le long de vos murs donnant sur l\'extérieur, fermé par des plaques de plâtre prêtes à peindre. Rapide, économique et réalisable pièce par pièce.',
@@ -899,7 +900,7 @@ function initHouse(el){
 /* ---------- film ITE (séquence d'images de l'accueil) ---------- */
 function initFilm(fig){
   const img = fig.querySelector('.film'); if (!img) return;
-  const N = 49, src = i => `/f/ite/${String(i).padStart(3,'0')}.jpg`, cache = [];
+  const N = 49, src = i => `/f/ite/${String(i).padStart(3,'0')}.webp`, cache = [];
   let loaded = false, raf;
   const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const im = new Image(); im.src = src(i); cache.push(im); } };
   const play = () => { load(); cancelAnimationFrame(raf); const t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 5200;
@@ -937,7 +938,7 @@ const cardHTML = s => `<article class="card" data-id="${s.id}"><div class="ph"><
   <div class="aid"><span>Aides : Prime énergie (CEE)</span><a class="sim" href="/simulateur?produit=${s.id}">Estimer mes aides</a></div>
   <span class="go">Découvrir la solution →</span></div></article>`;
 const cards = document.getElementById('cards');
-if (cards) cards.innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(cardHTML).join('') + (PAGE === 'hub' ? '' : `<article class="card"><div class="ph"><img src="/sol-pac-ext.jpg" alt="Pompe à chaleur" loading="lazy"></div><div class="tx"><h2><a class="cover" href="/chauffage">Nos solutions de chauffage</a></h2><p>Pompe à chaleur air/eau, air/air, chauffe-eau thermodynamique : une maison bien isolée se chauffe avec un équipement plus petit, donc moins cher.</p><div class="aid"><span>Aides : Prime énergie (CEE) avec Coup de pouce</span></div><span class="go">Découvrir nos solutions →</span></div></article>`);
+if (cards) cards.innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(cardHTML).join('') + (PAGE === 'hub' ? '' : `<article class="card"><div class="ph"><img src="/sol-pac-ext.webp" alt="Pompe à chaleur" loading="lazy"></div><div class="tx"><h2><a class="cover" href="/chauffage">Nos solutions de chauffage</a></h2><p>Pompe à chaleur air/eau, air/air, chauffe-eau thermodynamique : une maison bien isolée se chauffe avec un équipement plus petit, donc moins cher.</p><div class="aid"><span>Aides : Prime énergie (CEE) avec Coup de pouce</span></div><span class="go">Découvrir nos solutions →</span></div></article>`);
 const sub = document.getElementById('sub');
 if (sub) sub.innerHTML = S.map(s => `<a href="${URL_OF[s.id]}"${s.id === PAGE ? ' aria-current="page"' : ''}>${s.name}</a>`).join('');
 const ch = document.getElementById('chapters');

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pre } from '../lib/prerender';
 import EndBand from '../components/EndBand.astro';
 
 const schema = [
@@ -179,7 +180,7 @@ const schema = [
   }
 ];
 ---
-<Base title={"Chauffe-eau thermodynamique : prime bonifiée jusqu'au 31/12/2026 | Pyramide Énergie"} description={"Jusqu'à 75 % d'économies sur l'eau chaude. Prime énergie (CEE) bonifiée jusqu'à 1 420 € pour les devis signés avant le 31 décembre 2026. Modèles installés, fonctionnement, aides."} section="sol" schema={schema} tri>
+<Base title={"Chauffe-eau thermodynamique : prix et aides | Pyramide Énergie"} description={"Divisez par trois le coût de votre eau chaude avec un chauffe-eau thermodynamique. Pose par un installateur RGE, prime déduite du devis."} section="sol" schema={schema} tri>
   <style is:inline slot="head">
 /* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
    IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
@@ -531,10 +532,10 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   </style>
 <main class="page">
 <nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/chauffage">Solutions de chauffage</a></li><li aria-current="page">Chauffe-eau thermodynamique</li></ol></nav>
-<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"></div></nav>
-<div id="chapters"></div>
+<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"><Fragment set:html={pre('chauffe-eau-thermodynamique', 'sub')} /></div></nav>
+<div id="chapters"><Fragment set:html={pre('chauffe-eau-thermodynamique', 'chapters')} /></div>
 <section class="wrap faq" aria-labelledby="faq-t"><div class="hd"><div><span class="k">Questions fréquentes</span><h2 id="faq-t">Vos questions, nos réponses</h2></div><a class="btn b-line" href="/simulateur?produit=ballon">Estimer mes aides</a></div><div class="grid"><div><h3>Le fonctionnement</h3><details><summary>Comment fonctionne un chauffe-eau thermodynamique ?</summary><div class="a">Il fonctionne comme un chauffe-eau classique, avec en plus une petite pompe à chaleur intégrée qui récupère la chaleur de l'air pour chauffer l'eau du ballon. Il consomme ainsi environ trois fois moins d'électricité.</div></details><details><summary>Quelles économies sur ma facture d&#x27;eau chaude ?</summary><div class="a">Jusqu'à 70 à 75 % d'énergie en moins par rapport à un chauffe-eau électrique classique, selon les modèles. L'eau chaude représente souvent une part importante de la facture d'électricité d'un foyer.</div></details><details><summary>Quelle capacité choisir ?</summary><div class="a">Comptez environ 150 litres pour 2 à 3 personnes, 200 litres pour 3 à 5 personnes, et 250 à 270 litres pour les grandes familles. Nous dimensionnons le chauffe-eau selon vos habitudes.</div></details><details><summary>Où l&#x27;installer ?</summary><div class="a">Le plus souvent à la place de votre ancien cumulus, dans un cellier, un garage ou une buanderie. Pour un petit local, il existe des modèles gainables qui prennent l'air dans une autre pièce ou à l'extérieur, et des modèles splités avec une petite unité extérieure.</div></details><details><summary>Fonctionne-t-il en hiver ?</summary><div class="a">Oui. Il chauffe toute l'année ; un appoint électrique intégré prend le relais si nécessaire pour que vous ne manquiez jamais d'eau chaude.</div></details><details><summary>Est-ce compatible avec des panneaux solaires ?</summary><div class="a">Oui pour les modèles compatibles SG Ready, comme l'Atlantic Discover : ils chauffent l'eau en priorité quand vos panneaux produisent ou pendant les heures creuses.</div></details><details><summary>Est-ce bruyant ?</summary><div class="a">Il est très discret, autour de 45 à 55 dB(A) selon les modèles, et seulement 15 dB(A) à l'intérieur pour un modèle splité.</div></details><details><summary>Combien de temps dure l&#x27;installation ?</summary><div class="a">En général une journée, dépose de l'ancien chauffe-eau comprise.</div></details></div><div><h3>Les aides</h3><details><summary>Quelles aides pour un chauffe-eau thermodynamique ?</summary><div class="a">La Prime énergie (CEE). Jusqu'au 31 décembre 2026, elle est bonifiée lorsque plus aucune chaudière fioul, gaz ou charbon ne produit votre eau chaude après les travaux : jusqu'à 1 420 € pour un foyer très modeste en maison. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details><details><summary>Pourquoi faut-il se décider avant le 31 décembre 2026 ?</summary><div class="a">La bonification de la Prime énergie s'applique aux devis signés au plus tard le 31 décembre 2026. À partir du 1er janvier 2027, la prime revient à son montant de base, nettement plus faible : environ 200 € au lieu de 1 420 € pour un foyer très modeste.</div></details><details><summary>Combien la bonification rapporte-t-elle ?</summary><div class="a">Elle multiplie la Prime énergie par 7 pour les foyers modestes et très modestes, et par 4 pour les autres foyers.</div></details><details><summary>Quelle condition pour la bonification ?</summary><div class="a">Après les travaux, votre eau chaude ne doit plus être produite par une chaudière fioul, gaz ou charbon. C'est le cas lorsque le chauffe-eau thermodynamique remplace un cumulus électrique, ou lorsqu'il reprend entièrement la production d'eau chaude assurée jusque-là par une chaudière.</div></details><details><summary>Ai-je droit à MaPrimeRénov&#x27; ?</summary><div class="a">Non : depuis le 1er septembre 2026, le chauffe-eau thermodynamique n'est plus financé par MaPrimeRénov' par geste. C'est désormais la Prime énergie bonifiée qui prend le relais.</div></details><details><summary>Qui peut bénéficier de la Prime énergie ?</summary><div class="a">Tous les foyers, quels que soient leurs revenus, propriétaires comme locataires (avec l'accord du propriétaire), en maison ou en appartement de plus de 2 ans. Le montant est plus élevé pour les foyers modestes et très modestes.</div></details><details><summary>J&#x27;ai déjà une pompe à chaleur air/eau : ai-je droit à la prime ?</summary><div class="a">Si votre pompe à chaleur air/eau produit déjà l'eau chaude, la prime du chauffe-eau thermodynamique ne se cumule pas avec celle de la pompe à chaleur. Un conseiller étudie votre situation.</div></details><details><summary>Y a-t-il d&#x27;autres avantages financiers ?</summary><div class="a">Oui : la TVA est réduite à 5,5 % sur le matériel et la pose dans un logement de plus de 2 ans, et le reste à charge peut être financé par un éco-prêt à taux zéro.</div></details><details><summary>Est-ce que je dois avancer la prime ?</summary><div class="a">Non, la Prime énergie est déduite directement de notre offre. La prime doit être engagée avant la signature du devis : nous nous en chargeons avec vous.</div></details><details><summary>Le montant affiché par le simulateur est-il définitif ?</summary><div class="a">Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details></div></div></section>
-<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions de chauffage</h2><div class="cards" id="cards"></div></section>
+<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions de chauffage</h2><div class="cards" id="cards"><Fragment set:html={pre('chauffe-eau-thermodynamique', 'cards')} /></div></section>
 <EndBand product="ballon" />
 </main>
 <script is:inline>window.PAGE = "ballon";</script>
@@ -559,33 +560,33 @@ const URG = () => { if (!CET_BONUS) return ''; const j = Math.ceil((new Date(CET
 const S = [
 {
   id:'pac-air-eau', name:'Pompe à chaleur air/eau', short:'PAC air/eau',
-  card:{img:'/sol-pac-ext.jpg', p:'Elle remplace votre chaudière et chauffe toute la maison et votre eau chaude, avec vos radiateurs actuels.'},
+  card:{img:'/sol-pac-ext.webp', p:'Elle remplace votre chaudière et chauffe toute la maison et votre eau chaude, avec vos radiateurs actuels.'},
   k:'Pompe à chaleur air/eau', h:'Toute la maison au chaud, pour une facture bien plus légère.',
   p:'Elle remplace votre chaudière fioul ou gaz et se branche sur vos radiateurs ou votre plancher chauffant. Elle chauffe toute la maison et produit votre eau chaude, avec une énergie puisée gratuitement dans l\'air.',
   ben:[['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Pour 1 kWh d\'électricité, elle restitue en moyenne 3 à 4 kWh de chaleur.'],['home','Vos radiateurs conservés','Elle s\'installe sur votre circuit de chauffage existant.'],['drop','L\'eau chaude en plus','Un ballon intégré couvre les besoins de toute la famille.'],['leaf','Fini le fioul et le gaz','Plus de livraisons, plus de cuve, une maison qui prend de la valeur.']],
-  fig:{img:'/sol-module.jpg', cap:'Le module intérieur, avec ballon d\'eau chaude intégré'},
+  fig:{img:'/sol-module.webp', cap:'Le module intérieur, avec ballon d\'eau chaude intégré'},
   aid:{total:'11 040 €', names:'Prime énergie (CEE) avec Coup de pouce Chauffage', lines:[['Prime énergie (CEE)','avec Coup de pouce Chauffage renforcé','11 040 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans en résidence principale, en remplacement d\'une chaudière fioul, gaz ou charbon, surface chauffée de 90 m² ou plus, dans les zones climatiques les plus froides (arrêté du 8 décembre 2026). Depuis le 11 décembre 2026, MaPrimeRénov\' ne finance plus la pompe à chaleur seule. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-eau">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="y">Toute la maison</span>', ecs:'<span class="y">En option</span> : selon la version, chauffage seul ou chauffage + eau chaude', cool:'<span class="n">Selon modèle</span>', on:'Vos radiateurs ou plancher chauffant', ideal:'Vous remplacez une chaudière fioul, gaz ou charbon', aid:'Prime énergie (CEE) avec Coup de pouce renforcé'}
 },
 {
   id:'pac-air-air', name:'Pompe à chaleur air/air', short:'PAC air/air',
-  card:{img:'/sol-split.jpg', p:'Des diffuseurs muraux discrets qui chauffent l\'hiver et rafraîchissent l\'été, pièce par pièce.'},
+  card:{img:'/sol-split.webp', p:'Des diffuseurs muraux discrets qui chauffent l\'hiver et rafraîchissent l\'été, pièce par pièce.'},
   k:'Pompe à chaleur air/air', h:'Bien au chaud l\'hiver, au frais l\'été.',
   p:'Idéale si vous chauffez à l\'électricité ou si vous n\'avez pas de radiateurs à eau. Des unités murales diffusent un air doux dans les pièces de vie et les chambres, et inversent leur fonctionnement pour vous rafraîchir en été.',
   ben:[['sun','Deux saisons de confort','Chauffage en hiver, rafraîchissement en été avec le même appareil.'],['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Bien plus économe que des convecteurs électriques.'],['room','Pièce par pièce','Chaque unité se règle séparément, à la bonne température.'],['quiet','Pose rapide et discrète','Pas de travaux de plomberie : quelques heures à une journée suffisent.']],
-  fig:{img:'/sol-split.jpg', cap:'Une unité murale dans le séjour'},
+  fig:{img:'/sol-split.webp', cap:'Une unité murale dans le séjour'},
   aid:{total:'1 770 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)','','1 770 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans dans les zones climatiques les plus froides, équipement à haute performance chauffant plus de 130 m². Cette solution n\'ouvre pas droit à MaPrimeRénov\'. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-air">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="y">Pièce par pièce</span>', ecs:'<span class="n">Non</span>', cool:'<span class="y">Oui, réversible</span>', on:'Unités murales, sans radiateurs à eau', ideal:'Vous chauffez à l\'électricité et voulez aussi du frais l\'été', aid:'Prime énergie (CEE)'}
 },
 {
   id:'ballon', name:'Chauffe-eau thermodynamique', short:'Chauffe-eau thermodynamique',
-  card:{img:'/sol-ballon.jpg', p:'Un chauffe-eau qui puise sa chaleur dans l\'air pour produire votre eau chaude à moindre coût.'},
+  card:{img:'/sol-ballon.webp', p:'Un chauffe-eau qui puise sa chaleur dans l\'air pour produire votre eau chaude à moindre coût.'},
   k:'Chauffe-eau thermodynamique', h:'Votre eau chaude, environ trois fois moins chère à produire.',
   p:'Il remplace votre cumulus électrique. Sa petite pompe à chaleur intégrée récupère la chaleur de l\'air pour chauffer l\'eau du ballon : douches, cuisine et salle de bains, sans changer vos habitudes.',
   ben:[['euro','Une facture d\'eau chaude allégée','Il consomme environ trois fois moins qu\'un chauffe-eau électrique classique.'],['drop','De l\'eau chaude pour toute la famille','Des réservoirs de 200 à 270 litres, adaptés à votre foyer.'],['home','S\'installe à la place du cumulus','Dans un garage, un cellier ou une buanderie.'],['leaf','Un geste simple pour la planète','Une énergie puisée dans l\'air, renouvelable et gratuite.']],
-  fig:{img:'/sol-ballon.jpg', cap:'Un ballon de 200 litres dans le cellier'},
+  fig:{img:'/sol-ballon.webp', cap:'Un ballon de 200 litres dans le cellier'},
   aid:{urg:true, total:CET_BONUS ? '1 420 €' : '200 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)', CET_BONUS ? 'avec bonification' : '', CET_BONUS ? '1 420 €' : '200 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans' + (CET_BONUS ? ', lorsque plus aucune chaudière fioul, gaz ou charbon ne produit l\'eau chaude après les travaux, pour un devis signé au plus tard le 31 décembre 2026.' : '.') + ' Non cumulable avec une pompe à chaleur air/eau qui produit déjà l\'eau chaude. La prime est déduite directement de notre offre.'},
   cta:['<a class="btn b-green" href="/simulateur?produit=ballon">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
   cmp:{heat:'<span class="n">Non</span>', ecs:'<span class="y">Oui, 200 à 270 litres</span>', cool:'<span class="n">Non</span>', on:'Votre réseau d\'eau, à la place du cumulus', ideal:'Vous voulez réduire la facture d\'eau chaude', aid:'Prime énergie (CEE)'}
@@ -749,7 +750,7 @@ const TECH = {
      a:['Silencieux à l\'intérieur','Ne refroidit pas la pièce','Le réservoir se loge même dans un placard'],
      i:'Vous n\'avez pas de grande pièce non chauffée, ou vous voulez le ballon au plus près de la salle de bain.'}]}
 };
-const LOGO = {Atlantic:'/logo/atlantic.png', Ariston:'/logo/ariston.png', Domusa:'/logo/domusa.png', 'De Dietrich':'/logo/dedietrich.png', Clivet:'/logo/clivet.png'};
+const LOGO = {Atlantic:'/logo/atlantic.webp', Ariston:'/logo/ariston.webp', Domusa:'/logo/domusa.webp', 'De Dietrich':'/logo/dedietrich.webp', Clivet:'/logo/clivet.webp'};
 /* Références et caractéristiques : catalogue du fournisseur (EcoNégoce). Puissance présentée à titre d'exemple, d'autres puissances existent. */
 const REF = {
   'pac-air-eau': {badge:'Toutes nos pompes à chaleur air/eau bénéficient de l\'agrément officiel ADEME', fams:[
@@ -798,7 +799,7 @@ const REF = {
 };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
 const PCARD = (it, f, id) => `<article class="pcard">
-  <div class="ph"><span class="lg"><img src="${LOGO[it.b]}" alt="${it.b}" class="${it.b === 'Ariston' ? 'sq' : ''}"></span><span class="pw2">${esc(it.pw)}</span></div>
+  <div class="ph"><span class="lg"><img loading="lazy" decoding="async" src="${LOGO[it.b]}" alt="${it.b}" class="${it.b === 'Ariston' ? 'sq' : ''}"></span><span class="pw2">${esc(it.pw)}</span></div>
   <h4>${esc(it.m)}</h4>
   <p class="hk">${esc(it.hook)}</p>
   <p class="ds">${esc(it.d)}</p>

@@ -192,22 +192,22 @@ export const ABOUT: Link[] = [
 /** Logos des aides et qualifications. */
 export const LOGOS = [
   {
-    "file": "logo-maprimerenov.png",
+    "file": "logo-maprimerenov.webp",
     "alt": "MaPrimeRénov'",
     "href": "/financement-maprimerenov"
   },
   {
-    "file": "logo-cee.png",
+    "file": "logo-cee.webp",
     "alt": "Certificats d'économies d'énergie",
     "href": "/financement-prime-energie"
   },
   {
-    "file": "logo-rge-qualibat.png",
+    "file": "logo-rge-qualibat.webp",
     "alt": "RGE Qualibat",
     "href": "/qui-sommes-nous#labels"
   },
   {
-    "file": "logo-rge-qualipac.png",
+    "file": "logo-rge-qualipac.webp",
     "alt": "RGE QualiPAC (Qualit'EnR)",
     "href": "/qui-sommes-nous#labels"
   }
