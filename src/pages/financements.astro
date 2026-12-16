@@ -752,18 +752,18 @@ a.ccard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:
 <section class="fsec" aria-labelledby="dv-t">
   <div class="wrap"><div class="hd c rv"><span class="k">Comment ça marche</span><h2 id="dv-t">Votre devis, aides déduites.</h2><p>Faites défiler : voyez comment chaque aide fait baisser le prix, sur un exemple concret.</p></div></div>
   <div class="dscroll" id="dscroll"><div class="wrap dstick">
-    <ol class="dsteps" id="dsteps"><li style="--c:#174A65" data-i="0"><i>1</i><div><b>Le prix de vos travaux</b><span>Pompe à chaleur air/eau posée :<br>12 200 € HT, soit 14 640 € TTC<br>avec une TVA à 20 %.</span></div></li><li style="--c:#7A4CC2" data-i="1"><i>2</i><div><b>TVA à 5,5 %</b><span>Appliquée directement sur la facture :<br>1 769 € d'économie : 12 871 € TTC.</span></div></li><li style="--c:#5E8A0E" data-i="2"><i>3</i><div><b>Prime énergie déduite</b><span>9 460 € retirés de notre devis,<br>Coup de pouce Chauffage inclus.<br>Vous n'avancez rien.</span></div></li><li style="--c:#B7791F" data-i="3"><i>4</i><div><b>Éco-prêt pour le reste</b><span>3 411 € remboursés sans intérêts,<br>en petites mensualités.</span></div></li></ol>
+    <ol class="dsteps" id="dsteps"><li style="--c:#174A65" data-i="0"><i>1</i><div><b>Le prix de vos travaux</b><span>Pompe à chaleur air/eau posée :<br>11 564 € HT, soit 13 877 € TTC<br>avec une TVA à 20 %.</span></div></li><li style="--c:#7A4CC2" data-i="1"><i>2</i><div><b>TVA à 5,5 %</b><span>Appliquée directement sur la facture :<br>1 677 € d'économie : 12 200 € TTC.</span></div></li><li style="--c:#5E8A0E" data-i="2"><i>3</i><div><b>Prime énergie déduite</b><span>9 460 € retirés de notre devis,<br>Coup de pouce Chauffage inclus.<br>Vous n'avancez rien.</span></div></li><li style="--c:#B7791F" data-i="3"><i>4</i><div><b>Éco-prêt pour le reste</b><span>2 740 € remboursés sans intérêts,<br>en petites mensualités.</span></div></li></ol>
     <div class="ticket" id="ticket">
       <div class="th"><img src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie"><span>Devis type<br>Pompe à chaleur air/eau</span></div>
       <p class="exi"><b>Exemple illustratif</b><span>Foyer modeste</span><span>Zone H2</span><span>Maison de plus de 90 m²</span><span>Remplace une chaudière gaz</span></p>
       <ul class="tl">
-        <li><span class="lb"><span class="dot" style="background:#174A65"></span>Travaux (prix HT)</span><b>12 200 €</b></li>
-        <li id="l-tva"><span class="lb"><span class="dot" style="background:#7A4CC2"></span><span id="tva-l">TVA 20 %</span></span><b><s id="tva-s"></s><span id="tva-v">2 440 €</span></b></li>
+        <li><span class="lb"><span class="dot" style="background:#174A65"></span>Travaux (prix HT)</span><b>11 564 €</b></li>
+        <li id="l-tva"><span class="lb"><span class="dot" style="background:#7A4CC2"></span><span id="tva-l">TVA 20 %</span></span><b><s id="tva-s"></s><span id="tva-v">2 313 €</span></b></li>
         <li class="minus h" id="l-cee"><span class="lb"><span class="dot" style="background:#5E8A0E"></span>Prime énergie (CEE)</span><b>− 9 460 €</b></li>
       </ul>
-      <div class="tot"><span>Vous payez</span><b id="tot">14 640 €</b></div>
-      <div class="meter"><i id="meter" style="width:100%"></i></div><div class="mlab"><span id="pct">100 % du prix de départ</span><span>14 640 €</span></div>
-      <div class="ptz h" id="ptz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Avec l'éco-prêt à taux zéro sur 15 ans : <b>19 €/mois</b>, 0 € d'intérêts</span></div>
+      <div class="tot"><span>Vous payez</span><b id="tot">13 877 €</b></div>
+      <div class="meter"><i id="meter" style="width:100%"></i></div><div class="mlab"><span id="pct">100 % du prix de départ</span><span>13 877 €</span></div>
+      <div class="ptz h" id="ptz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Avec l'éco-prêt à taux zéro sur 15 ans : <b>15 €/mois</b>, 0 € d'intérêts</span></div>
       <span class="stamp" id="stamp">Aides déduites</span>
     </div>
   </div></div>
@@ -806,17 +806,17 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fan = $('fan'); requestAnimationFrame(() => setTimeout(() => fan.classList.remove('pre'), 120));
 /* ---------- devis piloté au défilement ---------- */
 const eur = n => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, '\u00a0') + ' €';
-const ST = [{tot:14640, tva:0, cee:0, ptz:0}, {tot:12871, tva:1}, {tot:3411, tva:1, cee:1}, {tot:3411, tva:1, cee:1, ptz:1}];
-let shown = 14640, cur = -1, anim;
+const ST = [{tot:13877, tva:0, cee:0, ptz:0}, {tot:12200, tva:1}, {tot:2740, tva:1, cee:1}, {tot:2740, tva:1, cee:1, ptz:1}];
+let shown = 13877, cur = -1, anim;
 function setTot(to){ cancelAnimationFrame(anim); const from = shown, t0 = performance.now(), d = reduce ? 0 : 450;
   const f = t => { const p = d ? Math.min(1, (t - t0) / d) : 1, v = from + (to - from) * (1 - Math.pow(1 - p, 3)); $('tot').textContent = eur(v); shown = v; if (p < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
 function show(i){
   if (i === cur) return; cur = i; const s = Object.assign({tva:0, cee:0, ptz:0}, ST[i]);
   document.querySelectorAll('#dsteps li').forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('past', k < i); });
-  $('tva-l').textContent = s.tva ? 'TVA 5,5 %' : 'TVA 20 %'; $('tva-v').textContent = s.tva ? '671 €' : '2 440 €'; $('tva-s').textContent = s.tva ? '2 440 €' : '';
+  $('tva-l').textContent = s.tva ? 'TVA 5,5 %' : 'TVA 20 %'; $('tva-v').textContent = s.tva ? '636 €' : '2 313 €'; $('tva-s').textContent = s.tva ? '2 313 €' : '';
   $('l-cee').classList.toggle('h', !s.cee); $('ptz').classList.toggle('h', !s.ptz);
   setTot(s.tot); $('tot').classList.toggle('good', i > 0);
-  $('meter').style.width = (s.tot / 14640 * 100) + '%'; $('pct').textContent = Math.round(s.tot / 14640 * 100) + ' % du prix de départ';
+  $('meter').style.width = (s.tot / 13877 * 100) + '%'; $('pct').textContent = Math.round(s.tot / 13877 * 100) + ' % du prix de départ';
   $('stamp').classList.toggle('on', i >= 2); $('ticket').classList.toggle('st', i >= 2);
 }
 const sc = $('dscroll');
