@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
     <div class="ftop">
       <div class="brand">
         <img src="/logo-pyramide-energie-horizontal-blanc.svg" alt="Pyramide Énergie" width="185" height="58" loading="lazy" />
-        <p>{SITE.tagline}. Nous concevons votre projet, prenons en charge vos demandes de primes et réalisons les travaux avec nos équipes.</p>
+        <p>{SITE.tagline}. Nous concevons votre projet, prenons en charge vos demandes de primes et réalisons les travaux avec nos équipes, en Île-de-France et partout en France.</p>
       </div>
       <ul class="ct">
         <li class="big"><a href={SITE.phoneHref}><Icon name="tel" /><span>{SITE.phone}</span></a></li>
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="cols">
-      <div><p class="h6">Rénovation énergétique</p><ul>{solutions.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
+      <div><p class="h6">Nos travaux</p><ul>{solutions.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
       <div><p class="h6">Aides &amp; Primes</p><ul>{FINANCEMENTS.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
       <div>
         <p class="h6">Pyramide Énergie</p>

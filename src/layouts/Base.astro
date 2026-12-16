@@ -33,7 +33,7 @@ const business = {
   email: SITE.email,
   address: { '@type': 'PostalAddress', streetAddress: SITE.street, postalCode: SITE.postalCode, addressLocality: SITE.city, addressCountry: 'FR' },
   openingHours: SITE.openingHours,
-  areaServed: 'Île-de-France',
+  areaServed: [{ '@type': 'AdministrativeArea', name: 'Île-de-France' }, { '@type': 'Country', name: 'France' }],
 };
 const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---

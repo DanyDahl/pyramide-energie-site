@@ -117,10 +117,10 @@ export const SOLUTIONS: { group: string; items: Link[]; more: { href: string; ti
         "sub": "Lumière et confort"
       },
       {
-        "href": "/projet?travaux=interieur",
+        "href": "/renovation-interieure",
         "icon": "brush",
-        "title": "Travaux intérieurs",
-        "sub": "Parlez-en à un conseiller"
+        "title": "Rénovation intérieure",
+        "sub": "Second œuvre, salles de bain…"
       }
     ],
     "more": null
