@@ -359,4 +359,23 @@ footer.ft .legal > span{color:#9FB6C6}
 @media(prefers-reduced-motion:reduce){.opp{transition:none}}
 .opp .os{display:none}
 @media(max-width:600px){.opp .ol{display:none}.opp .os{display:block}.opp b{font-size:14px}.opp a{margin-top:6px}.opp small{margin-top:4px}}
-.mega .tagn{display:table;margin:4px 0 0}
+
+/* menu : ligne « Jusqu'à 100 % financée » + point vert sur « Nos travaux » */
+.mega a.ml small.hl,.drawer .dl small.hl{display:flex;align-items:center;gap:6px;margin-top:3px;color:#4A700C;font:600 12.5px/1.3 Inter,sans-serif}
+.mega a.ml small.hl::before,.drawer .dl small.hl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #EEF4DF;flex:none}
+.drawer .dl .dt{display:flex;flex-direction:column}
+.drawer .dl small.hl{margin-top:2px;font-size:12px}
+.hnav .lk .ndot{position:relative;top:-7px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fff;margin-right:-4px}
+@media(prefers-reduced-motion:no-preference){.hnav .lk .ndot{animation:ndot 2.6s ease-in-out 3}}
+@keyframes ndot{0%,100%{box-shadow:0 0 0 2px #fff}50%{box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(148,193,31,.35)}}
+/* cartes : bandeau sur la pompe à chaleur air/eau */
+article.card .ph{position:relative}
+.ribn{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#2F4A08;border-radius:999px;padding:6px 11px 6px 9px;font:600 12.5px/1.2 Inter,sans-serif;box-shadow:0 8px 20px -10px rgba(23,74,101,.5)}
+.ribn::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.aidp{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:9px 11px;border-radius:12px;background:#F1F8E4;color:#2F4A08;font-size:13.5px;line-height:1.45}
+.aidp b{font-weight:600}
+/* encart : vignette photo */
+.opp .oth{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}
+@media(max-width:600px){.opp .oth{width:48px;height:48px}}
+.mega a.ml small.hl{white-space:nowrap;font-size:12px}
+.drawer summary .ndot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin:0 auto 10px 6px;flex:none}

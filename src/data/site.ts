@@ -58,7 +58,7 @@ export const SOLUTIONS: { group: string; items: Link[]; more: { href: string; ti
         "icon": "pac",
         "title": "Pompe à chaleur air/eau",
         "sub": "Remplace votre chaudière",
-        "tag": "Aides renforcées"
+        "tag": "Jusqu'à 100 % financée"
       },
       {
         "href": "/pompe-a-chaleur-air-air",
