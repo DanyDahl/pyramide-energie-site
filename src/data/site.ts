@@ -193,21 +193,29 @@ export const ABOUT: Link[] = [
 export const LOGOS = [
   {
     "file": "logo-maprimerenov.webp",
+    "w": 317,
+    "h": 200,
     "alt": "MaPrimeRénov'",
     "href": "/financement-maprimerenov"
   },
   {
     "file": "logo-cee.webp",
+    "w": 515,
+    "h": 200,
     "alt": "Certificats d'économies d'énergie",
     "href": "/financement-prime-energie"
   },
   {
     "file": "logo-rge-qualibat.webp",
+    "w": 167,
+    "h": 200,
     "alt": "RGE Qualibat",
     "href": "/qui-sommes-nous#labels"
   },
   {
     "file": "logo-rge-qualipac.webp",
+    "w": 609,
+    "h": 200,
     "alt": "RGE QualiPAC (Qualit'EnR)",
     "href": "/qui-sommes-nous#labels"
   }

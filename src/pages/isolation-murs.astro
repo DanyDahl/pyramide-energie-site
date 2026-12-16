@@ -340,7 +340,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
 .pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
-.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .hk{margin:0;font-weight:600;color:var(--green-d);font-size:15.5px;line-height:1.4}
 .pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
 .pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
@@ -575,7 +575,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .mcard .sw{height:64px;border-radius:14px;position:relative;overflow:hidden}.mcard .sw svg{display:block}
 .mcard h4{margin:4px 0 0;font:600 19px/1.25 Poppins,sans-serif}
-.mcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15px}
+.mcard .hk{margin:0;font-weight:600;color:var(--green-d);font-size:15px}
 .mcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
 .mcard dl{margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
 .mcard dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
@@ -904,19 +904,19 @@ const AIDE = () => `<div class="aides"><div class="calc"><div class="lbl">Les ai
   <div class="cta"><a class="btn b-green" href="/simulateur?produit=${PAGE === 'hub' ? 'ite' : PAGE}">Calculer mes aides</a><a class="btn b-wline" href="/#fin">Être contacté</a></div>
   <p class="note">Montant maximal pour un foyer aux revenus modestes ou très modestes, logement de plus de 2 ans dans les zones climatiques les plus froides. Le même barème s'applique par l'extérieur et par l'intérieur. La prime est déduite directement de notre offre. Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>`;
 /* ---------- rendu ---------- */
-const cardHTML = s => `<article class="card" data-id="${s.id}"><div class="ph"><img src="${s.img}" alt="${esc(s.name)}" loading="eager"></div>
+const cardHTML = s => `<article class="card" data-id="${s.id}"><div class="ph"><img src="${s.img}" srcset="${s.img.replace('.webp','-800.webp')} 800w, ${s.img.replace('.webp','-1200.webp')} 1200w, ${s.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}" loading="eager"></div>
   <div class="tx"><h2><a class="cover" href="${URL_OF[s.id]}">${s.name}</a></h2><p>${esc(s.card)}</p>${URG()}
   <div class="aid"><span>Aides : Prime énergie (CEE)</span><a class="sim" href="/simulateur?produit=${s.id}">Estimer mes aides</a></div>
   <span class="go">Découvrir la solution →</span></div></article>`;
 const cards = document.getElementById('cards');
-if (cards) cards.innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(cardHTML).join('') + (PAGE === 'hub' ? '' : `<article class="card"><div class="ph"><img src="/sol-pac-ext.webp" alt="Pompe à chaleur" loading="lazy"></div><div class="tx"><h2><a class="cover" href="/chauffage">Nos solutions de chauffage</a></h2><p>Pompe à chaleur air/eau, air/air, chauffe-eau thermodynamique : une maison bien isolée se chauffe avec un équipement plus petit, donc moins cher.</p><div class="aid"><span>Aides : Prime énergie (CEE) avec Coup de pouce</span></div><span class="go">Découvrir nos solutions →</span></div></article>`);
+if (cards) cards.innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(cardHTML).join('') + (PAGE === 'hub' ? '' : `<article class="card"><div class="ph"><img src="/sol-pac-ext.webp" srcset="/sol-pac-ext-800.webp 800w, /sol-pac-ext-1200.webp 1200w, /sol-pac-ext.webp 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="Pompe à chaleur" loading="lazy"></div><div class="tx"><h2><a class="cover" href="/chauffage">Nos solutions de chauffage</a></h2><p>Pompe à chaleur air/eau, air/air, chauffe-eau thermodynamique : une maison bien isolée se chauffe avec un équipement plus petit, donc moins cher.</p><div class="aid"><span>Aides : Prime énergie (CEE) avec Coup de pouce</span></div><span class="go">Découvrir nos solutions →</span></div></article>`);
 const sub = document.getElementById('sub');
 if (sub) sub.innerHTML = S.map(s => `<a href="${URL_OF[s.id]}"${s.id === PAGE ? ' aria-current="page"' : ''}>${s.name}</a>`).join('');
 const ch = document.getElementById('chapters');
 if (ch) { const s = S.find(x => x.id === PAGE); ch.innerHTML = `<section class="ch" id="${s.id}"><div class="wrap">
   <div class="lead"><div><span class="k">${s.k}</span><h1>${esc(s.h)}</h1><p>${esc(s.p)}</p>${URG()}
     <ul class="ben">${s.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
-    <figure><img src="${s.img}" alt="${esc(s.name)}"><figcaption>${s.id === 'ite' ? 'Panneaux isolants chevillés, puis sous-enduit armé et enduit de finition' : 'Ossature, isolant et pare-vapeur avant les plaques de plâtre'}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
+    <figure><img src="${s.img}" srcset="${s.img.replace('.webp','-800.webp')} 800w, ${s.img.replace('.webp','-1200.webp')} 1200w, ${s.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}"><figcaption>${s.id === 'ite' ? 'Panneaux isolants chevillés, puis sous-enduit armé et enduit de finition' : 'Ossature, isolant et pare-vapeur avant les plaques de plâtre'}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
   <div class="adv"><span class="k">Les avantages du procédé</span><h3>Pourquoi choisir l'isolation ${s.id === 'ite' ? 'par l\'extérieur' : 'par l\'intérieur'}</h3><ul>${s.adv.map(([ic,b,t]) => `<li>${I(IC[ic])}<b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
   ${poseBlock(s.id)}
   <div class="mats"><span class="k">Exemples de solutions que nous posons</span><h3>Des isolants choisis pour votre maison</h3><div class="grid">${s.mats.map(m => `<article class="mcard"><div class="sw">${SW(m.t, m.c)}</div><h4>${esc(m.n)}</h4><p class="hk">${esc(m.hook)}</p><p class="ds">${esc(m.d)}</p><dl>${m.sp.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`).join('')}</div>

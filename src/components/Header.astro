@@ -24,7 +24,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
         <div class="mega sol">
           {SOLUTIONS.map(({ group, items, more }) => (
             <div class="col">
-              <h6>{group}</h6>
+              <p class="h6">{group}</p>
               {more && (
                 <a class="ml all" href={more.href}><span class="mi"><Icon name="grid" /></span><span><b>{more.title}</b></span></a>
               )}
@@ -71,11 +71,11 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="scrim"></div>
   <div class="dpanel" role="dialog" aria-label="Menu">
     <div class="dhead">
-      <img src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie" />
+      <img width="185" height="58" src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie" />
       <button class="xbtn" type="button" data-drawer="close" aria-label="Fermer le menu"><Icon name="x" /></button>
     </div>
     <div class="db">
@@ -85,7 +85,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
         <div class="dl">
           {SOLUTIONS.map(({ group, items, more }) => (
             <>
-              <h6>{group}</h6>
+              <p class="h6">{group}</p>
               {more && <a href={more.href}><span class="mi"><Icon name="grid" /></span>{more.title}</a>}
               {items.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}</a>)}
             </>

@@ -27,10 +27,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="cols">
-      <div><h6>Rénovation énergétique</h6><ul>{solutions.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
-      <div><h6>Aides &amp; Primes</h6><ul>{FINANCEMENTS.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
+      <div><p class="h6">Rénovation énergétique</p><ul>{solutions.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
+      <div><p class="h6">Aides &amp; Primes</p><ul>{FINANCEMENTS.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
       <div>
-        <h6>Pyramide Énergie</h6>
+        <p class="h6">Pyramide Énergie</p>
         <ul>
           <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
           <li><a href="/flash-renovation">Les flash de la rénovation</a></li>
@@ -40,9 +40,9 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div class="lab">
-        <h6>Nos qualifications</h6>
+        <p class="h6">Nos qualifications</p>
         <ul class="plogos ft-logos" aria-label="Nos qualifications et les aides que nous mobilisons">
-          {LOGOS.map((l) => <li><a href={l.href}><img src={`/partenaires/${l.file}`} alt={l.alt} loading="lazy" /></a></li>)}
+          {LOGOS.map((l) => <li><a href={l.href}><img src={`/partenaires/${l.file}`} width={l.w} height={l.h} alt={l.alt} loading="lazy" decoding="async" /></a></li>)}
         </ul>
       </div>
     </div>

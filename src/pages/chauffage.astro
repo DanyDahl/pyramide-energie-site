@@ -340,7 +340,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
 .pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
-.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .hk{margin:0;font-weight:600;color:var(--green-d);font-size:15.5px;line-height:1.4}
 .pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
 .pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
@@ -806,7 +806,7 @@ const PCARD = (it, f, id) => `<article class="pcard">
   <div class="pf"><span>Réf. fournisseur ${esc(it.ref)}</span>${f.v ? `<button type="button" class="pick2" data-pick="${f.v}" data-for="${id}">Voir le schéma ↑</button>` : ''}</div>
 </article>`;
 const REFS = id => { const r = REF[id]; if (!r) return ''; return `<div class="refs" data-id="${id}"><div class="rh"><div><span class="k">Nos équipements</span><h3>Exemples de matériel que nous installons</h3></div>${r.badge ? `<span class="badge">${CHECK}${r.badge}</span>` : ''}</div>
-  ${r.fams.length > 1 ? `<div class="seg fams2" role="tablist">${r.fams.map((f,i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${f.n}</button>`).join('')}</div>` : ''}
+  ${r.fams.length > 1 ? `<div class="seg fams2" role="group">${r.fams.map((f,i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${f.n}</button>`).join('')}</div>` : ''}
   ${r.fams.map((f,i) => `<div class="pgrid" data-f="${i}"${i ? ' hidden' : ''}>${f.items.map(it => PCARD(it, f, id)).join('')}</div>`).join('')}
   <p class="pnote">Puissances et capacités présentées à titre d'exemple : nous dimensionnons l'équipement selon votre logement.</p></div>`; };
 function initShow(el){
@@ -819,7 +819,7 @@ function initShow(el){
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL = {air:'var(--air)', ref:'var(--green)', hot:'var(--hot)', cold:'var(--cold)', elec:'#E4B42A'};
 document.getElementById('cards').innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(s => `<article class="card" data-id="${s.id}">
-  <div class="ph"><img src="${s.card.img}" alt="${esc(s.name)}" loading="eager"></div>
+  <div class="ph"><img src="${s.card.img}" srcset="${s.card.img.replace('.webp','-800.webp')} 800w, ${s.card.img.replace('.webp','-1200.webp')} 1200w, ${s.card.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}" loading="eager"></div>
   <div class="tx"><h2><a class="cover" href="${URL_OF[s.id]}">${s.name}</a></h2><p>${esc(s.card.p)}</p>
   ${s.aid.urg ? URG() : ''}<div class="aid"><span>Aides : ${s.aid.names}</span><a class="sim" href="/simulateur?produit=${s.id}">Estimer mes aides</a></div>
   <span class="go">Découvrir la solution →</span></div></article>`).join('');
@@ -828,7 +828,7 @@ const SUBN = document.getElementById('sub'); if (SUBN) SUBN.innerHTML = S.map(s 
   <div class="lead">
     <div><span class="k">${s.k}</span><h1 id="h-${s.id}">${esc(s.h)}</h1><p>${esc(s.p)}</p>${s.aid.urg ? URG() : ""}
       <ul class="ben">${s.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
-    <figure><img src="${s.fig.img}" alt="${esc(s.fig.cap)}" loading="lazy"><figcaption>${esc(s.fig.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure>
+    <figure><img fetchpriority="high" src="${s.fig.img}" srcset="${s.fig.img.replace('.webp','-800.webp')} 800w, ${s.fig.img.replace('.webp','-1200.webp')} 1200w, ${s.fig.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.fig.cap)}"><figcaption>${esc(s.fig.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure>
   </div>
   ${TECH[s.id] ? `<div class="tech"><h3>${TECH[s.id].t}</h3><div class="tgrid">${TECH[s.id].cards.map(t => `<article class="tcard" data-v="${t.v}"><h4>${t.n}</h4><p>${esc(t.p)}</p><ul>${t.a.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ideal"><b>Idéale si</b> ${esc(t.i)}</p><button type="button" class="btn b-line" data-pick="${t.v}">Voir ce schéma ↓</button></article>`).join('')}</div></div>` : ''}
   <div class="hscroll"><div class="how" id="how-${si}" data-id="${s.id}">

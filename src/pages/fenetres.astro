@@ -340,7 +340,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
 .pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
-.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .hk{margin:0;font-weight:600;color:var(--green-d);font-size:15.5px;line-height:1.4}
 .pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
 .pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
@@ -575,7 +575,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .mcard .sw{height:64px;border-radius:14px;position:relative;overflow:hidden}.mcard .sw svg{display:block}
 .mcard h4{margin:4px 0 0;font:600 19px/1.25 Poppins,sans-serif}
-.mcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15px}
+.mcard .hk{margin:0;font-weight:600;color:var(--green-d);font-size:15px}
 .mcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
 .mcard dl{margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
 .mcard dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
@@ -763,10 +763,10 @@ document.getElementById('sub').innerHTML = SOL.map(s => `<a href="${s.url}"${s.i
 document.getElementById('chapters').innerHTML = `<section class="ch" id="${PAGE}"><div class="wrap">
   <div class="lead"><div><span class="k">${esc(D.k)}</span><h1>${esc(D.h)}</h1><p>${esc(D.p)}</p>${URG()}
     <ul class="ben">${D.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
-    <figure><img src="${D.img}" alt="${esc(D.k)}"><figcaption>${esc(D.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
+    <figure><img fetchpriority="high" src="${D.img}" srcset="${D.img.replace('.webp','-800.webp')} 800w, ${D.img.replace('.webp','-1200.webp')} 1200w, ${D.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(D.k)}"><figcaption>${esc(D.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
   <div class="adv"><span class="k">Les avantages</span><h3>${esc(D.advT)}</h3><ul>${D.adv.map(([ic,b,t]) => `<li>${I(IC[ic])}<b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
   ${poseBlock()}
-  <div class="mats"><span class="k">${esc(D.matsK)}</span><h3>${esc(D.matsT)}</h3>${D.refs ? `<div class="pgrid vref">${D.refs.map(it => `<article class="pcard"><div class="ph"><span class="lg"><img loading="lazy" decoding="async" src="/logo/atlantic.webp" alt="${esc(it.b)}"></span><span class="pw2">${esc(it.pw)}</span></div><span class="pref">${esc(it.t)}</span><h4>${esc(it.m)}</h4><p class="hk">${esc(it.hook)}</p><p class="ds">${esc(it.d)}</p><dl class="sp">${it.specs.map(([k,x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="pf"><span>Réf. fabricant ${esc(it.ref)}</span></div></article>`).join('')}</div>` : `<div class="grid">${D.mats.map(m => `<article class="mcard"><div class="sw">${m.ic ? `<div class="ic">${I(IC[m.ic])}</div>` : SW(m.t, m.c)}</div><h4>${esc(m.n)}</h4><p class="hk">${esc(m.hook)}</p><p class="ds">${esc(m.d)}</p><dl>${m.sp.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`).join('')}</div>`}
+  <div class="mats"><span class="k">${esc(D.matsK)}</span><h3>${esc(D.matsT)}</h3>${D.refs ? `<div class="pgrid vref">${D.refs.map(it => `<article class="pcard"><div class="ph"><span class="lg"><img width="600" height="122" loading="lazy" decoding="async" src="/logo/atlantic.webp" alt="${esc(it.b)}"></span><span class="pw2">${esc(it.pw)}</span></div><span class="pref">${esc(it.t)}</span><h4>${esc(it.m)}</h4><p class="hk">${esc(it.hook)}</p><p class="ds">${esc(it.d)}</p><dl class="sp">${it.specs.map(([k,x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="pf"><span>Réf. fabricant ${esc(it.ref)}</span></div></article>`).join('')}</div>` : `<div class="grid">${D.mats.map(m => `<article class="mcard"><div class="sw">${m.ic ? `<div class="ic">${I(IC[m.ic])}</div>` : SW(m.t, m.c)}</div><h4>${esc(m.n)}</h4><p class="hk">${esc(m.hook)}</p><p class="ds">${esc(m.d)}</p><dl>${m.sp.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`).join('')}</div>`}
     ${D.matsNote ? `<p class="pnote">${esc(D.matsNote)}</p>` : ''}</div>
   <div class="aides"><div class="calc"><div class="lbl">Les financements pour cette solution</div>${URG()}
     ${D.aid.lines.map(([l, sub, v]) => `<div class="r"><span class="op"></span><span class="nm">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="up">jusqu'à</span><b>${esc(v)}</b></div>`).join('')}
@@ -774,7 +774,7 @@ document.getElementById('chapters').innerHTML = `<section class="ch" id="${PAGE}
     <div class="cta">${D.sim ? `<a class="btn b-green" href="/simulateur?produit=${D.sim}">Calculer mes aides</a>` : ''}<a class="btn ${D.sim ? 'b-wline' : 'b-green'}" href="/#fin">Être contacté</a><a class="btn b-wline" href="/financements">Tous les financements</a></div>
     <p class="note">${esc(D.aid.note)} Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>
 </div></section>`;
-document.getElementById('cards').innerHTML = SOL.filter(s => s.id !== PAGE).map(s => `<article class="card"><div class="ph"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"></div><div class="tx"><h2><a class="cover" href="${s.url}">${s.name}</a></h2><p>${esc(s.p)}</p><span class="go">Découvrir la solution →</span></div></article>`).join('');
+document.getElementById('cards').innerHTML = SOL.filter(s => s.id !== PAGE).map(s => `<article class="card"><div class="ph"><img src="${s.img}" srcset="${s.img.replace('.webp','-800.webp')} 800w, ${s.img.replace('.webp','-1200.webp')} 1200w, ${s.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}" loading="lazy"></div><div class="tx"><h2><a class="cover" href="${s.url}">${s.name}</a></h2><p>${esc(s.p)}</p><span class="go">Découvrir la solution →</span></div></article>`).join('');
 document.querySelectorAll('.pscroll').forEach(initPose);
 const FIT = () => document.querySelectorAll('.pose').forEach(fitFig); FIT(); addEventListener('resize', FIT); addEventListener('load', FIT);
 }

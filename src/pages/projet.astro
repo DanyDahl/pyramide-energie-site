@@ -492,7 +492,7 @@ function recapRows(f){
 function done(){
   const f = saved;
   $('stl').innerHTML = STEPS.map((s, i) => `<li class="done"><button type="button" tabindex="-1"><i>${I(IC.chk)}</i><span class="lb">${s.t}</span></button></li>`).join('');
-  $('card').innerHTML = `<div class="done st"><div class="print-head"><img src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie"><span>Fiche projet · ${new Date(f.cree).toLocaleDateString('fr-FR')}</span></div>
+  $('card').innerHTML = `<div class="done st"><div class="print-head"><img width="185" height="58" src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie"><span>Fiche projet · ${new Date(f.cree).toLocaleDateString('fr-FR')}</span></div>
     <div class="seal no-print">${I(IC.chk)}</div><h2>Merci ${esc(f.prenom)}, votre fiche projet est enregistrée.</h2>
     <span class="ref">Numéro de dossier <b>${f.ref}</b></span>
     <ol class="tl"><li><i>1</i><b>Un conseiller vous rappelle</b><span>${f.creneau.length ? esc(f.creneau.map(v => L(CRE, v).toLowerCase()).join(' ou ')) + ', ' : ''}pour faire le point sur votre projet.</span></li><li><i>2</i><b>Visite de votre logement</b><span>Un technicien valide les mesures et les choix techniques.</span></li><li><i>3</i><b>Votre proposition</b><span>Un devis détaillé, aides déjà déduites.</span></li></ol>

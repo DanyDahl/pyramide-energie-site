@@ -18,7 +18,7 @@ items.forEach(it => {
 document.addEventListener('click', e => { if (!e.target.closest('.hnav')) closeAll(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); dr(false); } });
 const drawer = $('#drawer');
-const dr = on => { if (!drawer) return; drawer.classList.toggle('open', on); drawer.setAttribute('aria-hidden', String(!on)); document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) $('.xbtn', drawer).focus(); };
+const dr = on => { if (!drawer) return; drawer.classList.toggle('open', on); drawer.setAttribute('aria-hidden', String(!on)); drawer.inert = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) $('.xbtn', drawer).focus(); };
 /* liens téléphone : ouverts hors du cadre de la page (sinon certains navigateurs bloquent l'appel) */
 $$('a[href^="tel:"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 $$('[data-drawer]').forEach(b => b.addEventListener('click', () => dr(b.dataset.drawer === 'open')));

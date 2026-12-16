@@ -194,7 +194,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
         <h1 class="punch">Bien chez soi toute l'année.</h1>
         <p class="lead"><strong style="color:var(--green-d)">Les économies en prime.</strong> Profitez de votre maison autrement et découvrez ce qui peut la rendre plus douce à vivre et plus légère à chauffer.</p>
         <div class="acts"><a class="btn b-green" href="/simulateur">Estimer mes aides</a><a class="btn b-blue" href="/projet">Parlons de votre projet</a></div>
-        <ul class="hlogos no-kw" aria-label="Nos qualifications et les aides que nous mobilisons"><li><img loading="lazy" decoding="async" src="/partenaires/logo-maprimerenov.webp" alt="MaPrimeRénov'"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-cee.webp" alt="Certificats d'économies d'énergie"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-rge-qualibat.webp" alt="RGE Qualibat"></li><li><img loading="lazy" decoding="async" src="/partenaires/logo-rge-qualipac.webp" alt="RGE QualiPAC"></li></ul>
+        <ul class="hlogos no-kw" aria-label="Nos qualifications et les aides que nous mobilisons"><li><img width="317" height="200" loading="lazy" decoding="async" src="/partenaires/logo-maprimerenov.webp" alt="MaPrimeRénov'"></li><li><img width="515" height="200" loading="lazy" decoding="async" src="/partenaires/logo-cee.webp" alt="Certificats d'économies d'énergie"></li><li><img width="167" height="200" loading="lazy" decoding="async" src="/partenaires/logo-rge-qualibat.webp" alt="RGE Qualibat"></li><li><img width="609" height="200" loading="lazy" decoding="async" src="/partenaires/logo-rge-qualipac.webp" alt="RGE QualiPAC"></li></ul>
       </div>
     </div>
     <div class="blk env" data-b="env" id="g-env">
@@ -293,8 +293,10 @@ const SP = {};
 const loadImg = src => { if (imgs[src]) return imgs[src];
   if (src.includes('#')) { /* image d'une planche (mobile) : 5 × 5 vues de 768 × 432 */
     const [u, k] = src.split('#'), i = +k; if (!SP[u]) SP[u] = loadImg(u); const sp = SP[u];
-    return imgs[src] = {sp, sx: (i % 5) * 768, sy: Math.floor(i / 5) * 432, fw: 768, fh: 432, naturalWidth: 768, naturalHeight: 432, get complete(){ return sp.complete && sp.naturalWidth > 0; }};
-  } const im = new Image(); pending++; im.onload = im.onerror = () => { pending--; act--; pump(); }; imgs[src] = im; Q.push(src); pump(); return im; };
+    return imgs[src] = {sp, sx: (i % 5) * 768, sy: Math.floor(i / 5) * 432, fw: 768, fh: 432, naturalWidth: 768, naturalHeight: 432, get complete(){ return !!sp.ok; }};
+  } const im = new Image(); pending++; im.onerror = () => { pending--; act--; pump(); };
+  /* décodage hors du fil principal avant le premier dessin (évite les à-coups) */
+  im.onload = () => { act--; pump(); (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { im.ok = true; pending--; dirty = true; }); }; imgs[src] = im; Q.push(src); pump(); return im; };
 /* file de chargement : 6 images à la fois, dans l'ordre du film ; le plan demandé passe devant */
 const Q = []; let act = 0;
 function pump(){ while (act < 6 && Q.length) { const s = Q.shift(), im = imgs[s]; if (im.src) continue; act++; im.decoding = 'async'; im.src = s; } }
@@ -317,14 +319,14 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 function size(){ dirty = true; const r = cv.getBoundingClientRect(), d = Math.min(LITE ? 1.5 : 2, devicePixelRatio || 1, Math.max(1, (LITE ? 768 : 1440) / Math.max(1, r.width))); cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); }
 const DI = (im, x, y, w, h) => im.sp ? ctx.drawImage(im.sp, im.sx, im.sy, im.fw, im.fh, x, y, w, h) : ctx.drawImage(im, x, y, w, h);
 function draw(im, scale=1, ox=50, oy=50, alpha=1){
-  if (!im || !im.complete || !im.naturalWidth) return false;
+  if (!im || !im.complete || !im.naturalWidth || (!im.sp && !im.ok)) return false;
   const W = cv.width, H = cv.height, ir = im.naturalWidth/im.naturalHeight, cr = W/H;
   let w = W, h = H; if (ir > cr) w = H*ir; else h = W/ir;
   w *= scale; h *= scale;
   const x = (W - w) * ox/100, y = (H - h) * oy/100;
   ctx.globalAlpha = alpha; DI(im, x, y, w, h); ctx.globalAlpha = 1; return true;
 }
-const nearest = (list, f) => { for (let d = 0; d < list.length; d++) { for (const k of [f-d, f+d]) { const im = imgs[list[k]]; if (im && im.complete && im.naturalWidth) return im; } } return null; };
+const nearest = (list, f) => { for (let d = 0; d < list.length; d++) { for (const k of [f-d, f+d]) { const im = imgs[list[k]]; if (im && im.complete && im.naturalWidth && (im.sp || im.ok)) return im; } } return null; };
 function render(scene, t){
   ctx.clearRect(0,0,cv.width,cv.height);
   if (scene === 'reveal') {
@@ -341,7 +343,7 @@ function render(scene, t){
       const R = {x: tx*u, y: ty*u, w: 1 + (tw-1)*u, h: 1 + (th-1)*u}, W = cv.width, H = cv.height;
       const a = clamp((u - .72) / .28), bl = Math.sin(Math.PI*a) * 16 * (W/1400);
       if (bl > .3) ctx.filter = `blur(${bl.toFixed(1)}px)`;
-      if (env && env.complete && env.naturalWidth) ctx.drawImage(env, R.x*env.naturalWidth, R.y*env.naturalHeight, R.w*env.naturalWidth, R.h*env.naturalHeight, 0, 0, W, H);
+      if (env && env.ok) ctx.drawImage(env, R.x*env.naturalWidth, R.y*env.naturalHeight, R.w*env.naturalWidth, R.h*env.naturalHeight, 0, 0, W, H);
       if (f0 && a > 0) { ctx.globalAlpha = ease(a); DI(f0, 0, 0, W, H); ctx.globalAlpha = 1; }
       ctx.filter = 'none';
       return;
@@ -350,7 +352,7 @@ function render(scene, t){
   }
   if (g.zoom) {
     /* le séjour : on s'approche dans le plan de base lui-même, puis on avance doucement vers l'intérieur */
-    const im = imgs['/env_hi.webp']; if (!im || !im.complete || !im.naturalWidth) { draw(imgs['/env.webp']); return; }
+    const im = imgs['/env_hi.webp']; if (!im || !im.ok) { draw(imgs['/env.webp']); return; }
     const [zx, zy, zw, zh] = g.zoom, u = ease(clamp(t/.85)), extra = 1 + .1*ease(clamp((t-.6)/.4));
     let w = 1 + (zw-1)*u, h = 1 + (zh-1)*u, x = zx*u, y = zy*u;
     const cx = x + w/2, cy = y + h/2; w /= extra; h /= extra; x = cx - w/2; y = cy - h/2;
@@ -361,7 +363,7 @@ function render(scene, t){
     /* recalage mesuré : la 1re image du plan est ramenée exactement sur le plan de base, puis relâchée pendant le mouvement */
     const [s0, tx, ty, sp] = g.align, k = 1 - ease(t/sp), W = cv.width, H = cv.height, s = 1 + (s0-1)*k;
     const im = nearest(FR[g.clip], Math.round(t*(FR[g.clip].length-1)));
-    if (im && im.complete && im.naturalWidth) DI(im, tx*k*W/1920, ty*k*H/1080, s*W, s*H);
+    if (im && im.complete && im.naturalWidth && (im.sp || im.ok)) DI(im, tx*k*W/1920, ty*k*H/1080, s*W, s*H);
     const a = clamp(1 - t/.12); if (a > 0 && FR.reveal) { ctx.globalAlpha = a; draw(nearest(FR.reveal, FR.reveal.length-1)); ctx.globalAlpha = 1; }
     return;
   }
