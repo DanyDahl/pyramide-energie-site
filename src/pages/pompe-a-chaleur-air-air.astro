@@ -1,0 +1,926 @@
+---
+import Base from '../layouts/Base.astro';
+import EndBand from '../components/EndBand.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment fonctionne une pompe à chaleur air/air ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une unité extérieure capte la chaleur de l'air et l'envoie vers des unités murales installées dans vos pièces, qui diffusent un air chaud en hiver. En été, le cycle s'inverse et les mêmes unités vous rafraîchissent."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce la même chose qu'une climatisation réversible ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, c'est le même appareil : une pompe à chaleur air/air chauffe en hiver et climatise en été. Deux saisons de confort avec un seul équipement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-elle chauffer toute la maison ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, avec une unité murale par pièce à vivre : c'est ce qu'on appelle un multisplit. Chaque pièce se règle séparément, à la bonne température. Pour une seule grande pièce, un monosplit suffit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles économies par rapport à des radiateurs électriques ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une pompe à chaleur air/air consomme 3 à 4 fois moins d'énergie que des convecteurs électriques pour la même chaleur. C'est la solution idéale si vous chauffez aujourd'hui à l'électricité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Produit-elle de l'eau chaude ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, elle chauffe et rafraîchit l'air. Pour réduire aussi votre facture d'eau chaude, vous pouvez la compléter par un chauffe-eau thermodynamique."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce bruyant ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les unités intérieures sont très silencieuses, à peine perceptibles la nuit en mode confort. L'unité extérieure est placée avec soin pour rester discrète."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Les travaux sont-ils importants ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non : pas de plomberie ni de radiateurs à installer. Les liaisons passent dans une goulotte discrète et la pose se fait en général en une journée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-on la piloter à distance ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, la plupart de nos modèles se pilotent depuis une application sur votre téléphone : vous retrouvez une maison à la bonne température en rentrant."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles aides pour une pompe à chaleur air/air ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La Prime énergie (CEE). Elle peut atteindre 1 770 € pour un foyer très modeste, dans une maison de plus de 2 ans des zones les plus froides, avec un équipement haute performance chauffant plus de 130 m². Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ai-je droit à MaPrimeRénov' ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, la pompe à chaleur air/air n'est pas financée par MaPrimeRénov'. La Prime énergie, elle, est accessible à tous les foyers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Existe-t-il un Coup de pouce pour la pompe à chaleur air/air ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, le Coup de pouce Chauffage est réservé aux pompes à chaleur air/eau qui remplacent une chaudière fioul, gaz ou charbon. La pompe à chaleur air/air bénéficie de la Prime énergie classique."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "De quoi dépend le montant de la Prime énergie ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De vos revenus, de votre zone climatique, de la surface chauffée par la pompe à chaleur et du type de logement (maison ou appartement). Plus la surface chauffée est grande, plus la prime est élevée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Je suis locataire ou j'habite en appartement : ai-je droit à la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. La Prime énergie est ouverte aux locataires (avec l'accord du propriétaire pour les travaux) comme aux propriétaires, en maison comme en appartement de plus de 2 ans."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles conditions pour obtenir la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La pompe à chaleur doit être performante (rendement saisonnier SCOP d'au moins 3,9) et d'une puissance de 12 kW au plus, installée par un professionnel. La prime doit être engagée avant la signature du devis : nous nous en chargeons avec vous."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce que je dois avancer la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, la Prime énergie est déduite directement de notre offre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Le montant affiché par le simulateur est-il définitif ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://pyramide-energie.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Solutions de chauffage",
+        "item": "https://pyramide-energie.com/chauffage"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Pompe à chaleur air/air",
+        "item": "https://pyramide-energie.com/chauffage/pompe-a-chaleur-air-air"
+      }
+    ]
+  }
+];
+---
+<Base title={"Pompe à chaleur air/air (climatisation réversible) : aides et installation | Pyramide Énergie"} description={"Chauffage l'hiver, fraîcheur l'été : la pompe à chaleur air/air consomme 3 à 4 fois moins que des radiateurs électriques. Modèles installés, Prime énergie (CEE) : estimez vos aides."} section="sol" schema={schema} tri>
+  <style is:inline slot="head">
+/* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
+   IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
+   PICTURE: photo réelle de chaque équipement + schéma animé de la maison (fonctionnement / raccordement)
+   COLOUR and TYPE: fond #F7F8F8, vert Pyramide, bleu pétrole ; orange chaleur réservé aux flux chauds des schémas ; Poppins + Inter
+   LAYOUT: vitrine 3 cartes, sous-menu collant, 3 chapitres identiques, comparatif, appel final */
+:root{color-scheme:light;--bg:#F7F8F8;--ink:#1E2328;--soft:#4A5157;--mute:#6B7378;--green:#94C11F;--green-d:#4E7410;--green-l:#EEF4DF;--blue:#174A65;--blue-2:#1F5A7A;--line:#E3E7DD;--hot:#E8833A;--cold:#5B9BD5;--air:#8DBBD3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:background .2s,border-color .2s;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-green{background:var(--green);color:#16200A}.b-green:hover{background:#86B01A}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{background:transparent;border:1px solid #C9D3D8;color:var(--blue)}.b-line:hover{border-color:var(--blue)}
+.b-wline{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}.b-wline:hover{border-color:#fff}
+.k{font-weight:600;color:var(--green-d);font-size:15px}
+.tri{position:fixed;top:0;right:0;border-top:110px solid var(--green);border-left:110px solid transparent;z-index:35;pointer-events:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px;max-width:1320px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px;align-items:center}
+.nav a{text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--green-d)}
+.nav .btn{margin-right:clamp(0px,5vw,66px)}
+/* vitrine */
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:28px}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.hero .intro p{margin:0;color:var(--soft);font-size:17px;max-width:32em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(23,74,101,.45)}
+.card.hl{border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .aid{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.card .aid span{font-size:13.5px;color:var(--mute)}.card .aid b{font:700 20px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.card .go{font-weight:600;color:var(--blue);font-size:14.5px}
+.pick{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick span{font-weight:600;margin-right:4px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:500 14.5px Inter,sans-serif;cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
+/* sous-menu */
+.sub{position:sticky;top:80px;z-index:20;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:16px 14px 14px;border-bottom:3px solid transparent;color:var(--mute)}
+.sub a.on{color:var(--ink);border-color:var(--green);font-weight:600}
+/* chapitres */
+.ch{padding:clamp(48px,6vw,96px) 0 0}
+.ch+.ch{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,96px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lead h1,.lead h2{font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 14px}
+.lead>div>p{margin:0 0 20px;color:var(--soft);font-size:17px}
+.ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ben li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.ben svg{flex:none;width:26px;height:26px;color:var(--green-d)}
+.ben b{display:block;font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.lead figure{margin:0;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.lead figure img{width:100%;height:100%;object-fit:cover}
+.lead figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.lead figure .tag{position:absolute;right:0;top:0;border-top:80px solid var(--green);border-left:80px solid transparent}
+/* schéma */
+.hscroll{margin-top:clamp(28px,4vw,48px);height:calc(100vh + var(--n,4) * 55vh);position:relative}
+.how{position:sticky;top:142px;height:calc(100vh - 156px);max-height:840px;overflow:hidden;align-content:start;grid-template-rows:auto auto minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.how .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.how h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:40px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fig{position:relative;background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 72%,#E9EEE3 72%);border-radius:18px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:12px 14px 12px 56px;position:relative;cursor:pointer;font-size:15px;line-height:1.45;color:var(--soft)}
+.steps li button b{display:block;color:var(--ink);font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.steps li button i{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px Poppins,sans-serif;font-style:normal;background:var(--blue);color:#fff}
+.steps.cx li button i{background:var(--green);color:#16200A}
+.steps li button:hover,.steps li button[aria-pressed=true]{background:var(--bg);border-color:var(--line)}
+.steps[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+/* svg */
+.sv .house{fill:#fff;stroke:#BFCBD1;stroke-width:2}
+.sv .roof{fill:#3C4650}
+.sv .floor{stroke:#BFCBD1;stroke-width:2}
+.sv .eq{fill:#fff;stroke:#5E6B73;stroke-width:2}
+.sv .eqd{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .fan{fill:none;stroke:#5E6B73;stroke-width:2}
+.sv .fl{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 9;animation:flow 1.1s linear infinite}
+.sv .fl.air{stroke:var(--air)}.sv .fl.ref{stroke:var(--green)}.sv .fl.hot{stroke:var(--hot)}.sv .fl.cold{stroke:var(--cold)}.sv .fl.elec{stroke:#E4B42A;stroke-dasharray:3 7}
+.sv .solid{stroke-dasharray:none;animation:none}
+@keyframes flow{to{stroke-dashoffset:-38}}
+.sv .mk circle{stroke:#fff;stroke-width:3}
+.sv .mk text{font:700 19px Poppins,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.sv .mk.f circle{fill:var(--blue)}.sv .mk.c circle{fill:var(--green)}.sv .mk.c text{fill:#16200A}
+.sv .c-only{display:none}.cx-mode .sv .c-only{display:inline}.cx-mode .sv .f-only{display:none}
+.cx-mode .sv .fl{animation:none}
+.sv [data-s]{transition:opacity .3s}
+.focus .sv [data-s]:not(.on){opacity:.3}
+.sv .comp .cbody{fill:#5E6B73;transition:fill .3s}.sv .comp .cheat{opacity:0;transition:opacity .3s}.sv .comp .cheat path{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linecap:round}
+.sv .comp .clbl{opacity:0;font:600 15px Inter,sans-serif;fill:#C2410C;transition:opacity .3s}
+.focus .sv .comp.on .cbody{fill:var(--hot);filter:drop-shadow(0 0 8px rgba(232,131,58,.9))}.focus .sv .comp.on .cheat,.focus .sv .comp.on .clbl{opacity:1}
+.sv .warm{fill:var(--hot);opacity:.14}
+/* aides */
+.aides{margin-top:20px;background:var(--blue);color:#fff;border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:clamp(18px,3vw,40px);align-items:center;position:relative;overflow:hidden}
+.aides::after{content:"";position:absolute;right:0;bottom:0;border-bottom:70px solid var(--green);border-left:70px solid transparent}
+.aides .lbl{font-size:15px;color:#C9DCE6}
+.aides .amt{font:700 clamp(40px,4.4vw,60px)/1 Poppins,sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-top:6px}
+.aides .amt small{font:500 .36em Inter,sans-serif;color:#C9DCE6;display:block;margin-bottom:4px;letter-spacing:0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;font-size:15px}
+.dl div:last-child{border:0}
+.dl span{color:#C9DCE6}.dl b{white-space:nowrap}
+.urg{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#FFF1E0;color:#8A3B00;border:1px solid #F5C89A;border-radius:999px;padding:6px 14px 6px 12px;font-weight:600;font-size:13px;line-height:1.3;margin:10px 0 2px}
+.urg i{width:9px;height:9px;border-radius:50%;background:#F06A00;flex:none;box-shadow:0 0 0 0 rgba(240,106,0,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,106,0,0)}100%{box-shadow:0 0 0 0 rgba(240,106,0,0)}}
+.calc .urg{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.urg i{animation:none}}
+.aides .note{grid-column:1/-1;font-size:13px;color:#A9C3D1;margin:0;max-width:62em}
+.aides .cta{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+/* comparatif */
+.cmp{padding-top:clamp(56px,7vw,110px);padding-bottom:20px}
+.cmp h2{font-size:clamp(28px,3vw,40px);font-weight:600;margin:8px 0 24px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 16px Poppins,sans-serif;background:var(--bg)}
+tbody th{font-weight:600;color:var(--soft);width:22%}
+tr:last-child td,tr:last-child th{border-bottom:0}
+td .y{color:var(--green-d);font-weight:600}td .n{color:var(--mute)}
+td.amt{font:700 18px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.final{margin:clamp(40px,5vw,72px) 0 clamp(56px,7vw,100px);background:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,2.8vw,38px);font-weight:600}
+.final p{margin:8px 0 0;color:var(--soft)}
+.final .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+.card .aid{flex-wrap:wrap}.card .aid span{font-size:14px;color:var(--soft)}
+.card .sim{position:relative;z-index:2;font-weight:600;font-size:14px;color:var(--green-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.card h2 a.cover{text-decoration:none}.card h2 a.cover::after{content:"";position:absolute;inset:0;z-index:1}
+.aides{grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important}
+.calc{display:flex;flex-direction:column;max-width:600px;width:100%}
+.calc .lbl{margin-bottom:10px}
+.calc .r{display:grid;grid-template-columns:22px minmax(0,1fr) auto 8.6rem;gap:0 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.calc .op{font:600 18px Poppins,sans-serif;color:var(--green)}
+.calc .nm{font-size:16px;font-weight:500}.calc .nm small{display:block;font-size:13.5px;color:#A9C3D1;font-weight:400}
+.calc .up{justify-self:end;font-size:13px;color:#A9C3D1;white-space:nowrap}
+.calc b{justify-self:end;font:600 18px Poppins,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc .tot{border-bottom:0;border-top:2px solid rgba(255,255,255,.5);margin-top:-1px;padding-top:14px}
+.calc .tot .nm{font:600 17px Poppins,sans-serif}.calc .tot b{font:700 clamp(26px,2.6vw,34px)/1 Poppins,sans-serif;color:#fff}
+.calc .r:only-of-type{border-bottom:0}
+.aides .cta{flex-direction:column}
+/* showroom */
+.pw.swall{transform:translate(-50%,-50%) translateY(-10px)}.pw.swall.in{opacity:1;transform:translate(-50%,-50%)}
+.pw.swall .pi{filter:drop-shadow(0 22px 26px rgba(30,40,45,.22))}
+.pw.floor .pi{filter:drop-shadow(0 10px 18px rgba(30,40,45,.18))}
+.stage.studio .bgi{filter:blur(18px) brightness(1.06) saturate(.85)}
+.stage.studio::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:0}
+.stage.studio:has(.swall)::after{display:none}
+.stage.studio .capt{top:14px;bottom:auto}
+.pinfo .pref{font-size:13px;color:var(--mute);font-weight:500}
+
+.refs{margin-top:clamp(28px,4vw,48px)}
+.refs .rh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.refs h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);color:#2F4A08;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.badge svg{width:18px;height:18px;flex:none}
+
+.refs .rh h3{margin-top:4px}
+.show{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.stage .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s,transform .8s}
+.stage.studio .bgi{filter:blur(14px) brightness(1.08) saturate(.8);transform:scale(1.08)}
+.stage.studio::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 62%,rgba(255,255,255,.85),rgba(255,255,255,.25) 70%,transparent);z-index:0}
+.pw{position:absolute;z-index:1;opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.pw .pi{display:block;width:100%;height:100%;object-fit:contain;filter:sepia(.06) saturate(1.02) brightness(.98) contrast(1.02)}
+.pw.floor{transform:translate(-50%,-100%) translateY(-14px)}
+.pw.floor.in{opacity:1;transform:translate(-50%,-100%)}
+.pw.floor::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(25,30,30,.55),rgba(25,30,30,0));z-index:-1;filter:blur(3px)}
+.pw.wall{transform:translate(-50%,0) translateY(-10px)}
+.pw.wall.in{opacity:1;transform:translate(-50%,0)}
+.pw.wall .pi{filter:sepia(.06) brightness(.99) drop-shadow(6px 16px 14px rgba(40,35,30,.22))}
+.pw.out{opacity:0}
+.tagm{position:absolute;left:14px;top:14px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--soft)}
+.stage.studio .tagm{display:none}
+.capt{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px -14px rgba(0,0,0,.4);font-weight:600;font-size:14px}
+.capt .cl{height:18px;width:auto}.capt .cl.sq{height:26px}
+.soon{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(247,248,248,.55);backdrop-filter:blur(6px)}
+.soon[hidden]{display:none}.soon img{height:30px}.soon b{font:600 20px Poppins,sans-serif}.soon span{font-size:14px;color:var(--mute)}
+.pane{padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.fams2 button[aria-pressed=true]{background:var(--blue);color:#fff}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:500;font-size:15px;min-height:56px;transition:border-color .2s,background .2s}
+.plist button:hover{border-color:var(--line);background:#fff}
+.plist button[aria-pressed=true]{border-color:var(--green);background:#fff;box-shadow:0 8px 20px -16px rgba(23,74,101,.5)}
+.plist .lg{display:flex;align-items:center;height:30px}.plist .lg img.sq{max-height:34px}.plist .lg img{max-height:24px;max-width:96px;width:auto}
+.pinfo{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.pinfo img{height:26px;width:auto;align-self:flex-start}.pinfo img.sq{height:40px}
+.pinfo h4{margin:4px 0 0;font:600 20px Poppins,sans-serif}
+.pinfo p{margin:0;color:var(--soft);font-size:15px}
+.pinfo .pick2{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:14px}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.pane{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.capt{display:none!important}.plist button{grid-template-columns:72px minmax(0,1fr)}.plist .lg img{max-width:72px;max-height:20px}.capt{font-size:12.5px;padding:6px 10px}.capt .cl{height:14px}}
+@media(prefers-reduced-motion:reduce){.pw,.stage .bgi,.pcard{transition:none}}
+.fams2{display:inline-flex;margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:stretch}
+.pgrid[hidden]{display:none}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .25s,transform .25s}
+.pcard:hover{box-shadow:0 22px 44px -30px rgba(23,74,101,.45);transform:translateY(-2px)}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+.pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
+.pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
+.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
+.pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.pcard .sp div:last-child{border-bottom:0}
+.pcard dt{color:var(--mute)}.pcard dd{margin:0;font-weight:600;text-align:right}
+.pcard .pf{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.pcard .pick2{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:13.5px}
+.pnote{margin:14px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.fams2{display:flex;width:100%}.fams2 button{flex:1}.pcard{padding:18px 16px 14px}}
+
+@media(max-width:640px){.calc .r{grid-template-columns:18px minmax(0,1fr) 6.4em}.calc .up{display:none}.calc b::before{content:"jusqu'à ";font:400 12px Inter,sans-serif;color:#A9C3D1}.calc .tot{grid-template-columns:18px minmax(0,1fr)}.calc .tot b{grid-column:2;justify-self:start;margin-top:8px}.aides{grid-template-columns:minmax(0,1fr)!important}}
+/* schémas v2 */
+.how{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.cfg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:-6px}
+.cfg[hidden]{display:none}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grp>span{font-size:14px;color:var(--mute);font-weight:500}
+.cfg .seg button[aria-pressed=true]{background:var(--green);color:#16200A}
+.cnote{margin:0 0 12px;font-size:14.5px;color:var(--soft);background:var(--green-l);border-radius:14px;padding:12px 14px}
+.cnote b{color:#2F4A08}
+.layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.layers[hidden]{display:none}.layers>span{color:var(--mute);font-weight:500}
+.lchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;min-height:36px;font:500 13.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lchip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid #9AA6AD;background:#fff}
+.lchip[aria-pressed=true]{border-color:var(--blue)}.lchip[aria-pressed=true]::before{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--blue)}
+.fig{background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 80%)}
+.sv .house{fill:#FBFCFC;stroke:#AEBBC2;stroke-width:5}
+.sv .wall{stroke:#AEBBC2;stroke-width:4}
+.sv .furn rect{fill:#E8EDF0}
+.sv .room rect{fill:#fff;stroke:#DCE3E6}.sv .room text{font:600 13px Inter,sans-serif;fill:#6B7378}
+.sv .eqlbl{font:600 12.5px Inter,sans-serif;fill:#4A5157}
+.sv .tab rect{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .insul{fill:none;stroke:#C7D3DA;stroke-width:2;stroke-dasharray:3 3}
+.sv .goul{fill:#F3F5F6;stroke:#C7D3DA;stroke-width:1.5}
+.sv .fl.ret{stroke:#F2B98E}.sv .fl.ecs{stroke:#D64545}.sv .fl.cond{stroke:#9DB9CF;stroke-width:3}
+.sv .rev{animation-direction:reverse}
+.cx-mode .sv .fl{animation:none;stroke-dasharray:none}.cx-mode .sv .fl.elec{stroke-dasharray:4 5}
+.how:not(.cx-mode) .sv .L.elec{display:none}
+.hide-ref .L.ref,.hide-hyd .L.hyd,.hide-chauf .L.chauf,.hide-ecs .L.ecs,.hide-cond .L.cond,.hide-elec .L.elec,.hide-cold .L.cold,.hide-air .L.air{display:none}
+.swipe{display:none;margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.tech{margin-top:clamp(28px,4vw,48px)}
+.tech h3{font-size:clamp(22px,2vw,28px);font-weight:600;margin-bottom:16px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,box-shadow .3s}
+.tcard.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.tcard h4{margin:0;font:600 20px Poppins,sans-serif}
+.tcard p{margin:0;color:var(--soft);font-size:15px}
+.tcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.tcard li{padding-left:24px;position:relative;font-size:15px}.tcard li::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.tcard .ideal{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px}.tcard .ideal b{color:var(--green-d)}
+.tcard .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:1000px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;padding:clamp(16px,2.2vw,28px)!important;gap:14px clamp(16px,2.4vw,32px)!important}}
+.how .fig{width:min(100%, calc((min(100vh - 156px, 840px) - 250px) * 1.786));margin:0 auto}
+.how .scol{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.how .hnum{display:block;font-weight:600;font-size:13.5px;color:var(--green-d);margin:0 0 8px}
+.how .col:first-child{min-height:0}
+@media(max-width:1000px){.how{top:122px;height:calc(100vh - 132px);max-height:none;grid-template-rows:auto auto auto auto;gap:10px;padding:14px}.how .fig{width:100%}
+  .how .cnote,.how .legend,.how .layers{display:none!important}.how .scol{overflow:visible}.how .steps li{display:none}.how .steps li.cur{display:block}.how h3{font-size:19px}.how .steps li button{padding-top:10px;padding-bottom:10px}}
+@media(max-width:700px){.how .cfg{flex-direction:row;flex-wrap:wrap;gap:6px}.how .grp{flex-direction:row}.how .grp>span{display:none}.how .fig svg{min-width:520px}.how .swipe{display:none}}
+@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.fig{overflow-x:auto}.fig svg{min-width:680px}.swipe{display:block}.cfg{flex-direction:column;align-items:stretch}.grp{flex-direction:column;align-items:stretch;gap:6px}.cfg .seg,.vw{display:flex;width:100%}.cfg .seg button,.vw button{flex:1;padding:0 8px;font-size:13.5px;line-height:1.2}.how .hd{flex-direction:column;align-items:stretch}}
+@media(max-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .card:last-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}.aides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aides .cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:900px){
+  .nav{display:none}.top .wrap{min-height:64px}.logo img{height:40px}.tri{border-top-width:64px;border-left-width:64px}
+  .tel{display:inline-flex!important}.sub{top:64px}html{scroll-padding-top:120px}
+  .hero .intro,.lead{grid-template-columns:minmax(0,1fr)}
+  .lead figure{order:-1;aspect-ratio:16/10}
+}
+@media(max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child{grid-column:auto}
+  .card .ph{aspect-ratio:16/9}
+  .ben{grid-template-columns:minmax(0,1fr)}
+  .aides{grid-template-columns:minmax(0,1fr)}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}
+  .stack td,.stack th{display:flow-root;border:0;padding:4px 0 4px 8.6em;width:auto}.stack tbody th{padding-left:0;font-family:Poppins;color:var(--ink);font-size:16px}
+  .stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.6em;color:var(--mute);font-weight:500}
+  .stack tr.row-h{display:none}
+}
+.tel{display:none;align-items:center;gap:8px;margin-left:auto;margin-right:40px;min-height:42px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.tel svg{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv .fl{animation:none}.card,.card .ph img{transition:none}}
+
+/* schéma « fonctionnement » seul, plus grand ; colonne d'étapes plus discrète */
+.how .vw{display:none!important}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2.75fr) minmax(0,1fr)!important}
+  .how .fig{width:min(100%, calc((min(100vh - 156px, 860px) - 190px) * 1.786))}}
+.how .cnote{font-size:13px!important;line-height:1.5;padding:10px 12px!important}
+.how .hnum{font-size:12.5px}
+.steps{gap:4px}
+.steps li button{font-size:13px;line-height:1.45;padding:9px 10px 9px 44px}
+.steps li button b{font-size:13.5px;margin-bottom:1px}
+.steps li button i{width:26px;height:26px;font-size:13px;left:10px;top:9px}
+.legend{font-size:12.5px;margin-top:8px}
+
+/* mobile : l'étape en cours toujours visible, au-dessus du schéma ; hauteurs en svh (barres du navigateur déduites) */
+@media(max-width:1000px){
+  .how{display:flex!important;flex-direction:column;height:calc(100svh - 132px)!important;gap:8px!important;padding:12px!important}
+  .how .hd{order:0}.how .hd h3{font-size:18px!important}
+  .how .cfg{order:1;margin:0}
+  .how .scol{order:2;flex:none}
+  .how .col:first-child{order:3;flex:1;min-height:0;display:flex;flex-direction:column}
+  .how .fig{flex:1;min-height:0;width:100%!important;overflow-x:auto;overflow-y:hidden;border-radius:16px}
+  .how .fig svg{height:100%;width:auto!important;min-width:0!important;max-width:none;display:block}
+  .how .hnum{margin:0 0 4px}
+  .how .steps li.cur button{padding-top:8px!important;padding-bottom:8px!important}
+  .cfg .seg button{min-height:36px!important}
+}
+.crumb{font-size:13.5px;color:var(--mute);padding-top:22px}.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}.crumb li+li::before{content:"›";margin-right:6px;color:#A5ADB2}.crumb a{text-decoration:none;color:var(--blue)}.crumb a:hover{text-decoration:underline}
+.page .ch{padding-top:clamp(20px,3vw,40px)}
+.sub a[aria-current=page]{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--green)}
+.faq{padding-top:clamp(56px,7vw,110px)}
+.faq>.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.faq h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.faq h3{font-size:19px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}.faq h3::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--green)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#CFE0A6;box-shadow:0 14px 30px -24px rgba(23,74,101,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:15px 52px 15px 18px;font-weight:600;font-size:15.5px;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--green-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E7410' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.faq .a li{padding-left:16px;position:relative}.faq .a li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card .aid{flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px}
+.faq .a{padding:0 18px 16px;color:var(--soft);font-size:15px;line-height:1.65}.faq .a a{color:var(--blue);font-weight:600}
+.others{padding-top:clamp(56px,7vw,110px)}.others h2{font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:6px 0 20px}
+.others .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.others .cards .card:last-child{grid-column:auto}
+@media(max-width:900px){.faq .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.others .cards{grid-template-columns:minmax(0,1fr)}}
+  </style>
+<main class="page">
+<nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/chauffage">Solutions de chauffage</a></li><li aria-current="page">Pompe à chaleur air/air</li></ol></nav>
+<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"></div></nav>
+<div id="chapters"></div>
+<section class="wrap faq" aria-labelledby="faq-t"><div class="hd"><div><span class="k">Questions fréquentes</span><h2 id="faq-t">Vos questions, nos réponses</h2></div><a class="btn b-line" href="/simulateur?produit=pac-air-air">Estimer mes aides</a></div><div class="grid"><div><h3>Le fonctionnement</h3><details><summary>Comment fonctionne une pompe à chaleur air/air ?</summary><div class="a">Une unité extérieure capte la chaleur de l'air et l'envoie vers des unités murales installées dans vos pièces, qui diffusent un air chaud en hiver. En été, le cycle s'inverse et les mêmes unités vous rafraîchissent.</div></details><details><summary>Est-ce la même chose qu&#x27;une climatisation réversible ?</summary><div class="a">Oui, c'est le même appareil : une pompe à chaleur air/air chauffe en hiver et climatise en été. Deux saisons de confort avec un seul équipement.</div></details><details><summary>Peut-elle chauffer toute la maison ?</summary><div class="a">Oui, avec une unité murale par pièce à vivre : c'est ce qu'on appelle un multisplit. Chaque pièce se règle séparément, à la bonne température. Pour une seule grande pièce, un monosplit suffit.</div></details><details><summary>Quelles économies par rapport à des radiateurs électriques ?</summary><div class="a">Une pompe à chaleur air/air consomme 3 à 4 fois moins d'énergie que des convecteurs électriques pour la même chaleur. C'est la solution idéale si vous chauffez aujourd'hui à l'électricité.</div></details><details><summary>Produit-elle de l&#x27;eau chaude ?</summary><div class="a">Non, elle chauffe et rafraîchit l'air. Pour réduire aussi votre facture d'eau chaude, vous pouvez la compléter par un <a href="/chauffe-eau-thermodynamique">chauffe-eau thermodynamique</a>.</div></details><details><summary>Est-ce bruyant ?</summary><div class="a">Les unités intérieures sont très silencieuses, à peine perceptibles la nuit en mode confort. L'unité extérieure est placée avec soin pour rester discrète.</div></details><details><summary>Les travaux sont-ils importants ?</summary><div class="a">Non : pas de plomberie ni de radiateurs à installer. Les liaisons passent dans une goulotte discrète et la pose se fait en général en une journée.</div></details><details><summary>Peut-on la piloter à distance ?</summary><div class="a">Oui, la plupart de nos modèles se pilotent depuis une application sur votre téléphone : vous retrouvez une maison à la bonne température en rentrant.</div></details></div><div><h3>Les aides</h3><details><summary>Quelles aides pour une pompe à chaleur air/air ?</summary><div class="a">La Prime énergie (CEE). Elle peut atteindre 1 770 € pour un foyer très modeste, dans une maison de plus de 2 ans des zones les plus froides, avec un équipement haute performance chauffant plus de 130 m². Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details><details><summary>Ai-je droit à MaPrimeRénov&#x27; ?</summary><div class="a">Non, la pompe à chaleur air/air n'est pas financée par MaPrimeRénov'. La Prime énergie, elle, est accessible à tous les foyers.</div></details><details><summary>Existe-t-il un Coup de pouce pour la pompe à chaleur air/air ?</summary><div class="a">Non, le Coup de pouce Chauffage est réservé aux pompes à chaleur air/eau qui remplacent une chaudière fioul, gaz ou charbon. La pompe à chaleur air/air bénéficie de la Prime énergie classique.</div></details><details><summary>De quoi dépend le montant de la Prime énergie ?</summary><div class="a">De vos revenus, de votre zone climatique, de la surface chauffée par la pompe à chaleur et du type de logement (maison ou appartement). Plus la surface chauffée est grande, plus la prime est élevée.</div></details><details><summary>Je suis locataire ou j&#x27;habite en appartement : ai-je droit à la prime ?</summary><div class="a">Oui. La Prime énergie est ouverte aux locataires (avec l'accord du propriétaire pour les travaux) comme aux propriétaires, en maison comme en appartement de plus de 2 ans.</div></details><details><summary>Quelles conditions pour obtenir la prime ?</summary><div class="a">La pompe à chaleur doit être performante (rendement saisonnier SCOP d'au moins 3,9) et d'une puissance de 12 kW au plus, installée par un professionnel. La prime doit être engagée avant la signature du devis : nous nous en chargeons avec vous.</div></details><details><summary>Est-ce que je dois avancer la prime ?</summary><div class="a">Non, la Prime énergie est déduite directement de notre offre.</div></details><details><summary>Le montant affiché par le simulateur est-il définitif ?</summary><div class="a">Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details></div></div></section>
+<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions de chauffage</h2><div class="cards" id="cards"></div></section>
+<EndBand product="pac-air-air" />
+</main>
+<script is:inline>window.PAGE = "pac-air-air";</script>
+<script is:inline>
+{
+const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  eco:'<path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  snow:'<path d="M12 2v20M4 6l16 12M20 6L4 18"/>',
+  room:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h9"/>',
+  leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>',
+  quiet:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1 1 1 5 0 6"/>',
+  euro:'<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/>'
+};
+const PAGE = window.PAGE || 'hub';
+const URL_OF = {'pac-air-eau':'/pompe-a-chaleur-air-eau', 'pac-air-air':'/pompe-a-chaleur-air-air', 'ballon':'/chauffe-eau-thermodynamique'};
+const CET_FIN = '2027-01-01', CET_BONUS = new Date() < new Date(CET_FIN); // fin de la bonification ballon (devis signés jusqu'au 31/12/2026)
+const URG = () => { if (!CET_BONUS) return ''; const j = Math.ceil((new Date(CET_FIN) - new Date()) / 864e5); return `<span class="urg"><i></i>Prime bonifiée jusqu'au 31 décembre · ${j <= 1 ? 'dernier jour' : `plus que ${j} jours`}</span>`; };
+const S = [
+{
+  id:'pac-air-eau', name:'Pompe à chaleur air/eau', short:'PAC air/eau',
+  card:{img:'/sol-pac-ext.jpg', p:'Elle remplace votre chaudière et chauffe toute la maison et votre eau chaude, avec vos radiateurs actuels.'},
+  k:'Pompe à chaleur air/eau', h:'Toute la maison au chaud, pour une facture bien plus légère.',
+  p:'Elle remplace votre chaudière fioul ou gaz et se branche sur vos radiateurs ou votre plancher chauffant. Elle chauffe toute la maison et produit votre eau chaude, avec une énergie puisée gratuitement dans l\'air.',
+  ben:[['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Pour 1 kWh d\'électricité, elle restitue en moyenne 3 à 4 kWh de chaleur.'],['home','Vos radiateurs conservés','Elle s\'installe sur votre circuit de chauffage existant.'],['drop','L\'eau chaude en plus','Un ballon intégré couvre les besoins de toute la famille.'],['leaf','Fini le fioul et le gaz','Plus de livraisons, plus de cuve, une maison qui prend de la valeur.']],
+  fig:{img:'/sol-module.jpg', cap:'Le module intérieur, avec ballon d\'eau chaude intégré'},
+  aid:{total:'11 040 €', names:'Prime énergie (CEE) avec Coup de pouce Chauffage', lines:[['Prime énergie (CEE)','avec Coup de pouce Chauffage renforcé','11 040 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans en résidence principale, en remplacement d\'une chaudière fioul, gaz ou charbon, surface chauffée de 90 m² ou plus, dans les zones climatiques les plus froides (arrêté du 8 décembre 2026). Depuis le 11 décembre 2026, MaPrimeRénov\' ne finance plus la pompe à chaleur seule. La prime est déduite directement de notre offre.'},
+  cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-eau">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
+  cmp:{heat:'<span class="y">Toute la maison</span>', ecs:'<span class="y">En option</span> : selon la version, chauffage seul ou chauffage + eau chaude', cool:'<span class="n">Selon modèle</span>', on:'Vos radiateurs ou plancher chauffant', ideal:'Vous remplacez une chaudière fioul, gaz ou charbon', aid:'Prime énergie (CEE) avec Coup de pouce renforcé'}
+},
+{
+  id:'pac-air-air', name:'Pompe à chaleur air/air', short:'PAC air/air',
+  card:{img:'/sol-split.jpg', p:'Des diffuseurs muraux discrets qui chauffent l\'hiver et rafraîchissent l\'été, pièce par pièce.'},
+  k:'Pompe à chaleur air/air', h:'Bien au chaud l\'hiver, au frais l\'été.',
+  p:'Idéale si vous chauffez à l\'électricité ou si vous n\'avez pas de radiateurs à eau. Des unités murales diffusent un air doux dans les pièces de vie et les chambres, et inversent leur fonctionnement pour vous rafraîchir en été.',
+  ben:[['sun','Deux saisons de confort','Chauffage en hiver, rafraîchissement en été avec le même appareil.'],['eco','Jusqu\'à 3 à 4 fois moins d\'énergie','Bien plus économe que des convecteurs électriques.'],['room','Pièce par pièce','Chaque unité se règle séparément, à la bonne température.'],['quiet','Pose rapide et discrète','Pas de travaux de plomberie : quelques heures à une journée suffisent.']],
+  fig:{img:'/sol-split.jpg', cap:'Une unité murale dans le séjour'},
+  aid:{total:'1 770 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)','','1 770 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans dans les zones climatiques les plus froides, équipement à haute performance chauffant plus de 130 m². Cette solution n\'ouvre pas droit à MaPrimeRénov\'. La prime est déduite directement de notre offre.'},
+  cta:['<a class="btn b-green" href="/simulateur?produit=pac-air-air">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
+  cmp:{heat:'<span class="y">Pièce par pièce</span>', ecs:'<span class="n">Non</span>', cool:'<span class="y">Oui, réversible</span>', on:'Unités murales, sans radiateurs à eau', ideal:'Vous chauffez à l\'électricité et voulez aussi du frais l\'été', aid:'Prime énergie (CEE)'}
+},
+{
+  id:'ballon', name:'Chauffe-eau thermodynamique', short:'Chauffe-eau thermodynamique',
+  card:{img:'/sol-ballon.jpg', p:'Un chauffe-eau qui puise sa chaleur dans l\'air pour produire votre eau chaude à moindre coût.'},
+  k:'Chauffe-eau thermodynamique', h:'Votre eau chaude, environ trois fois moins chère à produire.',
+  p:'Il remplace votre cumulus électrique. Sa petite pompe à chaleur intégrée récupère la chaleur de l\'air pour chauffer l\'eau du ballon : douches, cuisine et salle de bains, sans changer vos habitudes.',
+  ben:[['euro','Une facture d\'eau chaude allégée','Il consomme environ trois fois moins qu\'un chauffe-eau électrique classique.'],['drop','De l\'eau chaude pour toute la famille','Des réservoirs de 200 à 270 litres, adaptés à votre foyer.'],['home','S\'installe à la place du cumulus','Dans un garage, un cellier ou une buanderie.'],['leaf','Un geste simple pour la planète','Une énergie puisée dans l\'air, renouvelable et gratuite.']],
+  fig:{img:'/sol-ballon.jpg', cap:'Un ballon de 200 litres dans le cellier'},
+  aid:{urg:true, total:CET_BONUS ? '1 420 €' : '200 €', names:'Prime énergie (CEE)', lines:[['Prime énergie (CEE)', CET_BONUS ? 'avec bonification' : '', CET_BONUS ? '1 420 €' : '200 €']], note:'Montant maximal pour un foyer aux revenus très modestes, maison de plus de 2 ans' + (CET_BONUS ? ', lorsque plus aucune chaudière fioul, gaz ou charbon ne produit l\'eau chaude après les travaux, pour un devis signé au plus tard le 31 décembre 2026.' : '.') + ' Non cumulable avec une pompe à chaleur air/eau qui produit déjà l\'eau chaude. La prime est déduite directement de notre offre.'},
+  cta:['<a class="btn b-green" href="/simulateur?produit=ballon">Calculer mes aides</a>','<a class="btn b-wline" href="/#fin">Être contacté</a>'],
+  cmp:{heat:'<span class="n">Non</span>', ecs:'<span class="y">Oui, 200 à 270 litres</span>', cool:'<span class="n">Non</span>', on:'Votre réseau d\'eau, à la place du cumulus', ideal:'Vous voulez réduire la facture d\'eau chaude', aid:'Prime énergie (CEE)'}
+}];
+/* ===================== Schémas en coupe : pièces, configurations, calques ===================== */
+const LAYERS = {ref:'Fluide frigorigène', hyd:'Liaisons hydrauliques', chauf:'Chauffage', ecs:'Eau chaude sanitaire', cond:'Condensats', elec:'Électricité'};
+const LEG = {air:['var(--air)','Air'], ref:['var(--green)','Fluide frigorigène'], hot:['var(--hot)','Eau de chauffage (départ)'], ret:['#F2B98E','Eau de chauffage (retour)'], ecs:['#D64545','Eau chaude sanitaire'], cold:['var(--cold)','Eau froide'], cond:['#9DB9CF','Condensats'], elec:['#E4B42A','Électricité']};
+const mkr = (x, y, t, kind, key, layer='') => `<g class="mk ${kind}${layer ? ' L ' + layer : ''}" data-s="${key}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 1}">${t}</text></g>`;
+const pill = (x, y, t) => `<g class="room"><rect x="${x}" y="${y - 15}" width="${t.length * 7.4 + 18}" height="22" rx="11"/><text x="${x + 9}" y="${y}">${t}</text></g>`;
+const lbl = (x, y, t, a='middle') => `<text class="eqlbl" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+function base(){
+  return `<rect x="0" y="480" width="1000" height="80" fill="#DCE5D2"/>
+  <path class="roof" d="M244 196 L610 76 L976 196 Z"/>
+  <rect class="house" x="260" y="196" width="700" height="284"/>
+  <line class="wall" x1="260" y1="330" x2="960" y2="330"/><line class="wall" x1="520" y1="330" x2="520" y2="480"/><line class="wall" x1="640" y1="196" x2="640" y2="330"/>
+  <g class="furn"><rect x="282" y="300" width="150" height="28" rx="6"/><rect x="288" y="290" width="40" height="14" rx="5"/>
+    <rect x="690" y="296" width="74" height="32" rx="4"/><rect x="706" y="250" width="42" height="34" rx="4" fill="none" stroke="#D5DDE1" stroke-width="2"/>
+    <rect x="858" y="322" width="90" height="8" rx="2"/><line x1="900" y1="246" x2="900" y2="322" stroke="#D5DDE1" stroke-width="2"/>
+    <rect x="824" y="442" width="112" height="34" rx="8"/><rect x="824" y="430" width="112" height="16" rx="7"/>
+    <rect x="290" y="448" width="0" height="0"/></g>
+  ${pill(272,220,'Chambre')}${pill(652,220,'Salle de bain')}${pill(272,354,'Garage')}${pill(532,354,'Salon')}
+  <g class="tab"><rect x="276" y="372" width="32" height="46" rx="4"/><path d="M282 382h20M282 390h20M282 398h20M282 406h20" stroke="#9AA6AD" stroke-width="2"/><path d="M294 375l-4 7h5l-4 7" stroke="#E4B42A" stroke-width="2" fill="none"/></g>
+  ${lbl(314,388,'Tableau','start')}${lbl(314,400,'électrique','start')}`;
+}
+function unit(x0, w=140, big=false){
+  const h = big ? 100 : 88, y = 474 - h, cx = x0 + 48;
+  return `<g><rect class="eq" x="${x0}" y="${y}" width="${w}" height="${h}" rx="8"/><circle class="fan" cx="${cx}" cy="${y + h/2}" r="${big ? 34 : 30}"/><path class="fan" d="M${cx} ${y + h/2 - 24}v48M${cx - 24} ${y + h/2}h48"/>
+    <rect x="${x0 + 10}" y="474" width="12" height="6" fill="#5E6B73"/><rect x="${x0 + w - 22}" y="474" width="12" height="6" fill="#5E6B73"/></g>${lbl(x0 + w/2, 508, 'Unité extérieure')}`;
+}
+/* compresseur : dessiné à part pour être mis en évidence à l'étape « Le compresseur fait monter la température » */
+function comp(x0, w=140, big=false, key='f2'){
+  const h = big ? 100 : 88, y = 474 - h, x = x0 + w - 44, cx = x + 14;
+  return `<g class="comp" data-s="${key}"><rect class="cbody" x="${x}" y="${y + 16}" width="28" height="${h - 32}" rx="4"/>
+    <g class="cheat"><path d="M${cx - 8} ${y + 6} q4 -6 0 -12 q-4 -6 0 -12M${cx} ${y + 6} q4 -6 0 -12 q-4 -6 0 -12M${cx + 8} ${y + 6} q4 -6 0 -12 q-4 -6 0 -12"/></g>
+    <text class="clbl" x="${x0 + w/2}" y="530" text-anchor="middle">Compresseur</text></g>`;
+}
+const airIn = (x, ys) => `<g class="f-only">${ys.map(y => `<path class="fl air" d="M${x} ${y} h44"/>`).join('')}</g>`;
+const rad = (x, y, w) => `<g><rect class="eq" x="${x}" y="${y}" width="${w}" height="36" rx="4"/>${Array.from({length: Math.floor(w/12) - 1}, (_, i) => `<line x1="${x + 12 + i*12}" y1="${y + 6}" x2="${x + 12 + i*12}" y2="${y + 30}" stroke="#B8C3C9" stroke-width="2"/>`).join('')}</g>`;
+const towel = (x, y) => `<g><rect class="eq" x="${x}" y="${y}" width="30" height="84" rx="4"/>${[14,28,42,56,70].map(d => `<line x1="${x + 4}" y1="${y + d}" x2="${x + 26}" y2="${y + d}" stroke="#B8C3C9" stroke-width="2"/>`).join('')}</g>`;
+const taps = `<g><path d="M752 284 v-10 h16" fill="none" stroke="#5E6B73" stroke-width="4" stroke-linecap="round"/><path d="M888 246 h24 l-4 8 h-16z" fill="#5E6B73"/></g>`;
+const thermo = `<g><rect class="eq" x="760" y="370" width="20" height="28" rx="4"/><circle cx="770" cy="381" r="5" fill="#94C11F"/></g>${lbl(770,420,'Thermostat')}`;
+const ecsNet = (y, rx) => `<path class="fl ecs" d="M460 ${y} H${rx} V204 H760 V274"/><path class="fl ecs" d="M760 204 H900 V246"/>${taps}`;
+const lbl2 = (x, y, a, b) => b ? lbl(x, y - 13, a) + lbl(x, y, b) : lbl(x, y, a);
+const coldIn = (x, bottom) => `<path class="fl cold" d="M372 548 V496 H${x} V${bottom}"/><rect x="378" y="489" width="14" height="14" rx="3" fill="#5B9BD5"/>`;
+const DRAW = {
+'pac-air-eau': c => {
+  const bi = c.type === 'bi';
+  let box, name, top, bx = 400, xr = 460, mid;
+  if (bi && c.ecs) { top = 360; mid = 420; name = ['Module +', 'ballon']; box = `<rect class="eq" x="400" y="360" width="60" height="118" rx="6"/><line x1="400" y1="410" x2="460" y2="410" stroke="#B8C3C9" stroke-width="2"/><rect x="420" y="372" width="20" height="10" rx="2" fill="#174A65"/>`; }
+  else if (bi) { top = 380; mid = 424; name = ['Module', 'hydraulique']; box = `<rect class="eq" x="400" y="380" width="60" height="86" rx="6"/><rect x="420" y="392" width="20" height="10" rx="2" fill="#174A65"/>`; }
+  else if (c.ecs) { top = 370; mid = 430; name = ['Ballon', 'd\'eau chaude']; box = `<rect class="eq" x="400" y="370" width="60" height="108" rx="22"/><rect x="420" y="392" width="20" height="10" rx="2" fill="#174A65"/>`; }
+  else { top = 404; mid = 430; bx = 408; xr = 452; name = ['Régulation']; box = `<rect class="eq" x="408" y="404" width="44" height="56" rx="5"/><rect x="420" y="414" width="20" height="9" rx="2" fill="#174A65"/>`; }
+  const link = bi
+    ? `<g class="L ref" data-s="f3 c1"><path class="fl ref" d="M210 440 H${bx}"/><path class="fl ref rev" d="M210 456 H${bx}"/></g>`
+    : `<g class="L hyd" data-s="f3 c1"><path class="fl hot" d="M210 440 H${bx}"/><path class="fl ret rev" d="M210 456 H${bx}"/><rect x="214" y="432" width="46" height="32" rx="6" class="insul"/></g>`;
+  const svg = base() + `
+  <g data-s="f1">${unit(bi ? 70 : 50, bi ? 140 : 160, !bi)}${airIn(4,[408,432,456])}</g>${comp(bi ? 70 : 50, bi ? 140 : 160, !bi)}
+  ${link}
+  <g data-s="f3 ${c.ecs ? 'f5' : ''}">${box}</g>${lbl2(430, top - 8, ...name)}
+  <g class="L chauf" data-s="f4 c2"><path class="fl hot" d="M${xr} 416 H478 V244 H800"/><path class="fl hot" d="M478 292 H540"/><path class="fl hot" d="M478 416 V436 H600"/>
+    <path class="fl ret" d="M630 318 V324 H948 V474 H470 V448 H${xr}"/><path class="fl ret" d="M830 316 V324"/><path class="fl ret" d="M700 464 V474"/></g>
+  <g data-s="f4">${rad(540,286,90)}${towel(800,236)}${rad(600,430,100)}</g>
+  ${c.ecs ? `<g class="L ecs" data-s="f5 c3">${ecsNet(top + 14, 470)}${coldIn(410, 478)}</g>` : ''}
+  <g data-s="c5">${thermo}</g>
+  <g class="L elec" data-s="c4"><path class="fl elec" d="M308 410 H${bx}"/><path class="fl elec" d="M276 396 H236 V392 H${bi ? 210 : 210}"/></g>
+  <g class="f-only">${mkr(84,362,1,'f','f1')}${mkr(186,362,2,'f','f2')}${bi ? mkr(430, mid, 3, 'f', 'f3') : mkr(340, 425, 3, 'f', 'f3')}${mkr(650,412,4,'f','f4')}${c.ecs ? mkr(918, 286, 5, 'f', 'f5') : ''}</g>
+  <g class="c-only">${mkr(340,425,'A','c','c1', bi ? 'ref' : 'hyd')}${mkr(500,370,'B','c','c2','chauf')}${c.ecs ? mkr(470,262,'C','c','c3','ecs') : ''}${mkr(236,366,'D','c','c4','elec')}${mkr(808,384,'E','c','c5')}</g>`;
+  const steps = [
+    ['L\'unité extérieure capte la chaleur de l\'air', 'Même par grand froid, l\'air extérieur contient des calories qu\'elle récupère.'],
+    ['Le compresseur fait monter la température', 'Le fluide qui circule dans la machine est comprimé : sa température grimpe.'],
+    bi ? ['Le module intérieur chauffe l\'eau', 'Le fluide rejoint le module installé dans le garage, qui transmet sa chaleur à l\'eau du chauffage.']
+       : ['L\'eau est chauffée dès l\'extérieur', 'Tout se passe dans l\'unité extérieure : c\'est de l\'eau déjà chaude qui entre dans la maison.'],
+    ['L\'eau chaude circule dans vos radiateurs', 'Salon, chambre, sèche-serviettes : la chaleur se diffuse, puis l\'eau refroidie revient se réchauffer.'],
+    ...(c.ecs ? [['Le ballon produit votre eau chaude', bi ? 'Intégré au module, il alimente la douche et le lavabo.' : 'Chauffé par la pompe à chaleur, il alimente la douche et le lavabo.']] : [])
+  ];
+  const cx = [
+    bi ? ['Liaisons frigorifiques', 'Deux tubes isolés relient l\'unité extérieure au module. Leur pose exige une habilitation aux fluides frigorigènes : nos techniciens l\'ont.', 'A', bi ? 'ref' : 'hyd']
+       : ['Liaisons hydrauliques', 'Deux tuyaux d\'eau isolés, protégés contre le gel, relient l\'unité extérieure à la maison.', 'A', 'hyd'],
+    ['Circuit de chauffage', 'Départ (eau chaude) et retour (eau refroidie) sur vos radiateurs existants.', 'B', 'chauf'],
+    ...(c.ecs ? [['Eau chaude sanitaire', 'Arrivée d\'eau froide en bas du ballon, départ d\'eau chaude vers la salle de bain.', 'C', 'ecs']] : []),
+    ['Alimentation électrique', 'Des lignes protégées depuis le tableau du garage vers l\'unité extérieure et ' + (bi ? 'le module.' : c.ecs ? 'le ballon.' : 'la régulation.'), 'D', 'elec'],
+    ['Thermostat d\'ambiance', 'Sans fil, dans le salon : il pilote la température de toute la maison.', 'E', '']
+  ];
+  const layers = [bi ? 'ref' : 'hyd', 'chauf', ...(c.ecs ? ['ecs'] : []), 'elec'];
+  const legend = ['air', ...(bi ? ['ref'] : []), 'hot', 'ret', ...(c.ecs ? ['ecs', 'cold'] : []), 'elec'];
+  return {svg, steps, cx, layers, legend};
+},
+'pac-air-air': c => {
+  const svg = base() + `
+  <g data-s="f1">${unit(70)}${airIn(4,[408,432,456])}</g>${comp(70)}
+  <rect class="goul" x="232" y="226" width="20" height="252" rx="4"/>
+  <g class="L ref" data-s="f3 c1"><path class="fl ref" d="M210 410 H238 V232 H340"/><path class="fl ref rev" d="M210 426 H246 V464 H616 V366 H640"/></g>
+  <g data-s="f4"><rect class="eq" x="340" y="226" width="124" height="30" rx="10"/><line x1="352" y1="250" x2="452" y2="250" stroke="#B8C3C9" stroke-width="2"/>
+    <rect class="eq" x="640" y="352" width="124" height="30" rx="10"/><line x1="652" y1="376" x2="752" y2="376" stroke="#B8C3C9" stroke-width="2"/>
+    <g class="f-only"><path class="fl hot" d="M370 264 q12 14 0 28"/><path class="fl hot" d="M402 264 q12 14 0 28"/><path class="fl hot" d="M434 264 q12 14 0 28"/><path class="fl hot" d="M670 390 q12 14 0 28"/><path class="fl hot" d="M702 390 q12 14 0 28"/><path class="fl hot" d="M734 390 q12 14 0 28"/></g></g>
+  ${lbl(402,216,'Unité murale','middle')}${lbl(702,344,'Unité murale','middle')}
+  <g class="L cond" data-s="c2"><path class="fl cond solid" d="M340 250 H242 V478"/><path class="fl cond solid" d="M640 378 H628 V472 H250 V478"/><path d="M236 478 h20 v8 h-20z" fill="#9DB9CF"/></g>
+  <g data-s="c4"><rect class="eq" x="880" y="380" width="18" height="34" rx="5"/><circle cx="889" cy="390" r="4" fill="#94C11F"/></g>${lbl(889,436,'Télécommande')}
+  <g class="L elec" data-s="c3"><path class="fl elec" d="M276 400 H262 V392 H210"/></g>
+  <g class="f-only">${mkr(84,362,1,'f','f1')}${mkr(186,362,2,'f','f2')}${mkr(242,300,3,'f','f3')}${mkr(808,370,4,'f','f4')}</g>
+  <g class="c-only">${mkr(500,232,'A','c','c1','ref')}${mkr(560,440,'B','c','c2','cond')}${mkr(292,446,'C','c','c3','elec')}${mkr(889,354,'D','c','c4')}</g>`;
+  return {svg,
+    steps:[['L\'unité extérieure capte la chaleur de l\'air','Même en hiver, l\'air extérieur contient des calories récupérables.'],['Le compresseur fait monter la température','Le fluide de la pompe à chaleur est comprimé et se réchauffe.'],['Le fluide rejoint les unités intérieures','Il passe dans de fines liaisons, rangées dans une goulotte discrète le long du mur.'],['Les unités murales diffusent l\'air chaud','Dans la chambre et le salon. En été, le cycle s\'inverse : elles soufflent un air rafraîchi.']],
+    cx:[['Liaisons frigorifiques','Des tubes isolés vers chaque unité murale, protégés dans une goulotte.','A','ref'],['Évacuation des condensats','Un petit tuyau évacue l\'eau produite par chaque unité intérieure.','B','cond'],['Alimentation électrique','Une ligne protégée depuis le tableau du garage vers l\'unité extérieure.','C','elec'],['Télécommande ou application','Réglage pièce par pièce, programmation et mode été.','D','']],
+    layers:['ref','cond','elec'], legend:['air','ref','cond','elec']};
+},
+'ballon': c => {
+  const split = c.type === 'split';
+  const tank = split
+    ? `<rect class="eq" x="400" y="360" width="60" height="118" rx="22"/><rect x="420" y="384" width="20" height="10" rx="2" fill="#174A65"/>`
+    : `<rect class="eqd" x="396" y="358" width="68" height="36" rx="10"/><circle class="fan" cx="430" cy="376" r="12"/><rect class="eq" x="400" y="392" width="60" height="86" rx="18"/><rect x="420" y="408" width="20" height="10" rx="2" fill="#174A65"/>`;
+  const svg = base() + `
+  ${split ? `<g data-s="f1">${unit(90, 110)}${airIn(24,[420,444])}</g>${comp(90, 110, false, 'f1')}<g class="L ref" data-s="f2 c5"><path class="fl ref" d="M200 432 H400"/><path class="fl ref rev" d="M200 448 H400"/></g>`
+          : `<g data-s="f1" class="f-only"><path class="fl air" d="M340 366 H392"/><path class="fl air" d="M340 384 H392"/><path class="fl air" d="M468 368 H506" style="opacity:.5"/></g>
+             <g class="L air c-only" data-s="c5"><path d="M396 366 H264" fill="none" stroke="#B9D3E2" stroke-width="12" stroke-linecap="round" stroke-dasharray="3 5"/><path class="fl air" d="M258 366 H214"/></g>`}
+  <g data-s="f2 f3">${tank}</g>${split ? lbl(430, 348, 'Ballon') : lbl2(430, 350, 'Ballon', 'thermodynamique')}
+  <g class="L ecs" data-s="f4 c2">${ecsNet(split ? 384 : 404, 490)}</g>
+  <g class="L cold" data-s="c1">${coldIn(410, 478)}</g>
+  ${split ? '' : `<g class="L cond" data-s="c3"><path class="fl cond solid" d="M464 386 H506 V478"/><path d="M498 478 h16 v8 h-16z" fill="#9DB9CF"/></g>`}
+  <g class="L elec" data-s="c4"><path class="fl elec" d="M308 410 H400"/>${split ? `<path class="fl elec" d="M276 396 H236 V420 H200"/>` : ''}</g>
+  <g class="f-only">${split ? mkr(104,382,1,'f','f1') + mkr(196,382,2,'f','f2') : mkr(352,398,1,'f','f1') + mkr(486,350,2,'f','f2')}${mkr(430, split ? 440 : 450, 3,'f','f3')}${mkr(800,274,4,'f','f4')}</g>
+  <g class="c-only">${mkr(340,536,'A','c','c1','cold')}${mkr(490,262,'B','c','c2','ecs')}${split ? '' : mkr(506,436,'C','c','c3','cond')}${mkr(350,432,'D','c','c4','elec')}${split ? mkr(300,470,'E','c','c5','ref') : mkr(232,336,'E','c','c5','air')}</g>`;
+  const steps = split
+    ? [['L\'unité extérieure capte la chaleur de l\'air','Une petite unité, posée dehors, puise les calories de l\'air extérieur.'],['Le fluide transporte la chaleur jusqu\'au ballon','Par deux fines liaisons, jusqu\'au réservoir installé dans le garage ou un placard.'],['La chaleur passe à l\'eau du réservoir','L\'eau stockée monte en température, avec un appoint électrique si besoin.'],['L\'eau chaude arrive à vos robinets','Douche et lavabo : rien ne change pour vous.']]
+    : [['Le ballon aspire l\'air du garage','Un ventilateur en tête du ballon fait passer l\'air de la pièce, ou l\'air extérieur par une gaine.'],['Sa pompe à chaleur en récupère les calories','L\'air ressort un peu plus frais : la chaleur a été captée.'],['La chaleur passe à l\'eau du réservoir','L\'eau stockée monte en température, avec un appoint électrique si besoin.'],['L\'eau chaude arrive à vos robinets','Douche et lavabo : rien ne change pour vous.']];
+  const cx = [['Arrivée d\'eau froide','En bas du ballon, avec un groupe de sécurité.','A','cold'],['Départ d\'eau chaude','En haut du ballon, vers la salle de bain et la cuisine.','B','ecs'],
+    ...(split ? [] : [['Évacuation des condensats','Un tuyau relié à une évacuation proche.','C','cond']]),
+    ['Alimentation électrique','Depuis le tableau du garage' + (split ? ', vers le ballon et l\'unité extérieure.' : ', comme un cumulus.'),'D','elec'],
+    split ? ['Liaisons frigorifiques','Deux tubes isolés entre l\'unité extérieure et le ballon.','E','ref'] : ['Gaine d\'air (en option)','Pour aller chercher l\'air dehors quand la pièce est petite ou chauffée.','E','air']];
+  return {svg, steps, cx, layers: ['cold','ecs', ...(split ? ['ref'] : ['cond', 'air']), 'elec'], legend: ['air', ...(split ? ['ref'] : ['cond']), 'ecs', 'cold', 'elec']};
+}};
+const LAYER_NAMES = {...LAYERS, cold:'Eau froide', air:'Gaine d\'air'};
+/* Configurations proposées par solution */
+const CFGS = {
+  'pac-air-eau': {def:{type:'bi', ecs:true}, groups:[
+    {key:'type', label:'Type de pompe à chaleur', opts:[['bi','Bibloc'],['mono','Monobloc']]},
+    {key:'ecs', label:'Usage', opts:[[false,'Chauffage seul'],[true,'Chauffage + eau chaude']]}]},
+  'pac-air-air': {def:{}, groups:[]},
+  'ballon': {def:{type:'int'}, groups:[{key:'type', label:'Type de ballon', opts:[['int','Pompe à chaleur intégrée'],['split','Splité']]}]}
+};
+const NOTES = {
+  'pac-air-eau': c => (c.type === 'bi' ? '<b>Bibloc :</b> deux éléments, une unité dehors et un module dans le garage, reliés par le fluide de la pompe à chaleur.' : '<b>Monobloc :</b> tout est dans l\'unité extérieure, qui envoie directement de l\'eau chaude dans la maison.')
+    + ' ' + (c.ecs ? '<b>Chauffage + eau chaude :</b> la pompe à chaleur chauffe aussi un ballon qui alimente douche et lavabo.' : '<b>Chauffage seul :</b> vous gardez votre production d\'eau chaude actuelle, ou vous l\'associez à un ballon thermodynamique.'),
+  'pac-air-air': () => 'Ici, deux unités murales : une dans la chambre, une dans le salon. On peut en raccorder jusqu\'à quatre ou cinq sur une même unité extérieure.',
+  'ballon': c => c.type === 'split' ? '<b>Splité :</b> le réservoir est à l\'intérieur, la pompe à chaleur est dehors. Silencieux, il se loge même dans un placard.' : '<b>Pompe à chaleur intégrée :</b> tout est réuni sur le ballon, qui puise sa chaleur dans l\'air du garage.'
+};
+/* Deux technologies, expliquées en cartes */
+const TECH = {
+  'pac-air-eau': {t:'Bibloc ou monobloc : deux technologies, un même confort.', key:'type', cards:[
+    {v:'bi', n:'Bibloc', p:'Deux éléments : l\'unité extérieure capte la chaleur, un module installé dans la maison la transmet à l\'eau. Ils sont reliés par le fluide de la pompe à chaleur.',
+     a:['Aucune eau à l\'extérieur : rien ne craint le gel','Unité extérieure plus compacte','Module avec ballon d\'eau chaude intégré possible'],
+     i:'Vous disposez d\'un peu de place à l\'intérieur (garage, cellier, buanderie) et vivez dans une région aux hivers marqués.'},
+    {v:'mono', n:'Monobloc', p:'Tout est réuni dans l\'unité extérieure, qui produit directement de l\'eau chaude et l\'envoie dans la maison par deux tuyaux.',
+     a:['Pas de module à loger dans la maison','Pas de fluide frigorigène à l\'intérieur','Installation plus rapide'],
+     i:'La place manque à l\'intérieur et l\'unité extérieure peut être posée près de votre chaufferie actuelle.'}]},
+  'ballon': {t:'Pompe à chaleur intégrée ou splitée : où capter la chaleur ?', key:'type', cards:[
+    {v:'int', n:'Pompe à chaleur intégrée', p:'La pompe à chaleur est posée sur le ballon. Elle puise sa chaleur dans l\'air de la pièce, ou dehors grâce à une gaine.',
+     a:['Un seul appareil, pose simple','Le plus économique à l\'achat','Aucune unité à placer dehors'],
+     i:'Vous avez un garage, un cellier ou une buanderie non chauffés d\'une vingtaine de mètres cubes au moins.'},
+    {v:'split', n:'Splité', p:'Le réservoir reste à l\'intérieur, la pompe à chaleur est dehors, comme une petite climatisation. Les deux sont reliés par le fluide.',
+     a:['Silencieux à l\'intérieur','Ne refroidit pas la pièce','Le réservoir se loge même dans un placard'],
+     i:'Vous n\'avez pas de grande pièce non chauffée, ou vous voulez le ballon au plus près de la salle de bain.'}]}
+};
+const LOGO = {Atlantic:'/logo/atlantic.png', Ariston:'/logo/ariston.png', Domusa:'/logo/domusa.png', 'De Dietrich':'/logo/dedietrich.png', Clivet:'/logo/clivet.png'};
+/* Références et caractéristiques : catalogue du fournisseur (EcoNégoce). Puissance présentée à titre d'exemple, d'autres puissances existent. */
+const REF = {
+  'pac-air-eau': {badge:'Toutes nos pompes à chaleur air/eau bénéficient de l\'agrément officiel ADEME', fams:[
+    {n:'Monobloc', v:'mono', items:[
+      {b:'Atlantic', m:'Isilia M Hydrosplit', ref:'520496', pw:'9 kW · monophasé', hook:'Le remplacement de chaudière, en toute simplicité.',
+       d:'Une seule unité extérieure qui produit l\'eau chaude de vos radiateurs ou de votre plancher chauffant. Pas de fluide frigorigène dans la maison : la pose est rapide et propre. Elle se pilote depuis votre téléphone pour ajuster la température pièce par pièce, où que vous soyez.',
+       specs:[['Usage','Chauffage'],['Classe énergétique','A+++ (35 °C) · A++ (55 °C)'],['Rendement saisonnier','SCOP 4,96'],['Eau de chauffage','jusqu\'à 63 °C'],['Niveau sonore','52 dB(A) à l\'extérieur'],['Fluide','R32'],['Pilotage','Appli Cozytouch'],['Garantie','5 ans compresseur']]},
+      {b:'Ariston', m:'Nimbus Plus 120 M NET', ref:'3301851', pw:'12 kW · triphasé', hook:'Des radiateurs bien chauds, même au cœur de l\'hiver.',
+       d:'Une pompe à chaleur monobloc pensée pour les maisons qui ont besoin de puissance. Elle garde une eau à 60 °C même lorsqu\'il fait −10 °C dehors : le confort reste le même pendant les grands froids, sans changer vos radiateurs. Son rendement élevé fait nettement baisser la facture de chauffage, et tout se règle depuis votre téléphone avec l\'application Ariston Net.',
+       specs:[['Usage','Chauffage'],['Classe énergétique','A+++ (35 °C) · A++ (55 °C)'],['Performance','COP 4,9'],['Eau de chauffage','60 °C, même par −10 °C'],['Niveau sonore','58 dB(A) à l\'extérieur'],['Pilotage','Wi-Fi, appli Ariston Net']]},
+      {b:'Domusa', m:'Dual Clima HT PRO', ref:'TDCL000358', pw:'12 kW · monophasé', hook:'La haute température qui garde vos radiateurs.',
+       d:'Conçue pour la rénovation, elle chauffe l\'eau jusqu\'à 75 °C et s\'adapte aux radiateurs en fonte ou en acier déjà installés : pas besoin de les changer. Son fluide naturel R290 et sa classe A+++ en font l\'une des solutions les plus performantes et les plus respectueuses de l\'environnement.',
+       specs:[['Usage','Chauffage'],['Classe énergétique','A+++'],['Rendement saisonnier','SCOP 5,17 (35 °C) · 4,00 (55 °C)'],['Eau de chauffage','jusqu\'à 75 °C'],['Niveau sonore','44 dB(A) à 5 m'],['Fluide','R290, naturel'],['Garantie','5 ans compresseur']]}]},
+    {n:'Bibloc', v:'bi', items:[
+      {b:'Atlantic', m:'Alféa Excellia Split', ref:'520557', pw:'12 kW · monophasé', hook:'La référence française pour les grandes maisons.',
+       d:'Le module intérieur se loge dans un garage ou un cellier, l\'unité extérieure reste discrète. Avec une eau jusqu\'à 65 °C, elle remplace une chaudière fioul ou gaz sans toucher aux radiateurs. Un appoint électrique intégré prend le relais lors des grands froids pour un confort constant.',
+       specs:[['Usage','Chauffage'],['Classe énergétique','A+++ (35 °C) · A++ (55 °C)'],['Rendement saisonnier','SCOP 4,66'],['Eau de chauffage','jusqu\'à 65 °C'],['Niveau sonore','56 dB(A) ext. · 36 dB(A) int.'],['Fluide','R32'],['Pilotage','Wi-Fi, appli Cozytouch'],['Garantie','5 ans compresseur et échangeur']]},
+      {b:'De Dietrich', m:'Alezio S Split Inverter', ref:'ALEZIO11TR', pw:'11 kW · triphasé', hook:'Un confort stable dans toute la maison.',
+       d:'La technologie Inverter ajuste en continu la puissance aux besoins réels de la maison : la température reste stable et la consommation au plus juste. Classée A+++ à 35 °C, elle est idéale avec un plancher chauffant comme avec des radiateurs basse température.',
+       specs:[['Usage','Chauffage'],['Classe énergétique','A+++ (35 °C) · A++ (55 °C)'],['Performance','COP 4,65'],['Eau de chauffage','jusqu\'à 60 °C'],['Régulation','Smart TC°'],['Fluide','R410A']]}]}]},
+  'pac-air-air': {fams:[{n:'Air/air', items:[
+      {b:'Atlantic', m:'Murao Access', ref:'MONOSPLITATL5KW', pw:'5 kW · monosplit', hook:'Le confort toute l\'année dans votre pièce de vie.',
+       d:'Un climatiseur réversible qui chauffe l\'hiver et rafraîchit l\'été. Idéal pour un séjour de 30 à 50 m², il diffuse une chaleur douce et homogène. Vous le pilotez depuis votre téléphone avec l\'application Cozytouch.',
+       specs:[['Usage','Chauffage + climatisation'],['Surface conseillée','30 à 50 m²'],['Classe énergétique','A++ froid · A+ chaud'],['Rendement saisonnier','SCOP 4,0 · SEER 6,10'],['Fluide','R32'],['Pilotage','Appli Cozytouch'],['Garantie','5 ans compresseur']]},
+      {b:'Clivet', m:'EZCool', ref:'EZCOOL3,5KWMONO', pw:'3,5 kW · monosplit', hook:'Compacte, discrète, efficace.',
+       d:'Un format compact qui s\'intègre facilement dans une chambre ou un bureau. La technologie Inverter maintient la température souhaitée sans à-coups, été comme hiver. Le pilotage Wi-Fi est disponible en option.',
+       specs:[['Usage','Chauffage + climatisation'],['Classe énergétique','A++ froid · A+ chaud'],['Technologie','Inverter'],['Fluide','R32'],['Pilotage','Wi-Fi en option']]},
+      {b:'De Dietrich', m:'Clim\'Up Smart', ref:'MONOSPLITDD2,5KW', pw:'2,5 kW · monosplit', hook:'Un air bien réparti, sans courant d\'air froid.',
+       d:'Le soufflage dans 4 directions répartit l\'air dans toute la pièce. La fonction anti-air froid évite toute sensation désagréable au démarrage, et l\'autonettoyage garde un air sain au quotidien.',
+       specs:[['Usage','Chauffage + climatisation'],['Classe énergétique','A++ froid · A+ chaud'],['Rendement saisonnier','SCOP 4,00 · SEER 6,50'],['Confort','Soufflage 4 directions, anti-air froid'],['Entretien','Fonction autonettoyage'],['Fluide','R32']]}]}]},
+  'ballon': {fams:[
+    {n:'Monobloc', v:'int', items:[
+      {b:'Atlantic', m:'Calypso connecté', ref:'234515', pw:'150 L · mural', hook:'L\'eau chaude au juste prix, en toute discrétion.',
+       d:'Un chauffe-eau thermodynamique qui puise les calories de l\'air pour chauffer l\'eau. Très silencieux, il se fixe au mur comme un chauffe-eau classique. Le mode Auto apprend vos habitudes et ne chauffe que ce dont vous avez besoin.',
+       specs:[['Capacité','150 L'],['Classe énergétique','A+'],['Niveau sonore','45 dB(A)'],['Protection de la cuve','Anode ACI hybride'],['Pilotage','Mode Auto, appli Cozytouch'],['Hauteur','1 527 mm'],['Garantie','5 ans']]},
+      {b:'Atlantic', m:'Discover', ref:'286055', pw:'200 L · mural', hook:'Jusqu\'à 75 % d\'économies sur l\'eau chaude.',
+       d:'Un chauffe-eau thermodynamique fabriqué en France, au fluide naturel R290. Il remplace directement votre ancien cumulus et réduit fortement la part de l\'eau chaude dans votre facture. Compatible SG Ready, il peut chauffer en priorité quand l\'électricité est la moins chère ou produite par vos panneaux solaires.',
+       specs:[['Capacité','200 L'],['Classe énergétique','A+'],['Performance','COP 3,18 (air à 7 °C)'],['Fluide','R290, naturel'],['Compatibilité','SG Ready (solaire, heures creuses)'],['Niveau sonore','51 dB(A)'],['Garantie','5 ans']]},
+      {b:'Ariston', m:'Nuos Primo HC A+', ref:'3069796', pw:'200 L · gainable', hook:'De l\'eau chaude pour toute la famille.',
+       d:'Pensé pour un foyer de 3 à 5 personnes, il réduit jusqu\'à 70 % l\'énergie nécessaire à la production d\'eau chaude. Gainable, il peut prendre l\'air dans une pièce voisine ou à l\'extérieur pour s\'installer dans un petit local.',
+       specs:[['Capacité','200 L · 3 à 5 personnes'],['Classe énergétique','A+'],['Performance','COP jusqu\'à 3,12'],['Eau chaude','55 °C (75 °C avec appoint)'],['Installation','Gainable'],['Niveau sonore','55 dB(A)']]}]},
+    {n:'Splité', v:'split', items:[
+      {b:'Atlantic', m:'Calypso Split', ref:'232520', pw:'270 L · sur socle', hook:'Grande capacité, silence absolu à l\'intérieur.',
+       d:'Le réservoir reste dans la maison, une petite unité extérieure capte la chaleur de l\'air. Résultat : un fonctionnement quasi inaudible à l\'intérieur et une grande réserve d\'eau chaude, idéale pour les familles nombreuses.',
+       specs:[['Capacité','270 L'],['Classe énergétique','A+'],['Profil de puisage','XL (grandes familles)'],['Niveau sonore intérieur','15 dB(A)'],['Alimentation','Monophasé'],['Hauteur','1 618 mm']]}]}]}
+};
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
+const PCARD = (it, f, id) => `<article class="pcard">
+  <div class="ph"><span class="lg"><img src="${LOGO[it.b]}" alt="${it.b}" class="${it.b === 'Ariston' ? 'sq' : ''}"></span><span class="pw2">${esc(it.pw)}</span></div>
+  <h4>${esc(it.m)}</h4>
+  <p class="hk">${esc(it.hook)}</p>
+  <p class="ds">${esc(it.d)}</p>
+  <dl class="sp">${it.specs.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <div class="pf"><span>Réf. fournisseur ${esc(it.ref)}</span>${f.v ? `<button type="button" class="pick2" data-pick="${f.v}" data-for="${id}">Voir le schéma ↑</button>` : ''}</div>
+</article>`;
+const REFS = id => { const r = REF[id]; if (!r) return ''; return `<div class="refs" data-id="${id}"><div class="rh"><div><span class="k">Nos équipements</span><h3>Exemples de matériel que nous installons</h3></div>${r.badge ? `<span class="badge">${CHECK}${r.badge}</span>` : ''}</div>
+  ${r.fams.length > 1 ? `<div class="seg fams2" role="tablist">${r.fams.map((f,i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${f.n}</button>`).join('')}</div>` : ''}
+  ${r.fams.map((f,i) => `<div class="pgrid" data-f="${i}"${i ? ' hidden' : ''}>${f.items.map(it => PCARD(it, f, id)).join('')}</div>`).join('')}
+  <p class="pnote">Puissances et capacités présentées à titre d'exemple : nous dimensionnons l'équipement selon votre logement.</p></div>`; };
+function initShow(el){
+  el.addEventListener('click', e => {
+    const fb = e.target.closest('.fams2 button'); if (!fb) return;
+    el.querySelectorAll('.fams2 button').forEach(b => b.setAttribute('aria-pressed', String(b === fb)));
+    el.querySelectorAll('.pgrid').forEach(g => g.hidden = g.dataset.f !== fb.dataset.f);
+  });
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = {air:'var(--air)', ref:'var(--green)', hot:'var(--hot)', cold:'var(--cold)', elec:'#E4B42A'};
+document.getElementById('cards').innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(s => `<article class="card" data-id="${s.id}">
+  <div class="ph"><img src="${s.card.img}" alt="${esc(s.name)}" loading="eager"></div>
+  <div class="tx"><h2><a class="cover" href="${URL_OF[s.id]}">${s.name}</a></h2><p>${esc(s.card.p)}</p>
+  ${s.aid.urg ? URG() : ''}<div class="aid"><span>Aides : ${s.aid.names}</span><a class="sim" href="/simulateur?produit=${s.id}">Estimer mes aides</a></div>
+  <span class="go">Découvrir la solution →</span></div></article>`).join('');
+const SUBN = document.getElementById('sub'); if (SUBN) SUBN.innerHTML = S.map(s => `<a href="${URL_OF[s.id]}" data-id="${s.id}"${s.id === PAGE ? ' aria-current="page"' : ''}>${s.name}</a>`).join('');
+(document.getElementById('chapters') || {}).innerHTML = S.filter(s => s.id === PAGE).map((s, si) => `<section class="ch" id="${s.id}" aria-labelledby="h-${s.id}"><div class="wrap">
+  <div class="lead">
+    <div><span class="k">${s.k}</span><h1 id="h-${s.id}">${esc(s.h)}</h1><p>${esc(s.p)}</p>${s.aid.urg ? URG() : ""}
+      <ul class="ben">${s.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
+    <figure><img src="${s.fig.img}" alt="${esc(s.fig.cap)}" loading="lazy"><figcaption>${esc(s.fig.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure>
+  </div>
+  ${TECH[s.id] ? `<div class="tech"><h3>${TECH[s.id].t}</h3><div class="tgrid">${TECH[s.id].cards.map(t => `<article class="tcard" data-v="${t.v}"><h4>${t.n}</h4><p>${esc(t.p)}</p><ul>${t.a.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ideal"><b>Idéale si</b> ${esc(t.i)}</p><button type="button" class="btn b-line" data-pick="${t.v}">Voir ce schéma ↓</button></article>`).join('')}</div></div>` : ''}
+  <div class="hscroll"><div class="how" id="how-${si}" data-id="${s.id}">
+    <div class="hd"><h3>Comment ça marche chez vous ?</h3><div class="seg vw" role="group" aria-label="Affichage du schéma"><button type="button" aria-pressed="true" data-m="f">Fonctionnement</button><button type="button" aria-pressed="false" data-m="c">Raccordement</button></div></div>
+    <div class="cfg"></div>
+    <div class="col"><div class="fig"><svg class="sv" viewBox="0 0 1000 560" role="img" aria-label="Schéma en coupe : ${esc(s.name)}"></svg></div>
+      <p class="swipe">Faites glisser le schéma pour voir toute la maison ↔</p>
+      <div class="layers" hidden></div>
+      <div class="legend"></div></div>
+    <div class="col scol"><p class="cnote"></p><span class="hnum"></span><ol class="steps fx"></ol><ol class="steps cx" hidden></ol></div>
+  </div></div>
+  ${REFS(s.id)}
+  <div class="aides">
+    <div class="calc"><div class="lbl">Les aides pour cette solution</div>${s.aid.urg ? URG() : ''}
+      ${s.aid.lines.map(([l,sub,v],i) => `<div class="r"><span class="op">${i ? '+' : ''}</span><span class="nm">${l}${sub ? `<small>${sub}</small>` : ''}</span><span class="up">jusqu'à</span><b>${v}</b></div>`).join('')}
+      ${s.aid.lines.length > 1 ? `<div class="r tot"><span class="op">=</span><span class="nm">Vos aides pour cette solution</span><span class="up">jusqu'à</span><b>${s.aid.total}</b></div>` : ''}</div>
+    <div class="cta">${s.cta.join('')}</div>
+    <p class="note">${esc(s.aid.note)} Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p>
+  </div>
+</div></section>`).join('');
+if (document.getElementById('tbl')) {
+const rows = [['Ce qu\'elle chauffe','heat'],['Eau chaude','ecs'],['Rafraîchit l\'été','cool'],['Se raccorde à','on'],['Idéale si','ideal'],['Aides mobilisables','aid']];
+document.getElementById('tbl').innerHTML = `<thead><tr><th scope="col"><span class="sr"></span></th>${S.map(s => `<th scope="col">${s.name}</th>`).join('')}</tr></thead><tbody>` +
+  S.map(s => `<tr><th scope="row">${s.name}</th>${rows.map(([l,k]) => `<td data-l="${esc(l)}" ${k==='aid'?'class="amt"':''}>${s.cmp[k]}</td>`).join('')}</tr>`).join('') + `</tbody>`;
+/* le tableau est lu « par solution » sur mobile ; sur grand écran on le transpose en lignes de critères */
+function table(){
+  const t = document.getElementById('tbl'), small = matchMedia('(max-width:640px)').matches;
+  if (small) { t.querySelector('thead').innerHTML = ''; t.querySelector('tbody').innerHTML = S.map(s => `<tr><th scope="row">${s.name}</th>${rows.map(([l,k]) => `<td data-l="${esc(l)}" ${k==='aid'?'class="amt"':''}>${s.cmp[k]}</td>`).join('')}</tr>`).join(''); }
+  else { t.querySelector('thead').innerHTML = `<tr><th scope="col">Critère</th>${S.map(s => `<th scope="col">${s.name}</th>`).join('')}</tr>`; t.querySelector('tbody').innerHTML = rows.map(([l,k]) => `<tr><th scope="row">${l}</th>${S.map(s => `<td ${k==='aid'?'class="amt"':''}>${s.cmp[k]}</td>`).join('')}</tr>`).join(''); }
+}
+table(); addEventListener('resize', table);
+}
+/* schémas : configuration, vue, calques, focus d'étape */
+document.querySelectorAll('.how').forEach(h => {
+  const id = h.dataset.id, st = {...CFGS[id].def, view:'f', hide:new Set()};
+  const svg = h.querySelector('svg'), fig = h.querySelector('.fig'), fx = h.querySelector('.fx'), cx = h.querySelector('.cx'), lay = h.querySelector('.layers'), leg = h.querySelector('.legend'), cfg = h.querySelector('.cfg'), note = h.querySelector('.cnote');
+  const wrap = h.parentElement, prev = wrap.previousElementSibling;
+  const tech = prev && prev.classList.contains('tech') ? prev : null;
+  let cur = -1;
+  cfg.innerHTML = CFGS[id].groups.map(g => `<div class="grp"><span>${g.label}</span><div class="seg" data-key="${g.key}">${g.opts.map(([v,l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+  cfg.hidden = !CFGS[id].groups.length;
+  function draw(){
+    const r = DRAW[id](st);
+    svg.innerHTML = r.svg;
+    fx.innerHTML = r.steps.map(([b,t],i) => `<li><button type="button" data-k="f${i+1}"><i>${i+1}</i><b>${esc(b)}</b>${esc(t)}</button></li>`).join('');
+    cx.innerHTML = r.cx.map(([b,t,L],i) => `<li><button type="button" data-k="c${'ABCDEFG'.indexOf(L)+1}"><i>${L}</i><b>${esc(b)}</b>${esc(t)}</button></li>`).join('');
+    lay.innerHTML = '<span>Afficher :</span>' + r.layers.map(l => `<button type="button" class="lchip" data-l="${l}" aria-pressed="${!st.hide.has(l)}">${LAYER_NAMES[l]}</button>`).join('');
+    leg.innerHTML = r.legend.filter(k => st.view === 'c' || k !== 'elec').map(k => `<span><i style="background:${LEG[k][0]}"></i>${LEG[k][1]}</span>`).join('');
+    note.innerHTML = NOTES[id](st);
+    cfg.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(st[sg.dataset.key]) === b.dataset.v))));
+    if (tech) tech.querySelectorAll('.tcard').forEach(t => t.classList.toggle('on', t.dataset.v === st[TECH[id].key]));
+    h.classList.toggle('cx-mode', st.view === 'c'); fx.hidden = st.view === 'c'; cx.hidden = st.view !== 'c'; lay.hidden = st.view !== 'c';
+    fig.className = 'fig ' + [...st.hide].map(l => 'hide-' + l).join(' ');
+    h.classList.remove('focus');
+    wrap.style.setProperty('--n', list().children.length);
+    cur = -1; sync();
+  }
+  /* défilement : la fenêtre reste fixe à l'écran et le scroll fait avancer les étapes */
+  const list = () => st.view === 'c' ? cx : fx;
+  const stickTop = () => parseFloat(getComputedStyle(h).top) || 0;
+  const scrollMode = () => getComputedStyle(h).position === 'sticky';
+  function stepFromScroll(){
+    const n = list().children.length;
+    if (!scrollMode()) return cur < 0 ? 0 : cur;
+    const r = wrap.getBoundingClientRect(), span = wrap.offsetHeight - h.offsetHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -(r.top - stickTop()) / span)) : 1;
+    return Math.min(n, Math.floor(p * (n + 1)));
+  }
+  function focusStep(i){
+    h.querySelectorAll('.steps button').forEach(x => x.setAttribute('aria-pressed','false')); h.querySelectorAll('.steps li').forEach(x => x.classList.remove('cur'));
+    svg.querySelectorAll('[data-s]').forEach(x => x.classList.remove('on')); h.classList.remove('focus');
+    const n = list().children.length;
+    h.querySelector('.hnum').textContent = i ? `Étape ${i} sur ${n}` : 'Faites défiler pour suivre chaque étape';
+    if (!i) return;
+    const b = list().querySelectorAll('button')[i - 1]; if (!b) return;
+    b.setAttribute('aria-pressed','true'); b.parentNode.classList.add('cur'); h.classList.add('focus');
+    svg.querySelectorAll('[data-s]').forEach(x => { if (x.dataset.s.split(' ').includes(b.dataset.k)) x.classList.add('on'); });
+    // sur petit écran, le schéma se déplace jusqu'à l'élément concerné
+    if (fig.scrollWidth > fig.clientWidth + 4) { const ons = [...svg.querySelectorAll('[data-s].on')].map(x => x.getBBox()).filter(bb => bb.width);
+      if (ons.length) { const x1 = Math.min(...ons.map(bb => bb.x)), x2 = Math.max(...ons.map(bb => bb.x + bb.width)), k = svg.clientWidth / 1000;
+        fig.scrollTo({left: Math.max(0, ((x1 + x2) / 2) * k - fig.clientWidth / 2), behavior:'smooth'}); } }
+    const box = h.querySelector('.scol');
+    if (box.scrollHeight > box.clientHeight + 2) box.scrollTo({top: b.parentNode.offsetTop - box.offsetTop - 70, behavior:'smooth'});
+  }
+  function sync(force){ const i = stepFromScroll(); if (i !== cur || force) { cur = i; focusStep(i); } }
+  const restart = () => { if (scrollMode()) scrollTo({top: wrap.getBoundingClientRect().top + scrollY - stickTop(), behavior:'auto'}); cur = -1; sync(true); };
+  const goto = i => { if (!scrollMode()) { cur = i; focusStep(i); return; } const n = list().children.length, span = wrap.offsetHeight - h.offsetHeight, top = wrap.getBoundingClientRect().top + scrollY - stickTop();
+    scrollTo({top: top + span * (i + .5) / (n + 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  let raf; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => sync()); }, {passive:true});
+  addEventListener('resize', () => sync(true));
+  cfg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.parentNode.dataset.key; st[k] = b.dataset.v === 'true' ? true : b.dataset.v === 'false' ? false : b.dataset.v; draw(); restart(); });
+  h.querySelector('.vw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.view = b.dataset.m; h.querySelectorAll('.vw button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); restart(); });
+  lay.addEventListener('click', e => { const b = e.target.closest('.lchip'); if (!b) return; const l = b.dataset.l; st.hide.has(l) ? st.hide.delete(l) : st.hide.add(l); draw(); });
+  h.addEventListener('click', e => { const b = e.target.closest('.steps button'); if (!b) return; goto([...list().querySelectorAll('button')].indexOf(b) + 1); });
+  if (tech) tech.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; st[TECH[id].key] = b.dataset.pick; draw();
+    if (scrollMode()) scrollTo({top: wrap.getBoundingClientRect().top + scrollY - stickTop(), behavior:'smooth'}); else h.scrollIntoView({block:'start'}); });
+  draw();
+  requestAnimationFrame(() => { if (fig.scrollWidth > fig.clientWidth) fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) * .5; });
+});
+document.addEventListener('click', e => { const b = e.target.closest('.pick2'); if (!b) return; const card = document.querySelector(`#${b.dataset.for} .tcard[data-v="${b.dataset.pick}"] [data-pick]`); if (card) card.click(); });
+document.querySelectorAll('.refs').forEach(initShow);
+/* aiguillage */
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  document.querySelectorAll('.card').forEach(x => x.classList.toggle('hl', x.dataset.id === c.dataset.to));
+  setTimeout(() => { location.href = URL_OF[c.dataset.to]; }, 350);
+}));
+/* sous-menu actif */
+}
+</script>
+</Base>

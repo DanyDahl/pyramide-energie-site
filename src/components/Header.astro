@@ -1,0 +1,110 @@
+---
+// En-tête fixe + menu mobile (tiroir). La section active est mise en évidence.
+import Icon from './Icon.astro';
+import { SITE, SOLUTIONS, FINANCEMENTS, ABOUT } from '../data/site';
+
+export type Section = 'home' | 'sol' | 'fin' | 'ab' | 'sim' | '';
+interface Props {
+  section?: Section;
+}
+const { section = '' } = Astro.props;
+const current = (key: Section) => (key === section ? 'page' : undefined);
+---
+<header class="top px">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pyramide Énergie, accueil">
+      <img src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie" width="185" height="58" />
+    </a>
+
+    <nav class="hnav" aria-label="Menu principal">
+      <div class="it"><a class="lk" href="/" aria-current={current('home')}>Accueil</a></div>
+
+      <div class="it">
+        <button class="lk" type="button" aria-expanded="false" aria-current={current('sol')}>Rénovation énergétique<Icon name="cv" class="cv" /></button>
+        <div class="mega sol">
+          {SOLUTIONS.map(({ group, items, more }) => (
+            <div class="col">
+              <h6>{group}</h6>
+              {more && (
+                <a class="ml all" href={more.href}><span class="mi"><Icon name="grid" /></span><span><b>{more.title}</b></span></a>
+              )}
+              {items.map((l) => (
+                <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+              ))}
+            </div>
+          ))}
+          <a class="feat" href="/projet">
+            <b>Vous ne savez pas par où commencer ?</b>
+            <span>Un conseiller en rénovation énergétique définit avec vous les travaux les plus utiles pour votre maison. Gratuit et sans engagement.</span>
+            <em>Parlons de votre projet →</em>
+          </a>
+        </div>
+      </div>
+
+      <div class="it">
+        <button class="lk" type="button" aria-expanded="false" aria-current={current('fin')}>Aides &amp; Primes<Icon name="cv" class="cv" /></button>
+        <div class="mega fin">
+          {FINANCEMENTS.map((l) => (
+            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+          ))}
+        </div>
+      </div>
+
+      <div class="it">
+        <button class="lk" type="button" aria-expanded="false" aria-current={current('ab')}>À propos<Icon name="cv" class="cv" /></button>
+        <div class="mega ab">
+          {ABOUT.map((l) => (
+            <a class="ml" href={l.href}><span class="mi"><Icon name={l.icon} /></span><span><b>{l.title}</b><small>{l.sub}</small></span></a>
+          ))}
+        </div>
+      </div>
+
+      <div class="it"><a class="lk est" href="/simulateur" aria-current={current('sim')}><Icon name="calc" />Estimer mes aides</a></div>
+    </nav>
+
+    <div class="hcta">
+      <a class="htel" href={SITE.phoneHref} aria-label={`Appeler Pyramide Énergie au ${SITE.phone}`}><Icon name="tel" /><span>{SITE.phone}</span></a>
+      <a class="btn b-blue" href="/projet">Parlons de votre projet</a>
+      <a class="hest" href="/simulateur"><Icon name="calc" /><span>Estimer <br class="sbr" />mes aides</span></a>
+      <button class="burger" type="button" data-drawer="open" aria-label="Ouvrir le menu"><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim"></div>
+  <div class="dpanel" role="dialog" aria-label="Menu">
+    <div class="dhead">
+      <img src="/logo-pyramide-energie-horizontal.svg" alt="Pyramide Énergie" />
+      <button class="xbtn" type="button" data-drawer="close" aria-label="Fermer le menu"><Icon name="x" /></button>
+    </div>
+    <div class="db">
+      <a class="solo" href="/">Accueil</a>
+      <details open={section === 'sol'}>
+        <summary>Rénovation énergétique<Icon name="cv" /></summary>
+        <div class="dl">
+          {SOLUTIONS.map(({ group, items, more }) => (
+            <>
+              <h6>{group}</h6>
+              {more && <a href={more.href}><span class="mi"><Icon name="grid" /></span>{more.title}</a>}
+              {items.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}</a>)}
+            </>
+          ))}
+        </div>
+      </details>
+      <details open={section === 'fin'}>
+        <summary>Aides &amp; Primes<Icon name="cv" /></summary>
+        <div class="dl">{FINANCEMENTS.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}</a>)}</div>
+      </details>
+      <details open={section === 'ab'}>
+        <summary>À propos<Icon name="cv" /></summary>
+        <div class="dl">{ABOUT.map((l) => <a href={l.href}><span class="mi"><Icon name={l.icon} /></span>{l.title}</a>)}</div>
+      </details>
+      <a class="solo" href={SITE.phoneHref}>{SITE.phone} <Icon name="tel" /></a>
+    </div>
+    <div class="df">
+      <a class="btn b-green" href="/simulateur">Estimer mes aides</a>
+      <a class="btn b-blue" href="/projet">Parlons de votre projet</a>
+    </div>
+  </div>
+</div>

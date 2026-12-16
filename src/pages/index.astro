@@ -1,0 +1,507 @@
+---
+import Base from '../layouts/Base.astro';
+import EndBand from '../components/EndBand.astro';
+---
+<Base title={"Pyramide Énergie | Pompe à chaleur et rénovation énergétique en Île-de-France"} description={"Pompe à chaleur air/eau, isolation, ventilation : Pyramide Énergie, entreprise RGE à Groslay (95), conçoit votre projet, monte vos dossiers d'aides et réalise les travaux."} section="home" tri>
+  <style is:inline slot="head">
+/* VOICE: sérieux, chaleureux, rassurant ; le contenu d'abord
+   IDEA: un seul plan-séquence : la maison s'ouvre, la caméra va voir chaque geste puis revient
+   PICTURE: une vidéo pilotée par le défilement, lissée, sans coupure
+   COLOUR and TYPE: fond #F7F8F8, vert Pyramide #94C11F, bleu pétrole #174A65 ; Poppins + Inter
+   LAYOUT: texte et boutons à gauche, toujours dégagés ; écran collant à droite */
+:root{color-scheme:light;--bg:#F7F8F8;--ink:#1E2328;--soft:#4A5157;--mute:#6B7378;--green:#94C11F;--green-d:#4E7410;--green-l:#E3ECCF;--blue:#174A65;--blue-2:#1F5A7A;--line:#E3E7DD}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 14.5px Inter,sans-serif;transition:background .2s,color .2s,border-color .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-green{background:var(--green);color:#16200A}.b-green:hover{background:#86B01A}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{background:transparent;border:1px solid #C9D3D8;color:var(--blue)}.b-line:hover{border-color:var(--blue)}
+.tri{position:fixed;top:0;right:0;width:0;height:0;border-top:110px solid var(--green);border-left:110px solid transparent;z-index:15;pointer-events:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,248,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px;flex-wrap:wrap}
+.logo img{height:58px;width:auto;display:block}
+.nav{display:flex;gap:26px;flex-wrap:wrap;margin-left:auto;font-weight:500;font-size:15px}
+.nav a{text-decoration:none}.nav a:hover{color:var(--green-d)}
+/* film */
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:3vw}
+.texts{position:relative;z-index:3}
+.blk{display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.blk .in{display:flex;flex-direction:column;gap:14px;transition:opacity .6s,transform .6s;opacity:.22;transform:translateY(14px)}
+.blk.on .in{opacity:1;transform:none}
+.blk.intro{min-height:calc(150vh - 80px);justify-content:flex-start;padding:0}
+.blk.intro .in,.blk.env .in{position:sticky;top:96px;min-height:calc(100vh - 116px);justify-content:center;padding-bottom:70px;box-sizing:border-box}
+.blk.env{padding:0;justify-content:flex-start}
+.blk.intro .in{opacity:1;transform:none}
+.gains{display:flex;gap:8px;flex-wrap:wrap}.gains span{background:var(--green-l);color:#2F4A08;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.blk.env{min-height:110vh}
+.blk.geste{min-height:230vh}
+.blk.geste{justify-content:flex-start;padding:0}
+.blk.geste .in{position:sticky;top:96px;min-height:calc(100vh - 116px);justify-content:center;padding-bottom:70px;box-sizing:border-box}
+.blk h1{font-size:clamp(34px,3.8vw,54px);font-weight:700}
+.punch{font-size:clamp(36px,3.7vw,56px)!important;font-weight:700!important;line-height:1.04!important;letter-spacing:-.025em;max-width:9.5em}
+.lead{font-size:16.5px!important;line-height:1.6;max-width:30em}.lead strong{color:var(--ink);font-weight:600}
+.blk h2{font-size:clamp(28px,2.7vw,40px);font-weight:600}
+.blk .k{font-weight:600;color:var(--green-d);font-size:15px}
+.blk p{color:var(--soft);font-size:17px;margin:0}
+.blk ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.blk li{display:flex;gap:10px;font-size:15.5px}.blk li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--green)}
+.tlink{font-size:14px;color:var(--blue);text-decoration:none;font-weight:500;align-self:flex-start}.tlink:hover{text-decoration:underline}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{width:100%;font-size:14px;color:var(--mute)}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;font:500 14.5px Inter,sans-serif;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip:hover{border-color:var(--green);background:var(--green-l)}
+.screen{position:sticky;top:96px;height:calc(100vh - 116px);display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:1}
+.view{position:relative;aspect-ratio:16/9;width:100%}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 78% 78% at 50% 50%,#000 72%,transparent 100%)}
+.hots{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;cursor:pointer;padding:0;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s}
+.hs::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(23,74,101,.25)}
+.hs::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--green)}
+.hs i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(148,193,31,.85);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.hs:nth-child(2) i{animation-delay:.35s}.hs:nth-child(3) i{animation-delay:.7s}.hs:nth-child(4) i{animation-delay:1.05s}.hs:nth-child(5) i{animation-delay:1.4s}.hs:nth-child(6) i{animation-delay:1.75s}.hs:nth-child(7) i{animation-delay:2.1s}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%{transform:scale(2.3);opacity:0}100%{opacity:0}}
+.hs .lab{position:absolute;left:50%;bottom:44px;transform:translate(-50%,6px);white-space:nowrap;background:rgba(255,255,255,.96);color:var(--ink);font:600 13px Inter,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(23,74,101,.16);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.hs:hover .lab,.hs:focus-visible .lab{opacity:1;transform:translate(-50%,0)}
+.hs{z-index:1}.hs:hover,.hs:focus-visible{z-index:20}
+.hs .lab{z-index:2}
+.hs .mt{display:none}
+.hs .lab small{display:block;font-weight:500;font-size:12px;color:var(--muted,#5b6b75);margin-top:2px}
+.hs .pct{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 Inter,sans-serif;color:#174A65;background:rgba(255,255,255,.78);backdrop-filter:blur(4px);padding:4px 7px;border-radius:999px;letter-spacing:.01em;pointer-events:none;transition:opacity .25s}
+.hs:hover .pct,.hs:focus-visible .pct{opacity:0}
+.k.hk{display:block;font:600 15px Inter,sans-serif;color:var(--green-d);margin-bottom:14px;letter-spacing:.01em}
+.blk ul.hlogos{flex-direction:row;flex-wrap:nowrap;gap:10px;margin-top:26px;align-items:center}.blk .hlogos li{gap:0;height:54px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-sizing:border-box;display:grid;place-items:center}.blk .hlogos li::before{display:none}.blk .hlogos img{height:40px;width:auto;max-width:112px;object-fit:contain;display:block}
+@media(max-width:900px){.blk ul.hlogos{margin-top:12px;gap:6px}.blk .hlogos li{height:38px;padding:4px 7px}.blk .hlogos img{height:26px;max-width:76px}}
+.hsrc{position:absolute;right:14px;bottom:-4px;margin:0;font:500 12.5px Inter,sans-serif;color:var(--soft);opacity:0;transition:opacity .5s;pointer-events:none}
+.hots.show .hsrc{opacity:1}
+.hs:hover::before{background:#fff;box-shadow:0 0 0 4px rgba(148,193,31,.35),0 2px 10px rgba(23,74,101,.25)}
+.hots.show{pointer-events:auto}.hots.show .hs{opacity:1;transform:scale(1)}
+.cap[hidden]{display:none!important}
+.cap{position:absolute;left:18px;bottom:14px;background:rgba(255,255,255,.95);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(23,74,101,.12);transition:opacity .4s}
+.prog{display:flex;justify-content:center;min-height:52px}
+.car{display:flex;align-items:center;gap:8px;width:100%;max-width:760px}
+.rail{position:relative;flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:0 0 auto;min-width:112px;scroll-snap-align:center;border:0;background:transparent;padding:20px 6px 4px;cursor:pointer;position:relative;min-height:48px;display:flex;justify-content:center}
+.rail button::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;border-radius:2px;background:#DCE1D8;transition:background .4s,height .3s,top .3s}
+.rail button.done::before{background:#B5D46A}.rail button.on::before{background:var(--green);height:5px;top:7px}
+.rail button:hover::before{background:#B5D46A}
+.rail .sl{display:inline-block;font:500 11.5px/1.3 Inter,sans-serif;color:var(--mute);white-space:nowrap;transform-origin:50% 0;transition:transform .2s,color .2s}
+.rail button:hover .sl,.rail button:focus-visible .sl{transform:scale(1.18);color:var(--ink)}
+.rail button.on .sl{color:var(--ink);font-weight:600}
+.pill{display:none}
+.cnav{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.cnav:hover{border-color:var(--green)}.cnav svg{width:16px;height:16px}
+.load{position:absolute;right:16px;top:12px;font-size:12px;color:var(--mute)}
+/* parcours */
+.parcours{height:400vh;position:relative;background:var(--blue);color:#fff;margin-top:60px}
+.parcours .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.parcours .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.parcours h2{font-size:clamp(30px,3.6vw,50px);font-weight:600;max-width:14em}
+.parcours .head p{color:#C9DCE6;max-width:26em;margin:0}
+.track{display:flex;gap:28px;padding-left:max(4vw,16px);will-change:transform}
+.step{flex:none;width:min(380px,78vw);background:var(--blue-2);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:300px;opacity:.45;transform:scale(.96);transition:opacity .5s,transform .5s,background .5s}
+.step.on{opacity:1;transform:none;background:#fff;color:var(--ink)}
+.step .n{font-weight:600;font-size:14px;color:var(--green)}.step.on .n{color:var(--green-d)}
+.step h3{font-size:24px;font-weight:600}
+.step p{margin:0;font-size:15.5px;color:#C9DCE6}.step.on p{color:var(--soft)}
+.step svg{width:44px;height:44px}
+.step .note{font-size:13px;color:#9FBACB;margin-top:-4px}.step.on .note{color:var(--green-d)}
+.step.end{background:var(--green);color:#16200A;opacity:1;transform:none}.step.end p{color:#2F4A08}
+.bar{height:4px;background:#2A6B8E;border-radius:2px;margin:0 max(4vw,16px)}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:2px}
+.ptri{position:absolute;left:0;bottom:0;width:0;height:0;border-bottom:130px solid var(--green);border-right:130px solid transparent}
+.aides{padding:110px 0}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.aides h2,.fin h2{font-size:clamp(28px,3.4vw,46px);font-weight:600}
+.aides p{color:var(--soft);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b{font-family:Poppins;font-weight:600;display:block;margin-bottom:4px}.card span{font-size:14px;color:var(--mute)}
+.sim{background:#fff;border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(23,74,101,.10);display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.schips{display:flex;flex-wrap:wrap;gap:6px}.schips span{background:#F1F3EC;border-radius:999px;padding:6px 11px;font-size:13px;color:var(--soft);font-weight:500}
+.row.r3{grid-template-columns:150px minmax(0,1fr) auto}.row.r3>b{font:600 17px Poppins,sans-serif;white-space:nowrap;text-align:right;min-width:82px}.row.r3 small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.row.tot{border-top:1px solid var(--line);padding-top:16px}.row.tot>b{font-size:20px;color:var(--blue)}
+.ok100{display:flex;gap:8px;align-items:center;background:var(--green-l);color:#2F4A08;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}.ok100 svg{width:18px;height:18px;flex:none}
+.t2{height:34px;background:#F1F3EC;border-radius:9px;overflow:hidden}
+.t2 i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.note{font-size:13px;color:var(--mute)}
+.fin{padding:20px 0 110px}
+.fbox{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:#fff;border-radius:28px;padding:48px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){
+  /* mobile : le film reste en haut, la carte de texte reste en dessous ; jamais de vide */
+  .top .wrap{min-height:64px;gap:12px}.logo img{height:40px}.nav{display:none}.top .btn{margin-right:0!important;min-height:40px;padding:0 14px;font-size:13.5px;margin-left:auto}
+  .tri{border-top-width:64px;border-left-width:64px}
+  html{scroll-padding-top:64px}
+  .film{display:flex;flex-direction:column;gap:0;padding:0}
+  .screen{order:-1;position:sticky;top:64px;height:auto;gap:0;padding:0 0 4px;background:var(--bg);z-index:4;border-bottom:1px solid var(--line)}
+  .view{aspect-ratio:auto;height:min(62vw,31svh)}
+  .view canvas{-webkit-mask-image:none;mask-image:none}
+  .prog{min-height:44px}.cnav{display:none}.rail{padding:0 14px}.rail button{min-width:96px;padding-top:16px}
+  .hs .lab{display:none}
+  .hs .pct{font-size:10px;padding:3px 6px;top:34px}
+  .hsrc{font-size:10.5px;right:0;left:0;bottom:2px;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+  .hs .mt{display:block;position:absolute;white-space:nowrap;font:700 11.5px/1 Inter,sans-serif;color:#174A65;background:#fff;border-radius:999px;padding:5px 8px;box-shadow:0 2px 8px rgba(23,74,101,.28);pointer-events:none}
+  .hs .mt.l{right:calc(100% + 16px);top:50%;transform:translateY(-50%)}.hs .mt.r{left:calc(100% + 16px);top:50%;transform:translateY(-50%)}
+  .hs .mt.t{bottom:calc(100% + 14px);left:50%;transform:translateX(-50%)}.hs .mt.b{top:calc(100% + 14px);left:50%;transform:translateX(-50%)}
+  .hs .mt::after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 2px rgba(23,74,101,.35)}
+  .hs .mt.l::after{left:100%;top:50%;width:27px;height:1.5px}.hs .mt.r::after{right:100%;top:50%;width:27px;height:1.5px}
+  .hs .mt.t::after{top:100%;left:50%;width:1.5px;height:25px}.hs .mt.b::after{bottom:100%;left:50%;width:1.5px;height:25px}
+  .hs[data-go=g-pac],.hs[data-go=g-interieur]{display:none!important}
+  .texts{padding:0 max(4vw,16px)}
+  .blk,.blk.intro,.blk.env,.blk.geste{padding:0;justify-content:flex-start}
+  .blk.intro{min-height:125svh}.blk.env{min-height:110svh}.blk.geste{min-height:175svh}
+  .blk .in,.blk.intro .in,.blk.env .in,.blk.geste .in{position:sticky;top:calc(64px + var(--sh,330px));min-height:calc(100svh - 64px - var(--sh,330px));justify-content:center;padding:18px 0 22px;gap:10px;background:var(--bg);opacity:1;transform:none;box-sizing:border-box}
+  .blk:not(.on) .in{opacity:1}
+  .punch{font-size:clamp(28px,8vw,36px)!important}
+  .blk.intro .in,.blk.env .in,.blk.geste .in{justify-content:flex-start;padding-top:18px}
+  .k.hk{font-size:13px!important;margin-bottom:6px!important}
+  .blk.intro .lead{font-size:14.5px!important;line-height:1.5}
+  .lead{font-size:15.5px!important}
+  .blk h2{font-size:clamp(24px,6.6vw,30px)}
+  .blk p{font-size:15.5px}
+  .blk.geste ul,.blk .tlink{display:none}
+  .acts{gap:8px}.acts .btn{min-height:42px;font-size:14px}
+  .dk{display:none}
+  .parcours{height:auto;margin-top:0;padding:56px 0 110px}
+  .parcours .stick{position:static;height:auto;overflow:visible;gap:24px}
+  .track{flex-direction:column;gap:12px;padding:0 max(4vw,16px);transform:none!important}
+  .step,.step.on{width:auto;min-height:0;opacity:1;transform:none;background:#fff;color:var(--ink);padding:20px 20px 20px 72px;position:relative;gap:6px}
+  .step svg{position:absolute;left:20px;top:22px;width:34px;height:34px;color:var(--blue)}
+  .step .n{color:var(--green-d)}.step p{color:var(--soft)}.step .note{color:var(--green-d)}.step h3{font-size:19px}
+  .step.end{padding:24px}.step.end h3{font-size:26px!important}
+  .parcours .bar{display:none}.ptri{border-bottom-width:90px;border-right-width:90px}
+  .aides{padding:64px 0}.agrid{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:1fr}.sim{padding:22px}.row{grid-template-columns:110px minmax(0,1fr);font-size:14px}.row.r3{grid-template-columns:minmax(0,1fr) auto}.row.r3 .t2{grid-column:1/-1;grid-row:2;height:14px}
+  .fin{padding:0 0 64px}.fbox{padding:26px}
+}
+@media(min-width:901px){.mb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.hs i{animation:none}}
+  </style>
+<main>
+<section class="wrap film" id="film">
+  <div class="texts" id="texts">
+    <div class="blk intro" data-b="intro">
+      <div class="in">
+        <span class="k hk">L'expert de la rénovation énergétique de votre habitat</span>
+        <h1 class="punch">Bien chez soi toute l'année.</h1>
+        <p class="lead"><strong style="color:var(--green-d)">Les économies en prime.</strong> Profitez de votre maison autrement et découvrez ce qui peut la rendre plus douce à vivre et plus légère à chauffer.</p>
+        <div class="acts"><a class="btn b-green" href="/simulateur">Estimer mes aides</a><a class="btn b-blue" href="/projet">Parlons de votre projet</a></div>
+        <ul class="hlogos no-kw" aria-label="Nos qualifications et les aides que nous mobilisons"><li><img src="/partenaires/logo-maprimerenov.png" alt="MaPrimeRénov'"></li><li><img src="/partenaires/logo-cee.png" alt="Certificats d'économies d'énergie"></li><li><img src="/partenaires/logo-rge-qualibat.png" alt="RGE Qualibat"></li><li><img src="/partenaires/logo-rge-qualipac.png" alt="RGE QualiPAC"></li></ul>
+      </div>
+    </div>
+    <div class="blk env" data-b="env" id="g-env">
+      <div class="in">
+        <span class="k">Nos solutions pour votre confort</span>
+        <h2>Chez vous, chaque geste compte.</h2>
+        <p>Chauffage, murs, toit, sols, ventilation, fenêtres : il existe plusieurs façons de rendre votre maison plus confortable. <span class="dk">Survolez les points ou continuez à défiler pour les découvrir une à une.</span><span class="mb">Touchez un point ou continuez à défiler pour les découvrir une à une.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="view">
+      <canvas id="cv" aria-label="Maison contemporaine animée au défilement" role="img"></canvas>
+      <div class="hots" id="hots"></div>
+      <div class="cap" id="cap" hidden></div>
+      <span class="load" id="load"></span>
+    </div>
+    <div class="prog"><div class="car"><button class="cnav" id="cprev" aria-label="Geste précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="rail" id="rail" aria-label="Gestes de travaux"><span class="pill" id="pill"></span></div><button class="cnav" id="cnext" aria-label="Geste suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  </div>
+</section>
+<section class="parcours" id="parcours">
+  <div class="stick">
+    <div class="wrap head">
+      <h2>Votre projet, accompagné à chaque étape.</h2>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+  <div class="ptri" aria-hidden="true"></div>
+</section>
+<section class="aides" id="aides">
+  <div class="wrap agrid">
+    <div>
+      <span class="k" style="font-weight:600;color:var(--green-d)">Les financements</span>
+      <h2>Payez moins, nous gérons vos demandes de primes.</h2>
+      <p class="no-kw">Primes, TVA réduite, prêt sans intérêts : plusieurs aides se cumulent pour alléger le coût de vos travaux. Vous connaissez votre reste à charge avant de vous engager.</p>
+      <div class="cards">
+        <a class="card" href="/financement-prime-energie" style="text-decoration:none;color:inherit"><b>Prime énergie (CEE)</b><span>Renforcée pour la pompe à chaleur, déduite du devis</span></a>
+        <a class="card" href="/financement-maprimerenov" style="text-decoration:none;color:inherit"><b>MaPrimeRénov'</b><span>Pour les rénovations d'ampleur</span></a>
+        <a class="card" href="/financement-eco-ptz" style="text-decoration:none;color:inherit"><b>Éco-prêt à taux zéro</b><span>Le reste à charge, sans intérêts</span></a>
+        <a class="card" href="/financement-autres-aides" style="text-decoration:none;color:inherit"><b>TVA à 5,5 % et aides locales</b><span>Des économies en plus</span></a>
+      </div>
+      <div class="acts" style="margin-top:26px"><a class="btn b-line" href="/financements">Découvrir les financements</a></div>
+    </div>
+    <div class="sim" id="sim">
+      <span style="font-size:13px;font-weight:600;color:var(--green-d);text-transform:uppercase;letter-spacing:.06em">Exemple de simulation</span>
+      <b style="font-family:Poppins;font-size:20px;margin-top:-10px">Pompe à chaleur air/eau à Arnouville</b>
+      <div class="schips"><span>95400 Arnouville</span><span>Maison de 100 m²</span><span>4 personnes</span><span>Revenus : 30 000 €</span><span>Remplace une chaudière gaz</span></div>
+      <div class="row r3"><span>Prime énergie (CEE)<small>montant de base</small></span><div class="t2"><i data-w="16" style="background:#B5D46A"></i></div><b data-count="1800" data-suf=" €">1 800 €</b></div>
+      <div class="row r3"><span>Coup de pouce Chauffage<small>renforcé au 11 décembre 2026</small></span><div class="t2"><i data-w="84" style="background:var(--green)"></i></div><b data-count="9240" data-suf=" €">9 240 €</b></div>
+      <div class="row r3 tot"><span><b>Total des aides</b></span><div class="t2"><i data-w="100" style="background:var(--blue)"></i></div><b data-count="11040" data-suf=" €">11 040 €</b></div>
+      <span class="ok100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dans cet exemple, la pompe à chaleur pourrait être financée à 100 %</span>
+      <span class="note">Estimation : foyer aux revenus très modestes (Île-de-France), zone climatique la plus froide, maison de plus de 90 m², Coup de pouce de l'arrêté du 8 décembre 2026. Seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</span>
+      <a class="btn b-green" href="/simulateur?produit=pac-air-eau" style="align-self:flex-start">Faire ma simulation</a>
+    </div>
+  </div>
+</section>
+<EndBand />
+</main>
+<script is:inline>window.CLIPS={reveal:{dir:"/f/reveal",n:49},pac:{dir:"/f/pac",n:49},ite:{dir:"/f/ite",n:49},combles:{dir:"/f/combles",n:49},garage:{dir:"/f/garage",n:49},vmc:{dir:"/f/vmc",n:49},menuis:{dir:"/f/menuis",n:49},interieur:{dir:"/f/interieur",n:49}};</script>
+<script is:inline>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+/* Plans : vidéo découpée (frames) ou, en attendant, zoom sur l'image de base vers un gros plan */
+const CLIPS = window.CLIPS || {};
+const G = [
+  {id:'g-pac', tab:'Chauffage', clip:'pac', o:[87,73], d:'/pac.jpg', k:'Chauffage et eau chaude', h:'Plus de chaleur, moins de dépenses.', p:'Une chaleur douce dans chaque pièce, de l\'eau chaude toute l\'année et une facture de chauffage qui baisse nettement.', l:['Une facture de chauffage allégée','Un confort stable, sans pièce froide','Une maison qui prend de la valeur','Des aides pour réduire votre investissement'], sim:'/simulateur', trav:'chauffage', cta:'Estimer les aides pour mon chauffage', more:'Nos solutions de chauffage', url:'/chauffage', cap:'Pompe à chaleur'},
+  {id:'g-ite', tab:'Isolation des murs', clip:'ite', o:[52,60], d:'/ite.jpg', k:'Isolation des murs', h:'Fini les murs froids et les courants d\'air.', p:'Bien isolée, votre maison garde la chaleur l\'hiver et la fraîcheur l\'été. Par l\'extérieur, la façade retrouve en plus un coup de neuf.', l:['Des factures plus légères','Plus de sensation de paroi froide','Une façade rénovée qui valorise votre bien'], sim:'/simulateur', trav:'murs', cta:'Estimer les aides pour l\'isolation de mes murs', more:'Nos solutions d\'isolation des murs', url:'/isolation-murs', cap:'Mur · les couches de l\'isolation extérieure'},
+  {id:'g-combles', tab:'Combles', clip:'combles', o:[38,34], d:'/combles.jpg', k:'Isolation des combles', h:'Gardez la chaleur sous votre toit.', p:'Le toit est l\'un des premiers endroits par où la chaleur s\'échappe. L\'isoler, c\'est souvent le geste le plus rentable, rapide et sans gêne au quotidien.', l:['Des économies dès le premier hiver','Des chambres agréables, été comme hiver','Une intervention rapide, sans travaux dans vos pièces'], sim:'/simulateur?produit=combles', trav:'combles', cta:'Estimer les aides pour l\'isolation de mes combles', more:'Nos solutions d\'isolation des combles', url:'/isolation-combles', cap:'Combles · isolant déroulé'},
+  {id:'g-plancher', tab:'Planchers bas', clip:'garage', o:[74,56], d:'/garage.jpg', k:'Isolation des planchers bas', h:'Fini les sols froids.', p:'Isoler le plafond du garage ou du sous-sol, c\'est retrouver au-dessus des pièces plus chaudes et plus agréables à vivre, pieds nus compris.', l:['Des sols plus tièdes','Des pièces plus confortables au-dessus du garage','Une intervention rapide, sans toucher à vos pièces'], sim:'/simulateur?produit=plancher', trav:'plancher', cta:'Estimer les aides pour l\'isolation de mon plancher', more:'Nos solutions d\'isolation des planchers', url:'/isolation-planchers', cap:'Garage · isolation du plafond'},
+  {id:'g-vmc', tab:'Ventilation', clip:'vmc', o:[46,24], d:'/vmc.jpg', k:'Ventilation', h:'Un air sain, une maison qui respire.', p:'Une bonne ventilation chasse l\'humidité et les odeurs, protège votre maison des moisissures et garde un air agréable dans chaque pièce.', l:['Un air plus sain pour toute la famille','Moins d\'humidité et de condensation','Une maison mieux protégée dans le temps'], sim:'/simulateur?produit=vmc', trav:'vmc', cta:'Estimer les aides pour ma ventilation', more:'Nos solutions de ventilation', url:'/ventilation', cap:'Combles · ventilation'},
+  {id:'g-fenetre', tab:'Fenêtres', clip:'menuis', o:[22,52], k:'Fenêtres', h:'Plus de lumière, moins de courants d\'air.', p:'Des fenêtres performantes, c\'est la chaleur qui reste à l\'intérieur, le calme retrouvé et une maison plus belle.', l:['Fini les courants d\'air','Plus de calme à l\'intérieur','Une maison plus lumineuse et valorisée'], sim:'/simulateur?produit=fenetres', trav:'fenetres', cta:'Estimer les aides pour mes fenêtres', more:'Nos solutions de fenêtres', url:'/fenetres', cap:'Fenêtre · profilé et triple vitrage'},
+  {id:'g-interieur', tab:'Rénovation intérieure', clip:'interieur', align:[.96679,21.03,19.79,.3], o:[22,62], k:'Rénovation intérieure', h:'Un intérieur qui vous ressemble.', p:'Cuisine, salle de bain, sols, pièces à repenser : nous transformons votre intérieur avec le même soin, du gros œuvre aux finitions.', l:['Un seul interlocuteur pour tous vos travaux','Des finitions soignées','Une maison plus agréable et valorisée'], trav:'interieur', cta:'Parlons de votre projet', more:'Nos réalisations intérieures', url:'', cap:'Le séjour · aménagement intérieur'}
+];
+const HS = [['g-pac','Chauffage',86,70,'≈ 2/3','de l\'énergie consommée'],['g-ite','Isolation des murs',43,57,'20–25 %','des pertes de chaleur'],['g-combles','Combles',53,44,'25–30 %','des pertes de chaleur'],['g-plancher','Planchers bas',71,66,'7–10 %','des pertes de chaleur'],['g-vmc','Ventilation',43,39,'20–25 %','des pertes (air renouvelé et fuites)'],['g-fenetre','Fenêtres',71,37,'10–15 %','des pertes de chaleur'],['g-interieur','Rénovation intérieure',27,63]];
+const texts = document.getElementById('texts');
+texts.insertAdjacentHTML('beforeend', G.map((g,i) => `<div class="blk geste" data-b="g${i}" id="${g.id}"><div class="in"><span class="k">${esc(g.k)}</span><h2>${esc(g.h)}</h2><p>${esc(g.p)}</p><ul>${g.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${g.url?`<a class="btn b-line" href="${g.url}">${esc(g.more)}</a>`:''}${g.sim?`<a class="btn b-green" data-keep="1" href="${g.sim}">${esc(g.cta)}</a>`:`<a class="btn b-blue" href="/projet?travaux=${g.trav}">Parlons de votre projet</a>`}</div>${g.sim?`<a class="tlink" href="/projet?travaux=${g.trav}">Ou parlons de votre projet</a>`:''}</div></div>`).join(''));
+const MT = {'g-ite':['Murs 20–25 %','l'],'g-combles':['Toit 25–30 %','t'],'g-plancher':['Sol 7–10 %','b'],'g-vmc':['Air 20–25 %','l'],'g-fenetre':['Fenêtres 10–15 %','b']};
+document.getElementById('hots').innerHTML = HS.map(h => `<button class="hs" data-go="${h[0]}" aria-label="${esc(h[1])}" style="left:${h[2]}%;top:${h[3]}%"><i></i>${MT[h[0]] ? `<span class="mt ${MT[h[0]][1]}">${esc(MT[h[0]][0])}</span>` : ''}<span class="lab">${esc(h[1])}${h[4]?`<small>${esc(h[4])} ${esc(h[5])}</small>`:''}</span></button>`).join('') + `<p class="hsrc"><span class="dk">Pertes de chaleur d'une maison non isolée construite avant 1974 · source ADEME</span><span class="mb">Pertes de chaleur d'une maison non isolée d'avant 1974 · ADEME</span></p>`;
+document.getElementById('rail').insertAdjacentHTML('beforeend', G.map(g => `<button data-go="${g.id}"><span class="sl">${esc(g.tab)}</span></button>`).join(''));
+const steps = [
+  ['Vous décrivez votre projet','En trois minutes sur notre fiche projet : vos envies, votre maison, vos travaux. Vous pouvez aussi estimer vos aides en ligne.','M4 5h16v14H4zM8 9h8M8 13h5'],
+  ['Un conseiller vous appelle','Il affine avec vous les travaux à réaliser et vous apporte toutes les informations pour améliorer votre logement.','M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2'],
+  ['Descriptif de votre logement','Un technicien vous accompagne pour valider les mesures, les relevés et les choix techniques.','M3 11l9-7 9 7v9H3zM9 20v-6h6v6'],
+  ['Notre proposition, adaptée à votre besoin','Coûts, subventions, aides, reste à charge : tout est détaillé dans nos devis.','M6 3h9l4 4v14H6zM9 12h7M9 16h5','Les aides sont directement déduites de nos offres.'],
+  ['Les demandes de subventions, c\'est notre expertise','Prime énergie (<a href="/financement-prime-energie">CEE</a>) et, pour une rénovation d\'ampleur, MaPrimeRénov\' : nous nous occupons de toutes les démarches à votre place.','M4 7h16v12H4zM4 7l8 6 8-6'],
+  ['Nos équipes réalisent les travaux','Un chef de chantier coordonne chaque intervention.','M4 20h16M7 20V10l5-4 5 4v10']
+];
+document.getElementById('track').innerHTML = steps.map((s,i) => `<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${s[2]}"/></svg><span class="n">Étape ${i+1}</span><h3>${esc(s[0])}</h3><p>${s[1]}</p>${s[3]?`<small class="note">${esc(s[3])}</small>`:''}</div>`).join('') + `<div class="step end"><h3 style="font-size:30px">Bienvenue chez vous.</h3><p>Votre maison, plus confortable et plus économe.</p><a class="btn b-blue" href="/projet" style="align-self:flex-start;margin-top:auto">Parlons de votre projet</a></div>`;
+/* chargement des images */
+const imgs = {}; let pending = 0;
+const SP = {};
+const loadImg = src => { if (imgs[src]) return imgs[src];
+  if (src.includes('#')) { /* image d'une planche (mobile) : 5 × 5 vues de 768 × 432 */
+    const [u, k] = src.split('#'), i = +k; if (!SP[u]) SP[u] = loadImg(u); const sp = SP[u];
+    return imgs[src] = {sp, sx: (i % 5) * 768, sy: Math.floor(i / 5) * 432, fw: 768, fh: 432, naturalWidth: 768, naturalHeight: 432, get complete(){ return sp.complete && sp.naturalWidth > 0; }};
+  } const im = new Image(); pending++; im.onload = im.onerror = () => { pending--; act--; pump(); }; imgs[src] = im; Q.push(src); pump(); return im; };
+/* file de chargement : 6 images à la fois, dans l'ordre du film ; le plan demandé passe devant */
+const Q = []; let act = 0;
+function pump(){ while (act < 6 && Q.length) { const s = Q.shift(), im = imgs[s]; if (im.src) continue; act++; im.decoding = 'async'; im.src = s; } }
+function prio(list){ if (!list) return; const want = list.filter(s => !s.includes('#')); if (!want.length) return; const set = new Set(want); const rest = Q.filter(s => !set.has(s)); Q.length = 0; Q.push(...want.filter(s => !imgs[s].src), ...rest); pump(); }
+/* sur mobile : images allégées (768 px) et une image sur deux, pour un film fluide même en 4G */
+const LITE = matchMedia('(max-width:900px)').matches;
+const frames = name => { const c = CLIPS[name]; if (!c) return null; if (LITE) { const n = Math.ceil(c.n / 2); return Array.from({length:n}, (_,i) => `/fm/${c.dir.split('/').pop()}.jpg#${i}`); } return Array.from({length:c.n}, (_,i) => `${c.dir}/${String(i).padStart(3,'0')}.jpg`); };
+const FR = {};
+['reveal', ...G.map(g => g.clip)].forEach(n => { const f = frames(n); if (f) FR[n] = f; });
+['/house.jpg','/env.jpg','/env_hi.jpg'].forEach(loadImg);
+(FR.reveal || []).forEach(loadImg);
+G.forEach(g => { if (FR[g.clip]) FR[g.clip].forEach(loadImg); else if (g.d) loadImg(g.d); });
+/* canevas */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+function size(){ dirty = true; const r = cv.getBoundingClientRect(), d = Math.min(LITE ? 1.5 : 2, devicePixelRatio || 1, Math.max(1, (LITE ? 768 : 1440) / Math.max(1, r.width))); cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); }
+const DI = (im, x, y, w, h) => im.sp ? ctx.drawImage(im.sp, im.sx, im.sy, im.fw, im.fh, x, y, w, h) : ctx.drawImage(im, x, y, w, h);
+function draw(im, scale=1, ox=50, oy=50, alpha=1){
+  if (!im || !im.complete || !im.naturalWidth) return false;
+  const W = cv.width, H = cv.height, ir = im.naturalWidth/im.naturalHeight, cr = W/H;
+  let w = W, h = H; if (ir > cr) w = H*ir; else h = W/ir;
+  w *= scale; h *= scale;
+  const x = (W - w) * ox/100, y = (H - h) * oy/100;
+  ctx.globalAlpha = alpha; DI(im, x, y, w, h); ctx.globalAlpha = 1; return true;
+}
+const nearest = (list, f) => { for (let d = 0; d < list.length; d++) { for (const k of [f-d, f+d]) { const im = imgs[list[k]]; if (im && im.complete && im.naturalWidth) return im; } } return null; };
+function render(scene, t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if (scene === 'reveal') {
+    if (FR.reveal) { draw(nearest(FR.reveal, Math.round(t*(FR.reveal.length-1)))); }
+    else { draw(imgs['/env.jpg']); draw(imgs['/house.jpg'], 1, 50, 50, 1 - t); }
+    return;
+  }
+  const g = G[scene];
+  if (FR[g.clip] && g.bridge) {
+    /* raccord calculé : la caméra avance dans le plan de base jusqu'au cadrage exact de la 1re image du clip */
+    const [tx, ty, tw, th, sp] = g.bridge;
+    if (t < sp) {
+      const u = ease(t/sp), env = imgs['/env.jpg'], f0 = nearest(FR[g.clip], 0);
+      const R = {x: tx*u, y: ty*u, w: 1 + (tw-1)*u, h: 1 + (th-1)*u}, W = cv.width, H = cv.height;
+      const a = clamp((u - .72) / .28), bl = Math.sin(Math.PI*a) * 16 * (W/1400);
+      if (bl > .3) ctx.filter = `blur(${bl.toFixed(1)}px)`;
+      if (env && env.complete && env.naturalWidth) ctx.drawImage(env, R.x*env.naturalWidth, R.y*env.naturalHeight, R.w*env.naturalWidth, R.h*env.naturalHeight, 0, 0, W, H);
+      if (f0 && a > 0) { ctx.globalAlpha = ease(a); DI(f0, 0, 0, W, H); ctx.globalAlpha = 1; }
+      ctx.filter = 'none';
+      return;
+    }
+    draw(nearest(FR[g.clip], Math.round((t-sp)/(1-sp)*(FR[g.clip].length-1)))); return;
+  }
+  if (g.zoom) {
+    /* le séjour : on s'approche dans le plan de base lui-même, puis on avance doucement vers l'intérieur */
+    const im = imgs['/env_hi.jpg']; if (!im || !im.complete || !im.naturalWidth) { draw(imgs['/env.jpg']); return; }
+    const [zx, zy, zw, zh] = g.zoom, u = ease(clamp(t/.85)), extra = 1 + .1*ease(clamp((t-.6)/.4));
+    let w = 1 + (zw-1)*u, h = 1 + (zh-1)*u, x = zx*u, y = zy*u;
+    const cx = x + w/2, cy = y + h/2; w /= extra; h /= extra; x = cx - w/2; y = cy - h/2;
+    ctx.drawImage(im, x*im.naturalWidth, y*im.naturalHeight, w*im.naturalWidth, h*im.naturalHeight, 0, 0, cv.width, cv.height);
+    return;
+  }
+  if (FR[g.clip] && g.align && t < g.align[3]) {
+    /* recalage mesuré : la 1re image du plan est ramenée exactement sur le plan de base, puis relâchée pendant le mouvement */
+    const [s0, tx, ty, sp] = g.align, k = 1 - ease(t/sp), W = cv.width, H = cv.height, s = 1 + (s0-1)*k;
+    const im = nearest(FR[g.clip], Math.round(t*(FR[g.clip].length-1)));
+    if (im && im.complete && im.naturalWidth) DI(im, tx*k*W/1920, ty*k*H/1080, s*W, s*H);
+    const a = clamp(1 - t/.12); if (a > 0 && FR.reveal) { ctx.globalAlpha = a; draw(nearest(FR.reveal, FR.reveal.length-1)); ctx.globalAlpha = 1; }
+    return;
+  }
+  if (FR[g.clip]) { draw(nearest(FR[g.clip], Math.round(t*(FR[g.clip].length-1)))); return; }
+  /* repli sans vidéo : zoom progressif vers la zone, puis fondu lent sur le gros plan */
+  const z = ease(clamp(t/.8)), f = ease(clamp((t-.45)/.55));
+  draw(imgs['/env.jpg'], 1 + z*1.6, g.o[0], g.o[1], 1);
+  if (f > 0) draw(imgs[g.d], 1.15 - f*.15, 50, 50, f);
+}
+/* lecture lissée : on recule toujours au plan de base avant d'aller vers un autre geste */
+const cur = {scene:'reveal', t:0}; let target = {scene:'reveal', t:0};
+let lastAi = null, curAi = -1;
+const scr = document.querySelector('.screen'), mob = () => matchMedia('(max-width:900px)').matches;
+const blks = [...texts.querySelectorAll('.blk')], hots = document.getElementById('hots'), cap = document.getElementById('cap'), tabs = [...document.getElementById('rail').querySelectorAll('button')], load = document.getElementById('load');
+function computeTarget(){
+  const vh = innerHeight, line = mob() ? scr.getBoundingClientRect().bottom + 60 : vh*.5; let act = blks[0], p = 0;
+  for (const b of blks) { const r = b.getBoundingClientRect(); if (r.top <= line) { act = b; p = clamp((line - r.top) / r.height); } }
+  blks.forEach(b => b.classList.toggle('on', b === act));
+  const k = act.dataset.b;
+  if (k === 'intro') target = {scene:'reveal', t: ease(clamp((p - .12) / .7))};
+  else if (k === 'env') target = {scene:'reveal', t:1};
+  else { const i = +k.slice(1); const t = p < .38 ? ease(p/.38) : p < .62 ? 1 : 1 - ease((p-.62)/.38); target = {scene:i, t}; }
+  hots.classList.toggle('show', k === 'env');
+  const ai = k.startsWith('g') ? +k.slice(1) : -1;
+  tabs.forEach((b,i) => { b.classList.toggle('on', i === ai); b.classList.toggle('done', i < ai); b.setAttribute('aria-current', i === ai ? 'step' : 'false'); });
+  curAi = ai; if (ai >= 0 && ai !== prio.last) { prio.last = ai; prio(FR[G[ai].clip]); if (FR[G[ai + 1]?.clip]) prio([...FR[G[ai].clip], ...FR[G[ai + 1].clip]]); }
+  if (ai !== lastAi) { lastAi = ai; const pill = document.getElementById('pill'), rail = document.getElementById('rail');
+    if (ai >= 0) { const b = tabs[ai]; rail.scrollTo({left: b.offsetLeft - rail.clientWidth/2 + b.offsetWidth/2, behavior: reduce ? 'auto' : 'smooth'}); }
+    }
+}
+let dirty = true; const last = {scene:null, t:-1, p:-1};
+function step(){
+  const k = reduce ? 1 : .17;
+  if (cur.scene !== target.scene) {
+    /* revenir au plan de base (t=0 pour un geste, t=1 pour la maison dévoilée) avant de changer */
+    const home = cur.scene === 'reveal' ? 1 : 0;
+    cur.t += (home - cur.t) * .3 + Math.sign(home - cur.t) * .01;
+    if (Math.abs(cur.t - home) < .01) { cur.scene = target.scene; cur.t = target.scene === 'reveal' ? 1 : 0; }
+  } else {
+    const d = target.t - cur.t; cur.t += d * k + Math.sign(d) * Math.min(Math.abs(d), .004);
+  }
+  if (dirty || cur.scene !== last.scene || Math.abs(cur.t - last.t) > .0005 || pending !== last.p) { render(cur.scene, cur.t); last.scene = cur.scene; last.t = cur.t; last.p = pending; dirty = false; }
+  cap.textContent = cur.scene === 'reveal' ? (cur.t > .9 ? 'Votre maison, toutes les protections visibles' : 'Votre maison aujourd\'hui') : G[cur.scene].cap;
+  load.textContent = pending > 0 ? 'Chargement…' : '';
+  requestAnimationFrame(step);
+}
+document.getElementById('cprev').addEventListener('click', () => { const i = Math.max(0, curAi - 1); document.querySelector(`.rail button[data-go="${G[i].id}"]`).click(); });
+document.getElementById('cnext').addEventListener('click', () => { const i = Math.min(G.length - 1, curAi + 1); document.querySelector(`.rail button[data-go="${G[i].id}"]`).click(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault(); const el = document.getElementById(b.dataset.go); const y = el.getBoundingClientRect().top + scrollY + (el.classList.contains('geste') ? el.offsetHeight*.38 - innerHeight*.5 : -90); scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); });
+const par = document.getElementById('parcours'), track = document.getElementById('track'), pbar = document.getElementById('pbar'), stepEls = [...track.children];
+function onScroll(){
+  computeTarget();
+  const vh = innerHeight, pr = par.getBoundingClientRect(), pp = clamp(-pr.top / Math.max(1, pr.height - vh));
+  track.style.transform = mob() ? '' : `translateX(${-pp * Math.max(0, track.scrollWidth - innerWidth + 80)}px)`;
+  pbar.style.width = (pp*100) + '%';
+  const a = Math.min(stepEls.length-1, Math.floor(pp * stepEls.length));
+  stepEls.forEach((el,i) => el.classList.toggle('on', i <= a && !el.classList.contains('end')));
+}
+addEventListener('scroll', onScroll, {passive:true});
+function layout(){
+  document.documentElement.style.setProperty('--sh', scr.offsetHeight + 'px');
+  /* pastilles : recalées si l'image est recadrée (écran plus étroit que le 16/9) */
+  const v = cv.getBoundingClientRect(), va = v.width / Math.max(1, v.height), ia = 16/9;
+  hots.querySelectorAll('.hs').forEach((el, i) => { const [, , x, y] = HS[i];
+    const nx = va < ia ? 50 + (x - 50) * ia / va : x, ny = va > ia ? 50 + (y - 50) * va / ia : y;
+    el.style.left = nx + '%'; el.style.top = ny + '%'; el.style.display = (nx < 4 || nx > 96 || ny < 4 || ny > 96) ? 'none' : ''; });
+}
+/* ---------- défilement « un geste = un plan » (molette, clavier, glissé du doigt) jusqu'au parcours ---------- */
+(() => {
+  if (reduce) return;
+  const LOCK = 90, QUIET = 170; let lastW = 0, lastA = 0;
+  const absTop = el => el.getBoundingClientRect().top + scrollY;
+  const hh = () => mob() ? 64 : 0;
+  const lineY = () => mob() ? 64 + scr.offsetHeight + 60 : innerHeight * .5;
+  function stops(){
+    const line = lineY(), out = [0];
+    blks.forEach(b => { const k = b.dataset.b; if (k === 'intro') return;
+      out.push(Math.round(absTop(b) + b.offsetHeight * (k === 'env' ? .3 : .5) - line)); });
+    out.push(Math.round(absTop(par) - hh()));
+    return out;
+  }
+  let busy = false, until = 0, anim;
+  const ez = x => 1 - Math.pow(1 - x, 3);   /* départ immédiat, arrivée douce */
+  function glide(to){
+    cancelAnimationFrame(anim); busy = true;
+    const DUR = mob() ? 700 : 800, from = scrollY, d = to - from, t0 = performance.now(), dur = Math.abs(d) < innerHeight * .6 ? DUR * .75 : DUR;
+    const f = t => { const p = Math.min(1, (t - t0) / dur); scrollTo(0, from + d * ez(p)); if (p < 1) anim = requestAnimationFrame(f); else { busy = false; until = performance.now() + LOCK; } };
+    anim = requestAnimationFrame(f);
+  }
+  const last = () => stops().slice(-1)[0];
+  function go(dir){
+    const S = stops(), y = scrollY, L = S[S.length - 1];
+    if (dir > 0 && y >= L - 2) return false;            // après le parcours : défilement normal
+    if (dir < 0 && (y > L + 4 || y <= 0)) return false;
+    let i;
+    if (dir > 0) i = S.findIndex(v => v > y + 4);
+    else { i = -1; for (let k = S.length - 1; k >= 0; k--) if (S[k] < y - 4) { i = k; break; } }
+    if (i < 0) return false;
+    glide(S[i]); return true;
+  }
+  const inZone = dir => { const L = last(); return dir > 0 ? scrollY < L - 2 : scrollY <= L + 4 && scrollY > 0; };
+  const drawerOpen = () => document.getElementById('drawer')?.classList.contains('open');
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || drawerOpen()) return;
+    const dir = Math.sign(e.deltaY); if (!dir || !inZone(dir)) return;
+    e.preventDefault();
+    /* un geste = une série d'événements sans pause de plus de QUIET ms (pavé tactile avec inertie compris) : on n'avance qu'une fois par geste */
+    const now = performance.now(), ab = Math.abs(e.deltaY), fresh = now - lastW > QUIET || (ab > 40 && ab > lastA * 2.5); lastW = now; lastA = ab;
+    if (busy || now < until || !fresh) return;
+    go(dir);
+  }, {passive: false});
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select, [contenteditable]') || drawerOpen()) return;
+    const dir = ['ArrowDown','PageDown',' '].includes(e.key) ? 1 : ['ArrowUp','PageUp'].includes(e.key) ? -1 : 0;
+    if (!dir || !inZone(dir)) return;
+    e.preventDefault();
+    if (!busy && performance.now() >= until) go(dir);
+  });
+  /* tactile : un glissé vertical = un plan ; les glissés horizontaux (onglets) restent libres */
+  let ty = null, tx = 0, vert = null;
+  addEventListener('touchstart', e => { if (e.touches.length !== 1 || drawerOpen()) { ty = null; return; } ty = e.touches[0].clientY; tx = e.touches[0].clientX; vert = null; }, {passive: true});
+  addEventListener('touchmove', e => {
+    if (ty === null) return;
+    const dy = ty - e.touches[0].clientY, dx = tx - e.touches[0].clientX;
+    if (vert === null && (Math.abs(dy) > 6 || Math.abs(dx) > 6)) vert = Math.abs(dy) > Math.abs(dx);
+    if (!vert) return;
+    if (inZone(Math.sign(dy) || 1) || busy) e.preventDefault();
+  }, {passive: false});
+  addEventListener('touchend', e => {
+    if (ty === null || !vert) { ty = null; return; }
+    const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (Math.abs(dy) < 30) return;
+    const dir = Math.sign(dy);
+    if (!inZone(dir) || busy || performance.now() < until) return;
+    go(dir);
+  }, {passive: true});
+  /* « Accueil » ramène toujours tout en haut */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.querySelectorAll('a[href="/"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); cancelAnimationFrame(anim); busy = false; scrollTo({top: 0, behavior: 'auto'}); history.replaceState(null, '', '/'); }));
+})();
+addEventListener('resize', () => { size(); layout(); onScroll(); });
+layout();
+size(); onScroll(); requestAnimationFrame(step);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.t2 i').forEach(i => i.style.width = i.dataset.w + '%'); io.unobserve(e.target); } }), {threshold:.4});
+io.observe(document.getElementById('sim'));
+}
+</script>
+</Base>

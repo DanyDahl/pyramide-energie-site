@@ -1,0 +1,55 @@
+# Pyramide Énergie — site internet
+
+Site de Pyramide Énergie (rénovation énergétique, pompes à chaleur), construit avec [Astro](https://astro.build) et hébergé sur Vercel.
+
+- **Pages statiques** : rapides et faciles à référencer.
+- **Routes serveur** (`/api/*`) pour les formulaires, enregistrés dans Supabase.
+
+## Lancer le site sur un ordinateur
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # version de production dans dist/ et .vercel/output/
+```
+
+Node.js 20 ou plus récent est nécessaire.
+
+## Organisation
+
+```
+src/
+  data/site.ts          Coordonnées, menus, logos, icônes : un seul endroit à modifier
+  layouts/Base.astro    Gabarit commun (balises SEO, données structurées, en-tête, pied de page)
+  components/           Header, Footer, EndBand (bandeau de fin de page), Icon
+  pages/                Une page = un fichier ; l'URL reprend le nom du fichier
+  pages/api/            lead.ts (demandes de projet), newsletter.ts (inscriptions)
+  pages/sitemap.xml.ts  Plan du site généré automatiquement
+  lib/supabase.ts       Écriture dans Supabase, côté serveur uniquement
+public/                 Images, film de l'accueil, styles et script communs (site.css, site.js)
+supabase/schema.sql     Tables à créer dans Supabase
+```
+
+## Variables d'environnement (Vercel → Settings → Environment Variables)
+
+| Nom | Rôle |
+|---|---|
+| `SUPABASE_URL` | Adresse du projet Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé serveur Supabase. Secrète : jamais dans le code ni dans un message. |
+
+Sans ces variables, le site fonctionne, mais l'envoi des formulaires affiche un message d'erreur invitant à appeler.
+
+## Mettre à jour
+
+- **Téléphone, adresse, horaires, menus** : `src/data/site.ts`.
+- **Contenu d'une page** : le fichier correspondant dans `src/pages/`.
+- **Nouveau flash** : dupliquer une page `flash-*.astro`, puis l'ajouter à la page `flash-renovation.astro`. Une gestion par fichiers Markdown est prévue.
+
+Chaque modification poussée sur la branche `main` est mise en ligne automatiquement par Vercel.
+
+## Feuille de route
+
+1. Mise en ligne de la version reprise du prototype (en cours).
+2. Découpage des styles et scripts propres à chaque page en composants réutilisables.
+3. Flashs en Markdown (collection de contenu Astro).
+4. Alerte e-mail à chaque nouvelle demande, puis Espace Pyramide (suivi client).

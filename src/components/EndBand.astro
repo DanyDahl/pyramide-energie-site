@@ -1,0 +1,25 @@
+---
+// Bandeau d'appel à l'action placé en fin de page. `product` présélectionne le produit dans le simulateur.
+import Icon from './Icon.astro';
+
+interface Props {
+  product?: string;
+}
+const { product } = Astro.props;
+const estimate = product ? `/simulateur?produit=${product}` : '/simulateur';
+const contact = product ? `/projet?travaux=${product}` : '/projet';
+const perks = ['Gratuit et sans engagement', 'Entreprise certifiée RGE', 'Aides déduites de nos devis'];
+---
+<section class="endband rv" id="fin">
+  <div class="in">
+    <div>
+      <h2>Votre projet mérite un vrai conseil.</h2>
+      <p>Un conseiller en rénovation énergétique étudie votre maison avec vous et vous aide à choisir les bons travaux, au meilleur coût.</p>
+      <div class="perks">{perks.map((p) => <span><Icon name="chk" />{p}</span>)}</div>
+    </div>
+    <div class="acts">
+      <a class="btn b-green" href={estimate}>Estimer mes aides</a>
+      <a class="btn b-wline" href={contact}>Parlons de votre projet</a>
+    </div>
+  </div>
+</section>

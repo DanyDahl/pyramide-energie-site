@@ -1,0 +1,61 @@
+---
+// Pied de page commun : coordonnées, plan du site, qualifications et liens légaux.
+import Icon from './Icon.astro';
+import { SITE, SOLUTIONS, FINANCEMENTS, LOGOS } from '../data/site';
+
+const solutions = SOLUTIONS.flatMap((g) => g.items).filter((l) => !l.href.startsWith('/projet'));
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="ftop">
+      <div class="brand">
+        <img src="/logo-pyramide-energie-horizontal-blanc.svg" alt="Pyramide Énergie" width="185" height="58" loading="lazy" />
+        <p>{SITE.tagline}. Nous concevons votre projet, prenons en charge vos demandes de primes et réalisons les travaux avec nos équipes.</p>
+      </div>
+      <ul class="ct">
+        <li class="big"><a href={SITE.phoneHref}><Icon name="tel" /><span>{SITE.phone}</span></a></li>
+        <li>
+          <a href={`mailto:${SITE.email}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            <span>{SITE.email}</span>
+          </a>
+        </li>
+        <li><Icon name="pin" /><span>{SITE.street}<br />{SITE.postalCode} {SITE.city}</span></li>
+        <li><Icon name="clock" /><span>{SITE.hours[0]}<br />{SITE.hours[1]}</span></li>
+      </ul>
+    </div>
+
+    <div class="cols">
+      <div><h6>Rénovation énergétique</h6><ul>{solutions.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
+      <div><h6>Aides &amp; Primes</h6><ul>{FINANCEMENTS.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul></div>
+      <div>
+        <h6>Pyramide Énergie</h6>
+        <ul>
+          <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+          <li><a href="/flash-renovation">Les flash de la rénovation</a></li>
+          <li><a href="/#parcours">Notre accompagnement</a></li>
+          <li><a href="/simulateur">Estimer mes aides</a></li>
+          <li><a href="/projet">Parlons de votre projet</a></li>
+        </ul>
+      </div>
+      <div class="lab">
+        <h6>Nos qualifications</h6>
+        <ul class="plogos ft-logos" aria-label="Nos qualifications et les aides que nous mobilisons">
+          {LOGOS.map((l) => <li><a href={l.href}><img src={`/partenaires/${l.file}`} alt={l.alt} loading="lazy" /></a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© {year} Pyramide Énergie</span>
+      <nav aria-label="Informations légales">
+        <a href="/informations-legales#mentions">Mentions légales</a>
+        <a href="/informations-legales#confidentialite">Confidentialité</a>
+        <a href="/informations-legales#cookies">Cookies</a>
+        <a href="/informations-legales#cgv">CGV</a>
+        <a href="/informations-legales#reclamations">Réclamations</a>
+      </nav>
+    </div>
+  </div>
+</footer>

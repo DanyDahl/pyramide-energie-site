@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page introuvable | Pyramide Énergie" description="Cette page n'existe pas ou a été déplacée." noindex>
+  <style is:inline slot="head">
+    .nf{min-height:60vh;display:grid;place-items:center;text-align:center;padding:120px 20px 60px}
+    .nf h1{font:700 clamp(30px,4vw,46px)/1.15 Poppins,sans-serif;margin:10px 0 14px;color:var(--ink,#16232B)}
+    .nf p{color:#56656C;font-size:17px;max-width:30em;margin:0 auto 26px}
+    .nf .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  </style>
+  <main class="nf">
+    <div>
+      <span class="k">Erreur 404</span>
+      <h1>Cette page est introuvable.</h1>
+      <p>Elle a peut-être été déplacée. Revenez à l'accueil, ou estimez directement vos aides.</p>
+      <div class="acts"><a class="btn b-green" href="/simulateur">Estimer mes aides</a><a class="btn b-line" href="/">Retour à l'accueil</a></div>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,792 @@
+---
+import Base from '../layouts/Base.astro';
+import EndBand from '../components/EndBand.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Pourquoi installer une VMC ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une maison bien isolée doit être bien ventilée. La ventilation mécanique contrôlée (VMC) renouvelle l'air en continu, évacue l'humidité, les odeurs et les polluants, et protège votre logement des moisissures. Un air sain est aussi plus facile à chauffer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Simple flux ou double flux : quelle différence ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simple flux hygroréglable : l'air neuf entre par des entrées d'air au-dessus des fenêtres, l'air humide est aspiré dans la cuisine, la salle de bain et les WC. Le débit s'adapte à l'humidité : on ne ventile que ce qui est utile. Double flux : l'air extrait passe dans un échangeur qui récupère sa chaleur pour préchauffer l'air neuf, filtré avant d'être soufflé dans les pièces de vie. Idéal dans une maison bien isolée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce bruyant ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le caisson est installé dans les combles ou un placard technique, et les bouches sont silencieuses. Vous oubliez vite votre ventilation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce que ça consomme beaucoup ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les caissons que nous posons sont à basse consommation : quelques watts suffisent. En simple flux hygroréglable, le débit baisse quand les pièces sont inoccupées ; en double flux, la chaleur récupérée sur l'air extrait réduit vos besoins de chauffage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de temps durent les travaux ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une journée pour une VMC simple flux, deux à trois jours pour une double flux, qui demande davantage de gaines."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il des entrées d'air sur les fenêtres ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui pour une VMC simple flux : des entrées d'air discrètes sont posées sur les fenêtres des pièces de vie, ou dans les murs. Elles ne sont pas nécessaires en double flux, puisque l'air neuf est soufflé par des bouches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles aides pour une VMC ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La Prime énergie (CEE). Pour une maison, elle peut atteindre environ 690 € pour une VMC simple flux hygroréglable et environ 920 € pour une double flux, pour un foyer modeste ou très modeste dans les régions les plus froides et une grande surface. S'y ajoutent une TVA réduite à 5,5 % et la possibilité d'un éco-prêt à taux zéro. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "De quoi dépend le montant de la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Du type de ventilation, de votre zone climatique, de la surface habitable de votre logement et de vos revenus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ai-je droit à MaPrimeRénov' ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depuis le 1er septembre 2026, la ventilation n'est plus financée par MaPrimeRénov' lorsqu'elle est installée seule. Elle peut l'être dans le cadre d'une rénovation d'ampleur accompagnée. Nos conseillers vous orientent vers la formule la plus avantageuse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles conditions pour obtenir la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Un système performant (caisson basse consommation, bouches hygroréglables sous avis technique, ou échangeur double flux d'efficacité d'au moins 85 %), posé par une entreprise RGE dans un logement de plus de 2 ans. Pyramide Énergie est certifiée RGE (Reconnu garant de l'environnement), condition indispensable pour bénéficier des aides."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce que je dois avancer la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, la Prime énergie est déduite directement de notre offre. Nous prenons en charge votre demande de prime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Le montant affiché par le simulateur est-il définitif ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://pyramide-energie.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Ventilation",
+        "item": "https://pyramide-energie.com/ventilation"
+      }
+    ]
+  }
+];
+---
+<Base title={"VMC simple flux hygroréglable ou double flux : fonctionnement et aides | Pyramide Énergie"} description={"VMC simple flux hygroréglable ou double flux : un air sain, une maison protégée de l'humidité. Fonctionnement étape par étape, équipements, Prime énergie (CEE)."} section="sol" schema={schema} tri>
+  <style is:inline slot="head">
+/* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
+   IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
+   PICTURE: photo réelle de chaque équipement + schéma animé de la maison (fonctionnement / raccordement)
+   COLOUR and TYPE: fond #F7F8F8, vert Pyramide, bleu pétrole ; orange chaleur réservé aux flux chauds des schémas ; Poppins + Inter
+   LAYOUT: vitrine 3 cartes, sous-menu collant, 3 chapitres identiques, comparatif, appel final */
+:root{color-scheme:light;--bg:#F7F8F8;--ink:#1E2328;--soft:#4A5157;--mute:#6B7378;--green:#94C11F;--green-d:#4E7410;--green-l:#EEF4DF;--blue:#174A65;--blue-2:#1F5A7A;--line:#E3E7DD;--hot:#E8833A;--cold:#5B9BD5;--air:#8DBBD3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:background .2s,border-color .2s;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-green{background:var(--green);color:#16200A}.b-green:hover{background:#86B01A}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{background:transparent;border:1px solid #C9D3D8;color:var(--blue)}.b-line:hover{border-color:var(--blue)}
+.b-wline{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}.b-wline:hover{border-color:#fff}
+.k{font-weight:600;color:var(--green-d);font-size:15px}
+.tri{position:fixed;top:0;right:0;border-top:110px solid var(--green);border-left:110px solid transparent;z-index:35;pointer-events:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px;max-width:1320px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px;align-items:center}
+.nav a{text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--green-d)}
+.nav .btn{margin-right:clamp(0px,5vw,66px)}
+/* vitrine */
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:28px}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.hero .intro p{margin:0;color:var(--soft);font-size:17px;max-width:32em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(23,74,101,.45)}
+.card.hl{border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .aid{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.card .aid span{font-size:13.5px;color:var(--mute)}.card .aid b{font:700 20px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.card .go{font-weight:600;color:var(--blue);font-size:14.5px}
+.pick{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick span{font-weight:600;margin-right:4px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:500 14.5px Inter,sans-serif;cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
+/* sous-menu */
+.sub{position:sticky;top:80px;z-index:20;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:16px 14px 14px;border-bottom:3px solid transparent;color:var(--mute)}
+.sub a.on{color:var(--ink);border-color:var(--green);font-weight:600}
+/* chapitres */
+.ch{padding:clamp(48px,6vw,96px) 0 0}
+.ch+.ch{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,96px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lead h1,.lead h2{font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 14px}
+.lead>div>p{margin:0 0 20px;color:var(--soft);font-size:17px}
+.ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ben li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.ben svg{flex:none;width:26px;height:26px;color:var(--green-d)}
+.ben b{display:block;font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.lead figure{margin:0;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.lead figure img{width:100%;height:100%;object-fit:cover}
+.lead figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.lead figure .tag{position:absolute;right:0;top:0;border-top:80px solid var(--green);border-left:80px solid transparent}
+/* schéma */
+.hscroll{margin-top:clamp(28px,4vw,48px);height:calc(100vh + var(--n,4) * 55vh);position:relative}
+.how{position:sticky;top:142px;height:calc(100vh - 156px);max-height:840px;overflow:hidden;align-content:start;grid-template-rows:auto auto minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.how .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.how h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:40px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fig{position:relative;background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 72%,#E9EEE3 72%);border-radius:18px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:12px 14px 12px 56px;position:relative;cursor:pointer;font-size:15px;line-height:1.45;color:var(--soft)}
+.steps li button b{display:block;color:var(--ink);font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.steps li button i{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px Poppins,sans-serif;font-style:normal;background:var(--blue);color:#fff}
+.steps.cx li button i{background:var(--green);color:#16200A}
+.steps li button:hover,.steps li button[aria-pressed=true]{background:var(--bg);border-color:var(--line)}
+.steps[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+/* svg */
+.sv .house{fill:#fff;stroke:#BFCBD1;stroke-width:2}
+.sv .roof{fill:#3C4650}
+.sv .floor{stroke:#BFCBD1;stroke-width:2}
+.sv .eq{fill:#fff;stroke:#5E6B73;stroke-width:2}
+.sv .eqd{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .fan{fill:none;stroke:#5E6B73;stroke-width:2}
+.sv .fl{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 9;animation:flow 1.1s linear infinite}
+.sv .fl.air{stroke:var(--air)}.sv .fl.ref{stroke:var(--green)}.sv .fl.hot{stroke:var(--hot)}.sv .fl.cold{stroke:var(--cold)}.sv .fl.elec{stroke:#E4B42A;stroke-dasharray:3 7}
+.sv .solid{stroke-dasharray:none;animation:none}
+@keyframes flow{to{stroke-dashoffset:-38}}
+.sv .mk circle{stroke:#fff;stroke-width:3}
+.sv .mk text{font:700 19px Poppins,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.sv .mk.f circle{fill:var(--blue)}.sv .mk.c circle{fill:var(--green)}.sv .mk.c text{fill:#16200A}
+.sv .c-only{display:none}.cx-mode .sv .c-only{display:inline}.cx-mode .sv .f-only{display:none}
+.cx-mode .sv .fl{animation:none}
+.sv [data-s]{transition:opacity .3s}
+.focus .sv [data-s]:not(.on){opacity:.3}
+.sv .comp .cbody{fill:#5E6B73;transition:fill .3s}.sv .comp .cheat{opacity:0;transition:opacity .3s}.sv .comp .cheat path{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linecap:round}
+.sv .comp .clbl{opacity:0;font:600 15px Inter,sans-serif;fill:#C2410C;transition:opacity .3s}
+.focus .sv .comp.on .cbody{fill:var(--hot);filter:drop-shadow(0 0 8px rgba(232,131,58,.9))}.focus .sv .comp.on .cheat,.focus .sv .comp.on .clbl{opacity:1}
+.sv .warm{fill:var(--hot);opacity:.14}
+/* aides */
+.aides{margin-top:20px;background:var(--blue);color:#fff;border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:clamp(18px,3vw,40px);align-items:center;position:relative;overflow:hidden}
+.aides::after{content:"";position:absolute;right:0;bottom:0;border-bottom:70px solid var(--green);border-left:70px solid transparent}
+.aides .lbl{font-size:15px;color:#C9DCE6}
+.aides .amt{font:700 clamp(40px,4.4vw,60px)/1 Poppins,sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-top:6px}
+.aides .amt small{font:500 .36em Inter,sans-serif;color:#C9DCE6;display:block;margin-bottom:4px;letter-spacing:0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;font-size:15px}
+.dl div:last-child{border:0}
+.dl span{color:#C9DCE6}.dl b{white-space:nowrap}
+.urg{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#FFF1E0;color:#8A3B00;border:1px solid #F5C89A;border-radius:999px;padding:6px 14px 6px 12px;font-weight:600;font-size:13px;line-height:1.3;margin:10px 0 2px}
+.urg i{width:9px;height:9px;border-radius:50%;background:#F06A00;flex:none;box-shadow:0 0 0 0 rgba(240,106,0,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,106,0,0)}100%{box-shadow:0 0 0 0 rgba(240,106,0,0)}}
+.calc .urg{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.urg i{animation:none}}
+.aides .note{grid-column:1/-1;font-size:13px;color:#A9C3D1;margin:0;max-width:62em}
+.aides .cta{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+/* comparatif */
+.cmp{padding-top:clamp(56px,7vw,110px);padding-bottom:20px}
+.cmp h2{font-size:clamp(28px,3vw,40px);font-weight:600;margin:8px 0 24px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 16px Poppins,sans-serif;background:var(--bg)}
+tbody th{font-weight:600;color:var(--soft);width:22%}
+tr:last-child td,tr:last-child th{border-bottom:0}
+td .y{color:var(--green-d);font-weight:600}td .n{color:var(--mute)}
+td.amt{font:700 18px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.final{margin:clamp(40px,5vw,72px) 0 clamp(56px,7vw,100px);background:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,2.8vw,38px);font-weight:600}
+.final p{margin:8px 0 0;color:var(--soft)}
+.final .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+.card .aid{flex-wrap:wrap}.card .aid span{font-size:14px;color:var(--soft)}
+.card .sim{position:relative;z-index:2;font-weight:600;font-size:14px;color:var(--green-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.card h2 a.cover{text-decoration:none}.card h2 a.cover::after{content:"";position:absolute;inset:0;z-index:1}
+.aides{grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important}
+.calc{display:flex;flex-direction:column;max-width:600px;width:100%}
+.calc .lbl{margin-bottom:10px}
+.calc .r{display:grid;grid-template-columns:22px minmax(0,1fr) auto 8.6rem;gap:0 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.calc .op{font:600 18px Poppins,sans-serif;color:var(--green)}
+.calc .nm{font-size:16px;font-weight:500}.calc .nm small{display:block;font-size:13.5px;color:#A9C3D1;font-weight:400}
+.calc .up{justify-self:end;font-size:13px;color:#A9C3D1;white-space:nowrap}
+.calc b{justify-self:end;font:600 18px Poppins,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc .tot{border-bottom:0;border-top:2px solid rgba(255,255,255,.5);margin-top:-1px;padding-top:14px}
+.calc .tot .nm{font:600 17px Poppins,sans-serif}.calc .tot b{font:700 clamp(26px,2.6vw,34px)/1 Poppins,sans-serif;color:#fff}
+.calc .r:only-of-type{border-bottom:0}
+.aides .cta{flex-direction:column}
+/* showroom */
+.pw.swall{transform:translate(-50%,-50%) translateY(-10px)}.pw.swall.in{opacity:1;transform:translate(-50%,-50%)}
+.pw.swall .pi{filter:drop-shadow(0 22px 26px rgba(30,40,45,.22))}
+.pw.floor .pi{filter:drop-shadow(0 10px 18px rgba(30,40,45,.18))}
+.stage.studio .bgi{filter:blur(18px) brightness(1.06) saturate(.85)}
+.stage.studio::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:0}
+.stage.studio:has(.swall)::after{display:none}
+.stage.studio .capt{top:14px;bottom:auto}
+.pinfo .pref{font-size:13px;color:var(--mute);font-weight:500}
+
+.refs{margin-top:clamp(28px,4vw,48px)}
+.refs .rh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.refs h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);color:#2F4A08;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.badge svg{width:18px;height:18px;flex:none}
+
+.refs .rh h3{margin-top:4px}
+.show{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.stage .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s,transform .8s}
+.stage.studio .bgi{filter:blur(14px) brightness(1.08) saturate(.8);transform:scale(1.08)}
+.stage.studio::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 62%,rgba(255,255,255,.85),rgba(255,255,255,.25) 70%,transparent);z-index:0}
+.pw{position:absolute;z-index:1;opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.pw .pi{display:block;width:100%;height:100%;object-fit:contain;filter:sepia(.06) saturate(1.02) brightness(.98) contrast(1.02)}
+.pw.floor{transform:translate(-50%,-100%) translateY(-14px)}
+.pw.floor.in{opacity:1;transform:translate(-50%,-100%)}
+.pw.floor::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(25,30,30,.55),rgba(25,30,30,0));z-index:-1;filter:blur(3px)}
+.pw.wall{transform:translate(-50%,0) translateY(-10px)}
+.pw.wall.in{opacity:1;transform:translate(-50%,0)}
+.pw.wall .pi{filter:sepia(.06) brightness(.99) drop-shadow(6px 16px 14px rgba(40,35,30,.22))}
+.pw.out{opacity:0}
+.tagm{position:absolute;left:14px;top:14px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--soft)}
+.stage.studio .tagm{display:none}
+.capt{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px -14px rgba(0,0,0,.4);font-weight:600;font-size:14px}
+.capt .cl{height:18px;width:auto}.capt .cl.sq{height:26px}
+.soon{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(247,248,248,.55);backdrop-filter:blur(6px)}
+.soon[hidden]{display:none}.soon img{height:30px}.soon b{font:600 20px Poppins,sans-serif}.soon span{font-size:14px;color:var(--mute)}
+.pane{padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.fams2 button[aria-pressed=true]{background:var(--blue);color:#fff}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:500;font-size:15px;min-height:56px;transition:border-color .2s,background .2s}
+.plist button:hover{border-color:var(--line);background:#fff}
+.plist button[aria-pressed=true]{border-color:var(--green);background:#fff;box-shadow:0 8px 20px -16px rgba(23,74,101,.5)}
+.plist .lg{display:flex;align-items:center;height:30px}.plist .lg img.sq{max-height:34px}.plist .lg img{max-height:24px;max-width:96px;width:auto}
+.pinfo{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.pinfo img{height:26px;width:auto;align-self:flex-start}.pinfo img.sq{height:40px}
+.pinfo h4{margin:4px 0 0;font:600 20px Poppins,sans-serif}
+.pinfo p{margin:0;color:var(--soft);font-size:15px}
+.pinfo .pick2{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:14px}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.pane{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.capt{display:none!important}.plist button{grid-template-columns:72px minmax(0,1fr)}.plist .lg img{max-width:72px;max-height:20px}.capt{font-size:12.5px;padding:6px 10px}.capt .cl{height:14px}}
+@media(prefers-reduced-motion:reduce){.pw,.stage .bgi,.pcard{transition:none}}
+.fams2{display:inline-flex;margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:stretch}
+.pgrid[hidden]{display:none}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .25s,transform .25s}
+.pcard:hover{box-shadow:0 22px 44px -30px rgba(23,74,101,.45);transform:translateY(-2px)}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+.pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
+.pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
+.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
+.pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.pcard .sp div:last-child{border-bottom:0}
+.pcard dt{color:var(--mute)}.pcard dd{margin:0;font-weight:600;text-align:right}
+.pcard .pf{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.pcard .pick2{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:13.5px}
+.pnote{margin:14px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.fams2{display:flex;width:100%}.fams2 button{flex:1}.pcard{padding:18px 16px 14px}}
+
+@media(max-width:640px){.calc .r{grid-template-columns:18px minmax(0,1fr) 6.4em}.calc .up{display:none}.calc b::before{content:"jusqu'à ";font:400 12px Inter,sans-serif;color:#A9C3D1}.calc .tot{grid-template-columns:18px minmax(0,1fr)}.calc .tot b{grid-column:2;justify-self:start;margin-top:8px}.aides{grid-template-columns:minmax(0,1fr)!important}}
+/* schémas v2 */
+.how{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.cfg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:-6px}
+.cfg[hidden]{display:none}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grp>span{font-size:14px;color:var(--mute);font-weight:500}
+.cfg .seg button[aria-pressed=true]{background:var(--green);color:#16200A}
+.cnote{margin:0 0 12px;font-size:14.5px;color:var(--soft);background:var(--green-l);border-radius:14px;padding:12px 14px}
+.cnote b{color:#2F4A08}
+.layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.layers[hidden]{display:none}.layers>span{color:var(--mute);font-weight:500}
+.lchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;min-height:36px;font:500 13.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lchip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid #9AA6AD;background:#fff}
+.lchip[aria-pressed=true]{border-color:var(--blue)}.lchip[aria-pressed=true]::before{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--blue)}
+.fig{background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 80%)}
+.sv .house{fill:#FBFCFC;stroke:#AEBBC2;stroke-width:5}
+.sv .wall{stroke:#AEBBC2;stroke-width:4}
+.sv .furn rect{fill:#E8EDF0}
+.sv .room rect{fill:#fff;stroke:#DCE3E6}.sv .room text{font:600 13px Inter,sans-serif;fill:#6B7378}
+.sv .eqlbl{font:600 12.5px Inter,sans-serif;fill:#4A5157}
+.sv .tab rect{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .insul{fill:none;stroke:#C7D3DA;stroke-width:2;stroke-dasharray:3 3}
+.sv .goul{fill:#F3F5F6;stroke:#C7D3DA;stroke-width:1.5}
+.sv .fl.ret{stroke:#F2B98E}.sv .fl.ecs{stroke:#D64545}.sv .fl.cond{stroke:#9DB9CF;stroke-width:3}
+.sv .rev{animation-direction:reverse}
+.cx-mode .sv .fl{animation:none;stroke-dasharray:none}.cx-mode .sv .fl.elec{stroke-dasharray:4 5}
+.how:not(.cx-mode) .sv .L.elec{display:none}
+.hide-ref .L.ref,.hide-hyd .L.hyd,.hide-chauf .L.chauf,.hide-ecs .L.ecs,.hide-cond .L.cond,.hide-elec .L.elec,.hide-cold .L.cold,.hide-air .L.air{display:none}
+.swipe{display:none;margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.tech{margin-top:clamp(28px,4vw,48px)}
+.tech h3{font-size:clamp(22px,2vw,28px);font-weight:600;margin-bottom:16px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,box-shadow .3s}
+.tcard.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.tcard h4{margin:0;font:600 20px Poppins,sans-serif}
+.tcard p{margin:0;color:var(--soft);font-size:15px}
+.tcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.tcard li{padding-left:24px;position:relative;font-size:15px}.tcard li::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.tcard .ideal{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px}.tcard .ideal b{color:var(--green-d)}
+.tcard .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:1000px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;padding:clamp(16px,2.2vw,28px)!important;gap:14px clamp(16px,2.4vw,32px)!important}}
+.how .fig{width:min(100%, calc((min(100vh - 156px, 840px) - 250px) * 1.786));margin:0 auto}
+.how .scol{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.how .hnum{display:block;font-weight:600;font-size:13.5px;color:var(--green-d);margin:0 0 8px}
+.how .col:first-child{min-height:0}
+@media(max-width:1000px){.how{top:122px;height:calc(100vh - 132px);max-height:none;grid-template-rows:auto auto auto auto;gap:10px;padding:14px}.how .fig{width:100%}
+  .how .cnote,.how .legend,.how .layers{display:none!important}.how .scol{overflow:visible}.how .steps li{display:none}.how .steps li.cur{display:block}.how h3{font-size:19px}.how .steps li button{padding-top:10px;padding-bottom:10px}}
+@media(max-width:700px){.how .cfg{flex-direction:row;flex-wrap:wrap;gap:6px}.how .grp{flex-direction:row}.how .grp>span{display:none}.how .fig svg{min-width:520px}.how .swipe{display:none}}
+@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.fig{overflow-x:auto}.fig svg{min-width:680px}.swipe{display:block}.cfg{flex-direction:column;align-items:stretch}.grp{flex-direction:column;align-items:stretch;gap:6px}.cfg .seg,.vw{display:flex;width:100%}.cfg .seg button,.vw button{flex:1;padding:0 8px;font-size:13.5px;line-height:1.2}.how .hd{flex-direction:column;align-items:stretch}}
+@media(max-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .card:last-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}.aides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aides .cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:900px){
+  .nav{display:none}.top .wrap{min-height:64px}.logo img{height:40px}.tri{border-top-width:64px;border-left-width:64px}
+  .tel{display:inline-flex!important}.sub{top:64px}html{scroll-padding-top:120px}
+  .hero .intro,.lead{grid-template-columns:minmax(0,1fr)}
+  .lead figure{order:-1;aspect-ratio:16/10}
+}
+@media(max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child{grid-column:auto}
+  .card .ph{aspect-ratio:16/9}
+  .ben{grid-template-columns:minmax(0,1fr)}
+  .aides{grid-template-columns:minmax(0,1fr)}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}
+  .stack td,.stack th{display:flow-root;border:0;padding:4px 0 4px 8.6em;width:auto}.stack tbody th{padding-left:0;font-family:Poppins;color:var(--ink);font-size:16px}
+  .stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.6em;color:var(--mute);font-weight:500}
+  .stack tr.row-h{display:none}
+}
+.tel{display:none;align-items:center;gap:8px;margin-left:auto;margin-right:40px;min-height:42px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.tel svg{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv .fl{animation:none}.card,.card .ph img{transition:none}}
+
+/* schéma « fonctionnement » seul, plus grand ; colonne d'étapes plus discrète */
+.how .vw{display:none!important}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2.75fr) minmax(0,1fr)!important}
+  .how .fig{width:min(100%, calc((min(100vh - 156px, 860px) - 190px) * 1.786))}}
+.how .cnote{font-size:13px!important;line-height:1.5;padding:10px 12px!important}
+.how .hnum{font-size:12.5px}
+.steps{gap:4px}
+.steps li button{font-size:13px;line-height:1.45;padding:9px 10px 9px 44px}
+.steps li button b{font-size:13.5px;margin-bottom:1px}
+.steps li button i{width:26px;height:26px;font-size:13px;left:10px;top:9px}
+.legend{font-size:12.5px;margin-top:8px}
+
+/* mobile : l'étape en cours toujours visible, au-dessus du schéma ; hauteurs en svh (barres du navigateur déduites) */
+@media(max-width:1000px){
+  .how{display:flex!important;flex-direction:column;height:calc(100svh - 132px)!important;gap:8px!important;padding:12px!important}
+  .how .hd{order:0}.how .hd h3{font-size:18px!important}
+  .how .cfg{order:1;margin:0}
+  .how .scol{order:2;flex:none}
+  .how .col:first-child{order:3;flex:1;min-height:0;display:flex;flex-direction:column}
+  .how .fig{flex:1;min-height:0;width:100%!important;overflow-x:auto;overflow-y:hidden;border-radius:16px}
+  .how .fig svg{height:100%;width:auto!important;min-width:0!important;max-width:none;display:block}
+  .how .hnum{margin:0 0 4px}
+  .how .steps li.cur button{padding-top:8px!important;padding-bottom:8px!important}
+  .cfg .seg button{min-height:36px!important}
+}
+.crumb{font-size:13.5px;color:var(--mute);padding-top:22px}.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}.crumb li+li::before{content:"›";margin-right:6px;color:#A5ADB2}.crumb a{text-decoration:none;color:var(--blue)}.crumb a:hover{text-decoration:underline}
+.page .ch{padding-top:clamp(20px,3vw,40px)}
+.sub a[aria-current=page]{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--green)}
+.faq{padding-top:clamp(56px,7vw,110px)}
+.faq>.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.faq h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.faq h3{font-size:19px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}.faq h3::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--green)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#CFE0A6;box-shadow:0 14px 30px -24px rgba(23,74,101,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:15px 52px 15px 18px;font-weight:600;font-size:15.5px;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--green-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E7410' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.faq .a li{padding-left:16px;position:relative}.faq .a li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card .aid{flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px}
+.faq .a{padding:0 18px 16px;color:var(--soft);font-size:15px;line-height:1.65}.faq .a a{color:var(--blue);font-weight:600}
+.others{padding-top:clamp(56px,7vw,110px)}.others h2{font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:6px 0 20px}
+.others .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.others .cards .card:last-child{grid-column:auto}
+@media(max-width:900px){.faq .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.others .cards{grid-template-columns:minmax(0,1fr)}}
+
+.cmp2{padding-top:clamp(56px,7vw,110px)}
+.chd{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));column-gap:16px;margin:0 0 clamp(24px,3vw,40px)}
+.chd>div{grid-column:2/-1;text-align:center;max-width:760px;justify-self:center}
+.chd h2{font-size:clamp(28px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 0}
+.cgrid2{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));grid-template-rows:auto repeat(var(--r,6),auto) auto;column-gap:16px}
+.clab,.ccol{display:grid;grid-row:1/-1;grid-template-rows:subgrid}
+.clab .cc{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--ink);padding:14px 4px}
+.clab .cc i{width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-d);flex:none}.clab .cc i svg{width:18px;height:18px}
+.ccol{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;position:relative;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.ccol:hover{transform:translateY(-6px);box-shadow:0 34px 60px -36px rgba(23,74,101,.55);border-color:#CFE0A6}
+.ccol .goar{display:none}
+.ch2{position:relative;padding:22px 20px 18px;background:linear-gradient(160deg,#1F5A7A,#174A65);color:#fff;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ch2::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(148,193,31,.16)}
+.ch2 .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;transition:background .3s,color .3s}.ch2 .ic svg{width:24px;height:24px}
+.ch2 .tg{align-self:flex-start;background:var(--green);color:#16200A;border-radius:999px;padding:4px 10px;font:600 12px Inter,sans-serif}
+.ch2 h3{margin:0;font:600 19px/1.25 Poppins,sans-serif;color:#fff;position:relative;z-index:1}
+.ccol:hover .ch2 .ic{background:var(--green);color:#16200A}
+.ccol .cc{padding:14px 20px;display:flex;align-items:center;border-top:1px solid #F0F2EE;font-size:14.5px}
+.ccol .cc:nth-of-type(even){background:#FBFCF9}
+.cv{display:flex;gap:10px;align-items:center}
+.cv i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}.cv i svg{width:14px;height:14px}
+.cv.y i{background:var(--green);color:#16200A}.cv.y b{font-weight:600;color:var(--ink)}.cv.y small{display:block;font-size:12.5px;color:var(--mute)}
+.cv.n{color:#9AA2A6}.cv.n i{background:#EEF1EF;color:#9AA2A6}
+.cv.t{display:block;color:var(--soft);line-height:1.45}
+.cv.t small,.cv.n small{display:block;font-size:12.5px;color:var(--mute);font-style:normal}
+.c-ideal .cv.t{font-style:italic}
+.cv.a{flex-direction:column;align-items:flex-start;gap:2px}.cv.a b{font:700 26px/1.1 Poppins,sans-serif;color:var(--blue)}.cv.a small{font-size:12.5px;color:var(--mute)}
+.ccol .cf{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:1px solid var(--line);color:var(--blue);font-weight:600;font-size:14.5px;transition:background .3s,color .3s}
+.ccol .cf svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.ccol:hover .cf{background:var(--green-l);color:var(--green-d)}.ccol:hover .cf svg{transform:translateX(4px)}
+.clab .cf,.clab .ch2{visibility:hidden;background:none}
+.cnote2{padding-left:calc((100% - 48px) * .75 / (var(--n,3) + .75) + 16px);text-align:center;font-size:12.5px;color:var(--mute);margin:20px auto 0;max-width:760px}
+@media(max-width:900px){
+  .chd{display:block}.chd>div{margin:0 auto}.cnote2{padding-left:0}
+  .cgrid2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(4vw,16px));padding:6px max(4vw,16px) 18px;scrollbar-width:none}
+  .cgrid2::-webkit-scrollbar{display:none}
+  .clab{display:none}
+  .ccol{display:flex;flex-direction:column;flex:0 0 82%;scroll-snap-align:center}
+  .cgrid2[style*="--n:2"] .ccol{flex-basis:86%}
+  .ccol:hover{transform:none}
+  .ccol .cc{flex-direction:column;align-items:flex-start;gap:4px}
+  .ccol .cc::before{content:attr(data-l);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .ccol .cf{margin-top:auto}
+}
+
+/* ---------- isolation des murs ---------- */
+.lead figure .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead figure .replay{position:absolute;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.95);border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.adv{margin-top:clamp(40px,5vw,72px)}
+.adv h3,.pose h3,.mats h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:6px 0 18px}
+.adv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.adv li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.adv li svg{width:30px;height:30px;color:var(--green-d)}
+.adv li b{font:600 17px/1.3 Poppins,sans-serif}
+.adv li span{color:var(--soft);font-size:15px;line-height:1.55}
+.pscroll{margin-top:clamp(40px,5vw,72px);height:calc(100vh + var(--n) * 60vh);position:relative}
+.pose{position:sticky;top:142px;height:calc(100vh - 156px);max-height:820px;grid-template-rows:auto minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2vw,26px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px clamp(14px,2vw,26px);align-content:start;overflow:hidden}
+.pose .hintscroll{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green-d);transition:opacity .3s}.pose .hintscroll svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.pose .pbar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.pose .pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s}
+.pose .pleft{display:flex;flex-direction:column;min-height:0}
+.pose .wfig{width:min(100%, calc((min(100vh - 156px, 820px) - 210px) * 1.51));aspect-ratio:770/510;margin:0 auto;flex:none}.pose .wfig svg.wall{width:100%;height:100%}
+.pose .pstep{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.pose .snum{display:none;font-weight:600;font-size:13.5px;color:var(--green-d);margin-bottom:6px}
+.pose .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pose .hd h3{margin:2px 0 0;font-size:clamp(20px,1.9vw,26px)}.pose .hd{align-items:center}
+.pose .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pose .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pose .seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.pose .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pose .play{border:0;background:var(--green);color:#16200A;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pose .play svg{width:16px;height:16px}
+.pose .wfig{border-radius:18px;overflow:hidden;background:#EEF2F3;position:relative}
+.pose svg.wall{display:block;width:100%;height:auto}
+.pose ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.pose ol button{width:100%;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;font-size:14.5px;color:var(--soft);line-height:1.45;transition:border-color .2s,background .2s}
+.pose ol button i{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px Poppins,sans-serif;font-style:normal;color:var(--blue)}
+.pose ol button b{color:var(--ink);font-weight:600;font-size:15px}
+.pose ol button[aria-pressed=true]{border-color:var(--green);background:#fff;box-shadow:0 10px 24px -20px rgba(23,74,101,.6)}
+.pose ol button[aria-pressed=true] i{background:var(--green);border-color:var(--green);color:#16200A}
+.pose ol button.done i{background:var(--green-l);border-color:#CFE0A6}
+.pose .temp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pose .temp span{background:var(--bg);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--soft);flex:1;min-width:140px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pose .temp b{font:700 18px Poppins,sans-serif;color:var(--blue)}
+.pose .temp .hot b{color:#C2410C}
+.wall .ly{transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wall .ly.off{opacity:0}
+.wall .ly.off.fromL{transform:translateX(-40px)}.wall .ly.off.fromR{transform:translateX(40px)}
+.wall .lbl{transition:opacity .4s}.wall .lbl.off{opacity:0}
+.wall .ly.hl{filter:drop-shadow(0 0 0 transparent)}
+.wall .heat{transition:opacity .5s}
+.wall .flow{stroke-dasharray:8 10;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.house{margin-top:clamp(40px,5vw,72px);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.house h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:6px 0 12px}
+.house p{color:var(--soft);margin:0 0 14px}
+.house svg{display:block;width:100%;height:auto}
+.house .bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.house .bars div{display:grid;grid-template-columns:130px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:14px}
+.house .bars i{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.house .bars i em{display:block;height:100%;border-radius:6px;background:#F08A3C}
+.house .bars .on i em{background:#E4572E}
+.house .bars b{text-align:right;font-weight:600;white-space:nowrap}
+.mats{margin-top:clamp(40px,5vw,72px)}
+.mats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.mcard .sw{height:64px;border-radius:14px;position:relative;overflow:hidden}.mcard .sw svg{display:block}
+.mcard h4{margin:4px 0 0;font:600 19px/1.25 Poppins,sans-serif}
+.mcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15px}
+.mcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
+.mcard dl{margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.mcard dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.mcard dl div:last-child{border-bottom:0}.mcard dt{color:var(--mute)}.mcard dd{margin:0;font-weight:600;text-align:right}
+.calc .per{font-size:14px;color:#C9DCE6;margin-top:8px}
+@media(max-width:1000px){.adv ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pose,.house{grid-template-columns:minmax(0,1fr)}
+  .pose{top:122px;height:calc(100vh - 132px);max-height:none;gap:10px;padding:14px;grid-template-rows:auto auto auto;align-content:start}.pose .hd h3{font-size:21px}.pose .hd .k{display:none}
+  .pose .pstep{overflow:visible}.pose .wfig{width:min(100%, calc((100vh - 132px - 330px) * 1.51))}.pose .temp{margin-top:8px}.pose .temp span{padding:7px 10px;min-width:0;display:block}.pose .temp b{display:block;font-size:16px}
+  .pose .snum{display:block}.pose ol li{display:none}.pose ol li.cur{display:block}.pose ol button{padding:10px 12px}}
+@media(max-width:1000px) and (max-height:700px){.pose .temp{display:none}}
+@media(max-width:640px){.adv ul{grid-template-columns:minmax(0,1fr)}.house .bars div{grid-template-columns:96px minmax(0,1fr) 84px}}
+@media(prefers-reduced-motion:reduce){.wall .ly,.wall .flow,.pose .hintscroll svg{transition:none;animation:none}}
+
+.pose .wfig{background:#EEF2F3;border-radius:18px;overflow:hidden}
+.mcard .sw .ic{display:grid;place-items:center;height:64px;background:var(--green-l);border-radius:14px}.mcard .sw .ic svg{width:34px;height:34px;color:var(--green-d)}
+.sub .wrap{gap:4px}
+.pose .pleft{overflow:hidden}
+.pose .temp b{white-space:nowrap;font-size:16px}
+@media(min-width:1001px){.pose ol li:not(.cur) .dsc{display:none}.pose ol button{padding:9px 12px}.pose .pstep{overflow-y:auto}}
+.pose ol .dsc{display:block}
+.pcard .pref{font-size:13px;color:var(--mute);font-weight:600;margin-top:-4px}
+.vref{margin-top:clamp(18px,2.4vw,28px)}
+  </style>
+<main class="page">
+<nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Ventilation</li></ol></nav>
+<nav class="sub" aria-label="Solutions"><div class="wrap" id="sub"></div></nav>
+<div id="chapters"></div>
+<section class="wrap faq" aria-labelledby="faq-t"><div class="hd"><div><span class="k">Questions fréquentes</span><h2 id="faq-t">Vos questions, nos réponses</h2></div><a class="btn b-line" href="/simulateur?produit=vmc">Estimer mes aides</a></div><div class="grid"><div><h3>La ventilation</h3><details><summary>Pourquoi installer une VMC ?</summary><div class="a">Une maison bien isolée doit être bien ventilée. La ventilation mécanique contrôlée (VMC) renouvelle l'air en continu, évacue l'humidité, les odeurs et les polluants, et protège votre logement des moisissures. Un air sain est aussi plus facile à chauffer.</div></details><details><summary>Simple flux ou double flux : quelle différence ?</summary><div class="a"><ul><li><b>Simple flux hygroréglable</b> : l'air neuf entre par des entrées d'air au-dessus des fenêtres, l'air humide est aspiré dans la cuisine, la salle de bain et les WC. Le débit s'adapte à l'humidité : on ne ventile que ce qui est utile.</li><li><b>Double flux</b> : l'air extrait passe dans un échangeur qui récupère sa chaleur pour préchauffer l'air neuf, filtré avant d'être soufflé dans les pièces de vie. Idéal dans une maison bien isolée.</li></ul></div></details><details><summary>Est-ce bruyant ?</summary><div class="a">Non. Le caisson est installé dans les combles ou un placard technique, et les bouches sont silencieuses. Vous oubliez vite votre ventilation.</div></details><details><summary>Est-ce que ça consomme beaucoup ?</summary><div class="a">Les caissons que nous posons sont à basse consommation : quelques watts suffisent. En simple flux hygroréglable, le débit baisse quand les pièces sont inoccupées ; en double flux, la chaleur récupérée sur l'air extrait réduit vos besoins de chauffage.</div></details><details><summary>Combien de temps durent les travaux ?</summary><div class="a">Une journée pour une VMC simple flux, deux à trois jours pour une double flux, qui demande davantage de gaines.</div></details><details><summary>Faut-il des entrées d&#x27;air sur les fenêtres ?</summary><div class="a">Oui pour une VMC simple flux : des entrées d'air discrètes sont posées sur les fenêtres des pièces de vie, ou dans les murs. Elles ne sont pas nécessaires en double flux, puisque l'air neuf est soufflé par des bouches.</div></details></div><div><h3>Les aides</h3><details><summary>Quelles aides pour une VMC ?</summary><div class="a">La Prime énergie (CEE). Pour une maison, elle peut atteindre environ 690 € pour une VMC simple flux hygroréglable et environ 920 € pour une double flux, pour un foyer modeste ou très modeste dans les régions les plus froides et une grande surface. S'y ajoutent une TVA réduite à 5,5 % et la possibilité d'un éco-prêt à taux zéro. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details><details><summary>De quoi dépend le montant de la prime ?</summary><div class="a">Du type de ventilation, de votre zone climatique, de la surface habitable de votre logement et de vos revenus.</div></details><details><summary>Ai-je droit à MaPrimeRénov&#x27; ?</summary><div class="a">Depuis le 1er septembre 2026, la ventilation n'est plus financée par MaPrimeRénov' lorsqu'elle est installée seule. Elle peut l'être dans le cadre d'une rénovation d'ampleur accompagnée. Nos conseillers vous orientent vers la formule la plus avantageuse.</div></details><details><summary>Quelles conditions pour obtenir la prime ?</summary><div class="a">Un système performant (caisson basse consommation, bouches hygroréglables sous avis technique, ou échangeur double flux d'efficacité d'au moins 85 %), posé par une entreprise RGE dans un logement de plus de 2 ans. Pyramide Énergie est certifiée RGE (Reconnu garant de l'environnement), condition indispensable pour bénéficier des aides.</div></details><details><summary>Est-ce que je dois avancer la prime ?</summary><div class="a">Non, la Prime énergie est déduite directement de notre offre. Nous prenons en charge votre demande de prime.</div></details><details><summary>Le montant affiché par le simulateur est-il définitif ?</summary><div class="a">Non. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details></div></div></section>
+<section class="wrap others" aria-labelledby="oth-t"><span class="k">À découvrir aussi</span><h2 id="oth-t">Nos autres solutions</h2><div class="cards" id="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"></div></section>
+<EndBand product="vmc" />
+</main>
+<script is:inline>window.PAGE = "ventilation"; window.DATA = {"fin": null, "urg": "", "sim": "vmc", "img": "/vmc.jpg", "k": "Ventilation", "h": "Un air sain, une maison qui respire.", "cap": "Bouche d'extraction hygroréglable dans une salle de bain", "p": "Une ventilation mécanique contrôlée renouvelle l'air de votre maison en continu, chasse l'humidité et les odeurs, et protège vos murs. Indispensable dans une maison bien isolée.", "ben": [["air", "Un air renouvelé en continu", "Odeurs, humidité et polluants sont évacués, jour et nuit."], ["drop", "Fini l'humidité", "Plus de buée sur les vitres ni de moisissures dans la salle de bain."], ["euro", "Moins de chaleur gaspillée", "Le débit s'adapte aux besoins, ou la chaleur est récupérée en double flux."], ["quiet", "Silencieuse", "Le caisson est installé dans les combles ou un placard technique."]], "advT": "Pourquoi installer une VMC performante", "adv": [["air", "Un air intérieur plus sain", "L'air de la maison est renouvelé sans avoir à ouvrir les fenêtres en plein hiver."], ["drop", "Une maison protégée", "L'humidité évacuée, ce sont des murs et des peintures préservés."], ["euro", "Des économies", "Une VMC hygroréglable ventile seulement quand il le faut ; une double flux récupère plus de 85 % de la chaleur."], ["leaf", "Un air filtré en double flux", "Pollens et poussières sont retenus avant d'entrer dans la maison."], ["quiet", "Discrète", "Des bouches silencieuses, un caisson hors des pièces de vie."], ["clock", "Une pose rapide", "Une journée en simple flux, deux à trois jours en double flux."]], "pose": {"k": "Le fonctionnement", "t": "Comment votre ventilation renouvelle l'air, étape par étape", "vb": "40 10 1210 500", "zero": "Faites défiler pour suivre le circuit de l'air", "variants": [["simple", "Simple flux hygroréglable"], ["double", "Double flux"]], "steps": {"simple": [["L'air neuf entre", "Par des entrées d'air discrètes au-dessus des fenêtres de la chambre et du séjour."], ["Il traverse la maison", "L'air circule sous les portes, des pièces de vie vers la cuisine et la salle de bain."], ["L'air humide est aspiré", "Les bouches hygroréglables ouvrent plus ou moins selon l'humidité : on ventile seulement quand c'est utile."], ["Il est rejeté dehors", "Le caisson basse consommation, installé dans les combles, évacue l'air vicié par le toit."]], "double": [["L'air humide est aspiré", "Dans la cuisine, la salle de bain et les WC, comme pour une VMC classique."], ["L'échangeur récupère sa chaleur", "Dans le caisson, l'air sortant réchauffe l'air neuf sans jamais se mélanger avec lui : plus de 85 % de la chaleur est récupérée."], ["L'air neuf est insufflé", "Filtré et préchauffé, il est soufflé dans le séjour et les chambres."], ["Prise d'air et rejet", "L'air neuf est pris dehors et l'air vicié, refroidi, est rejeté par le toit."]]}, "kpis": [["Air intérieur", "Confiné", "Renouvelé en continu"], ["Humidité", "Excès", "Maîtrisée"]]}, "matsK": "Exemples d'équipements que nous installons", "matsT": "La ventilation adaptée à votre maison", "mats": [{"n": "VMC simple flux hygroréglable type B", "ic": "air", "hook": "Le meilleur rapport efficacité-prix.", "d": "Entrées d'air et bouches d'extraction hygroréglables : le débit suit l'humidité de chaque pièce. La référence en rénovation.", "sp": [["Fonctionnement", "Extraction seule"], ["Réglage", "Entrées et bouches hygro"], ["Caisson", "Basse consommation"], ["Atout", "Économe et silencieuse"]]}, {"n": "VMC simple flux hygroréglable type A", "ic": "fan", "hook": "Simple et efficace.", "d": "Les bouches d'extraction s'adaptent à l'humidité, les entrées d'air sont fixes. Une solution éprouvée pour toutes les maisons.", "sp": [["Fonctionnement", "Extraction seule"], ["Réglage", "Bouches hygro"], ["Caisson", "Basse consommation"], ["Atout", "Pose rapide"]]}, {"n": "VMC double flux", "ic": "layers", "hook": "Le confort et les économies au maximum.", "d": "Un échangeur récupère la chaleur de l'air extrait pour préchauffer l'air neuf, filtré avant d'être soufflé. Idéale dans une maison bien isolée.", "sp": [["Fonctionnement", "Extraction + insufflation"], ["Échangeur", "Efficacité ≥ 85 %"], ["Caisson", "Classe A ou mieux"], ["Atout", "Air filtré, chaleur récupérée"]]}], "refs": [{"b": "Atlantic", "t": "Simple flux hygroréglable · type B", "m": "Hygrocosy BC", "ref": "412294 (kit)", "pw": "Kit 3 bouches · T3 à T7", "hook": "La ventilation qui s'adapte à chaque pièce.", "d": "Les entrées d'air et les bouches d'extraction s'ouvrent plus ou moins selon l'humidité : la maison est ventilée quand c'est utile, et la chaleur n'est pas gaspillée le reste du temps. Son moteur très basse consommation reste particulièrement économe.", "specs": [["Installation", "Hygroréglable type B"], ["Consommation", "7,1 à 14,1 W-Th-C"], ["Bouches fournies", "Cuisine, salle de bain, WC"], ["Bouches", "À piles, sans câblage"], ["Logement", "Du T3 au T7, jusqu'à 6 sanitaires"], ["Moteur", "Très basse consommation"], ["Caisson", "352 × 261 mm, pose en combles"]]}, {"b": "Atlantic", "t": "Simple flux hygroréglable · type A", "m": "Hygrocosy BC Flex", "ref": "412296 (kit)", "pw": "Kit 3 bouches · T1 à T7", "hook": "Extra-plate, elle se glisse partout.", "d": "Les bouches d'extraction s'adaptent à l'humidité de la cuisine, de la salle de bain et des WC, avec des entrées d'air fixes au-dessus des fenêtres. Son caisson de 16 cm d'épaisseur se loge dans des combles bas, un faux plafond ou un placard technique.", "specs": [["Installation", "Hygroréglable type A"], ["Consommation", "7,5 à 13,3 W-Th-C"], ["Bouches fournies", "Cuisine, salle de bain, WC"], ["Logement", "Du T1 au T7, jusqu'à 2 sanitaires"], ["Niveau sonore", "16,8 dB(A) à 2 m de la bouche cuisine"], ["Caisson", "Extra-plat, 160 mm, toutes positions"]]}, {"b": "Atlantic", "t": "Double flux haut rendement", "m": "Primocosy HR BP / HR BP SRI", "ref": "412236 / 412237", "pw": "Double flux · T2 à T7", "hook": "90 % de la chaleur récupérée.", "d": "L'air qui sort réchauffe l'air neuf grâce à un échangeur haut rendement, sans jamais se mélanger. L'air entrant est filtré avant d'être soufflé dans les chambres et le séjour. Pensée pour la rénovation, elle s'installe en combles ; la version SRI se pilote avec une télécommande radio.", "specs": [["Échangeur", "Rendement 90 %"], ["Consommation", "48 W-Th-C"], ["Filtration", "G4 (ISO grossier 30 %)"], ["Logement", "Du T2 au T7, jusqu'à 4 sanitaires"], ["Été", "By-pass pour rafraîchir la nuit (minuterie 12 h en SRI)"], ["Commande", "Interrupteur (BP) ou télécommande radio (SRI)"], ["Dimensions", "700 × 490 × 300 mm, 15 kg"]]}], "matsNote": "Configurations présentées à titre d'exemple : nous dimensionnons le système (nombre de bouches, caisson) selon votre logement. Tous nos équipements respectent les critères exigés pour la Prime énergie : caisson basse consommation en simple flux, échangeur d'au moins 85 % en double flux.", "aid": {"lines": [["Prime énergie · simple flux hygroréglable", "maison, selon la surface", "690 €"], ["Prime énergie · double flux", "maison, selon la surface", "920 €"]], "per": "Plus une TVA réduite à 5,5 % et la possibilité d'un éco-prêt à taux zéro.", "note": "Montants maximaux pour un foyer aux revenus modestes ou très modestes, maison de plus de 130 m² et de plus de 2 ans dans les zones climatiques les plus froides. La prime est déduite directement de notre offre."}};</script>
+<script is:inline>
+{
+const PAGE = window.PAGE, D = window.DATA;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  euro:'<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/>', home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  warm:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>', shield:'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', quiet:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1 1 1 5 0 6"/>',
+  roof:'<path d="M2 12L12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M8 15h8"/>', floor:'<path d="M3 8h18M3 14h18"/><path d="M6 14v6M12 14v6M18 14v6"/>',
+  air:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>', drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>', win:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/>', fan:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 3-5 4-3s-4 3-4 3c-4 0-5-3-3-4s3 4 3 4c0 4-3 5-4 3s4-3 4-3"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const DEADLINE = D.fin ? new Date(D.fin) : null, ON = !DEADLINE || new Date() < DEADLINE;
+const URG = () => D.fin && ON ? `<span class="urg"><i></i>${esc(D.urg)}</span>` : '';
+function SW(t, c){
+  const id = 'p' + Math.random().toString(36).slice(2, 8);
+  const pat = {
+    eps:`<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c}"/><circle cx="4" cy="5" r="1.6" fill="#7F868B"/><circle cx="12" cy="12" r="1.3" fill="#7F868B"/><circle cx="13" cy="3" r="1" fill="#B4BABE"/></pattern>`,
+    wool:`<pattern id="${id}" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="${c}"/><path d="M0 7 Q7 0 14 7 T28 7" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern>`,
+    rock:`<pattern id="${id}" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="${c}"/><path d="M0 3h20M0 7h20" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/><path d="M4 0v10M13 0v10" stroke="rgba(255,255,255,.18)"/></pattern>`,
+    wood:`<pattern id="${id}" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="${c}"/><path d="M0 3 Q12 1 24 3M0 8 Q12 10 24 8" fill="none" stroke="rgba(60,30,0,.25)" stroke-width="1.4"/></pattern>`,
+    board:`<pattern id="${id}" width="34" height="64" patternUnits="userSpaceOnUse"><rect width="34" height="64" fill="${c}"/><path d="M33 0v64" stroke="rgba(60,30,0,.35)" stroke-width="2"/><path d="M6 0 Q10 32 6 64M20 0 Q16 32 20 64" stroke="rgba(60,30,0,.15)" fill="none"/></pattern>`,
+    glued:`<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c}"/><circle cx="5" cy="5" r="1.5" fill="#888F94"/><circle cx="12" cy="11" r="1.2" fill="#888F94"/></pattern>`
+  }[t];
+  const cap = t === 'glued' ? '<rect x="0" y="48" width="100%" height="16" fill="#FBFBF9"/>' : '';
+  return `<svg width="100%" height="64" aria-hidden="true"><defs>${pat}</defs><rect width="100%" height="64" fill="url(#${id})"/>${cap}</svg>`;
+}
+/* ---------- moteur du schéma piloté au défilement ---------- */
+const lab = (n, x1, y1, x2, y2, t, anchor, step) => `<g class="lbl${step}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#174A65" stroke-width="1.3"/><circle cx="${x1}" cy="${y1}" r="4" fill="#174A65"/><g transform="translate(${x2} ${y2})"><circle r="16" fill="#174A65"/><text y="5.5" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="16" fill="#fff">${n}</text><text x="${anchor === 'end' ? -24 : 24}" y="6" text-anchor="${anchor || 'start'}" font-family="Inter" font-weight="600" font-size="18" fill="#1E2328">${t}</text></g></g>`;
+const ARROW = `<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E4572E"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A90C2"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A949A"/></marker>`;
+function poseBlock(){
+  const P = D.pose, n = Math.max(...Object.values(P.steps).map(x => x.length)), ar = P.vb.split(' ').map(Number);
+  return `<div class="pscroll" style="--n:${n}"><div class="pose"><div class="hd"><div><span class="k">${esc(P.k)}</span><h3>${esc(P.t)}</h3></div>
+    <div class="ctl">${P.variants.length > 1 ? `<div class="seg" role="group" aria-label="Mode de pose">${P.variants.map(([v,l],i) => `<button type="button" data-v="${v}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}</div>` : ''}
+    <span class="hintscroll">${I('<path d="M12 5v14M6 13l6 6 6-6"/>')}Faites défiler pour dérouler les étapes</span></div>
+    <div class="pbar"><i></i></div></div>
+    <div class="pleft"><div class="wfig" style="aspect-ratio:${ar[2]}/${ar[3]};width:min(100%, calc((min(100vh - 156px, 820px) - 210px) * ${(ar[2]/ar[3]).toFixed(3)}))"><svg class="wall" viewBox="${P.vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(P.t)}"></svg></div>
+      <div class="temp">${P.kpis.map(([l]) => `<span>${esc(l)} <b class="kv">…</b></span>`).join('')}</div></div>
+    <div class="pstep"><span class="snum"></span><ol></ol></div></div></div>`;
+}
+function fitFig(el){
+  const pl = el.querySelector('.pleft'), w = el.querySelector('.wfig'), tp = el.querySelector('.temp');
+  if (!w.dataset.st) w.dataset.st = w.getAttribute('style');
+  if (innerWidth <= 1000) { w.setAttribute('style', w.dataset.st); return; }
+  const ar = D.pose.vb.split(' ').map(Number), avail = pl.clientHeight - (tp ? tp.offsetHeight + 8 : 0);
+  w.style.width = Math.max(200, Math.min(pl.clientWidth, avail * ar[2] / ar[3])) + 'px';
+}
+function initPose(wrap){
+  const el = wrap.querySelector('.pose'), P = D.pose, svg = el.querySelector('svg.wall'), ol = el.querySelector('ol');
+  let v = P.variants[0][0], step = -1;
+  const N = () => P.steps[v].length;
+  const stickTop = () => parseFloat(getComputedStyle(el).top) || 0;
+  function stepFromScroll(){
+    const r = wrap.getBoundingClientRect(), span = wrap.offsetHeight - el.offsetHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -(r.top - stickTop()) / span)) : 1;
+    return Math.min(N(), Math.floor(p * (N() + 1)));
+  }
+  const draw = force => {
+    const st = P.steps[v], s2 = Math.min(stepFromScroll(), st.length);
+    if (s2 === step && !force) return; step = s2;
+    svg.innerHTML = `<defs>${ARROW}</defs>` + DRAW(v, step, st.length);
+    ol.innerHTML = st.map(([b,t],i) => `<li class="${step === i+1 ? 'cur' : ''}"><button type="button" data-i="${i+1}" aria-pressed="${step === i+1}" class="${step > i+1 ? 'done' : ''}"><i>${i+1}</i><b>${esc(b)}</b><span class="dsc">${esc(t)}</span></button></li>`).join('');
+    el.querySelector('.snum').textContent = step ? `Étape ${step} sur ${st.length}` : (P.zero || 'Avant les travaux');
+    const full = step >= st.length;
+    el.querySelectorAll('.temp .kv').forEach((b, i) => { const k = P.kpis[i]; b.textContent = full ? k[2] : step ? '…' : k[1]; });
+    el.querySelector('.pbar i').style.width = (step / st.length * 100) + '%';
+    el.querySelector('.hintscroll').style.opacity = full ? 0 : 1;
+    const box = el.querySelector('.pstep'), cur = ol.querySelector('li.cur');
+    if (box.scrollHeight > box.clientHeight + 2) box.scrollTo({top: cur ? cur.offsetTop - box.offsetTop - 8 : 0, behavior:'smooth'});
+  };
+  const goto = i => { const span = wrap.offsetHeight - el.offsetHeight, top = wrap.getBoundingClientRect().top + scrollY - stickTop();
+    scrollTo({top: top + span * (i + .5) / (N() + 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  const seg = el.querySelector('.seg');
+  if (seg) seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; v = b.dataset.v; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    scrollTo({top: wrap.getBoundingClientRect().top + scrollY - stickTop(), behavior:'auto'}); step = -1; draw(true); });
+  ol.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goto(+b.dataset.i); });
+  let raf; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => draw()); }, {passive:true});
+  addEventListener('resize', () => draw(true));
+  draw(true);
+}
+/* polyligne décalée vers l'intérieur (pour les couches qui suivent la toiture) */
+function offsetPoly(pts, m){
+  const segs = [];
+  for (let i = 0; i < pts.length - 1; i++) { const [x1,y1] = pts[i], [x2,y2] = pts[i+1], dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy), nx = -dy/L, ny = dx/L; segs.push([x1+nx*m, y1+ny*m, x2+nx*m, y2+ny*m]); }
+  const out = [[segs[0][0], segs[0][1]]];
+  for (let i = 0; i < segs.length - 1; i++) { const [a,b,c,d] = segs[i], [e,f,g,h] = segs[i+1], den = (a-c)*(f-h) - (b-d)*(e-g);
+    if (Math.abs(den) < 1e-6) { out.push([c,d]); continue; }
+    const t = ((a-e)*(f-h) - (b-f)*(e-g)) / den; out.push([a + t*(c-a), b + t*(d-b)]); }
+  const l = segs[segs.length-1]; out.push([l[2], l[3]]);
+  return out.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
+}
+function DRAW(v, s, N){
+  const on = n => s >= n ? '' : ' off';
+  const df = v === 'double';
+  let g = `<defs><linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF3E8"/><stop offset="1" stop-color="#F6E7D4"/></linearGradient>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3F8"/><stop offset="1" stop-color="#DCEAF2"/></linearGradient></defs>
+  <rect x="40" y="10" width="1210" height="500" fill="#EEF4F7"/><rect x="40" y="470" width="1210" height="40" fill="#D9DED8"/>
+  <path d="M120 152 L500 30 L880 152 Z" fill="#E6ECEF"/><path d="M100 158 L500 24 L900 158" fill="none" stroke="#3C4650" stroke-width="18" stroke-linejoin="round"/>
+  <rect x="140" y="152" width="380" height="150" fill="url(#room)"/><rect x="520" y="152" width="360" height="150" fill="url(#wet)"/>
+  <rect x="140" y="310" width="380" height="160" fill="url(#room)"/><rect x="520" y="310" width="360" height="160" fill="url(#wet)"/>
+  <rect x="134" y="152" width="8" height="318" fill="#8A949A"/><rect x="878" y="152" width="8" height="318" fill="#8A949A"/>
+  <rect x="140" y="146" width="740" height="8" fill="#C9A77E"/><rect x="140" y="302" width="740" height="8" fill="#C9A77E"/>
+  <rect x="517" y="152" width="6" height="110" fill="#8A949A"/><rect x="517" y="310" width="6" height="120" fill="#8A949A"/>
+  ${[[150,'Chambre'],[310,'Séjour']].map(([y,t]) => `<text x="160" y="${y + 26}" font-family="Poppins" font-weight="600" font-size="16" fill="#9A4A16">${t}</text>`).join('')}
+  ${[[150,'Salle de bain'],[310,'Cuisine']].map(([y,t]) => `<text x="540" y="${y + 26}" font-family="Poppins" font-weight="600" font-size="16" fill="#2F6E94">${t}</text>`).join('')}
+  ${[190, 350].map(y => `<rect x="130" y="${y}" width="20" height="80" fill="#CFE3EE" stroke="#174A65" stroke-width="2"/>`).join('')}
+  <rect x="${df ? 600 : 620}" y="${df ? 84 : 96}" width="${df ? 110 : 70}" height="${df ? 52 : 40}" rx="8" fill="#fff" stroke="#5E6B73" stroke-width="2.5"/>
+  ${df ? `<path d="M618 92 l74 36 M618 128 l74 -36" stroke="#5E6B73" stroke-width="2"/>` : `<circle cx="655" cy="116" r="12" fill="none" stroke="#5E6B73" stroke-width="2"/>`}
+  <text x="${df ? 655 : 655}" y="${df ? 74 : 86}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill="#4A5157">${df ? 'Caisson double flux' : 'Caisson VMC'}</text>
+  <path d="M700 ${df ? 110 : 116} H780 V152 M700 ${df ? 110 : 116} M760 116" fill="none" stroke="#B8C3C9" stroke-width="10" stroke-linecap="round"/>
+  <path d="M780 116 V300" fill="none" stroke="#B8C3C9" stroke-width="10"/>
+  <path d="${df ? 'M655 84 V40' : 'M655 96 V40'}" fill="none" stroke="#B8C3C9" stroke-width="10"/>
+  ${df ? `<path d="M600 110 H330 V152" fill="none" stroke="#B8C3C9" stroke-width="10" stroke-linecap="round"/><path d="M330 116 V300" fill="none" stroke="#B8C3C9" stroke-width="10"/><path d="M690 84 V40" fill="none" stroke="#B8C3C9" stroke-width="10"/>` : ''}
+  ${[[780,154],[780,312]].map(([x,y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="18" ry="6" fill="#fff" stroke="#5E6B73" stroke-width="2"/>`).join('')}
+  ${df ? [[330,154],[330,312]].map(([x,y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="18" ry="6" fill="#fff" stroke="#5E6B73" stroke-width="2"/>`).join('') : [190, 350].map(y => `<rect x="148" y="${y - 6}" width="18" height="6" fill="#5E6B73"/>`).join('')}`;
+  const blue = (d, w = 4) => `<path class="flow" d="${d}" fill="none" stroke="#4A90C2" stroke-width="${w}" marker-end="url(#ab)"/>`;
+  const red = (d, w = 4) => `<path class="flow" d="${d}" fill="none" stroke="#E4572E" stroke-width="${w}" marker-end="url(#ah)"/>`;
+  const grey = (d, w = 4) => `<path class="flow" d="${d}" fill="none" stroke="#8A949A" stroke-width="${w}" marker-end="url(#ag)"/>`;
+  const L = [];
+  if (!df) {
+    g += `<g class="ly${on(1)}">${blue('M60 200 H200')}${blue('M60 360 H200')}</g>`;
+    g += `<g class="ly${on(2)}">${blue('M300 280 C 420 290, 520 280, 620 280')}${blue('M300 440 C 420 450, 520 440, 620 440')}</g>`;
+    g += `<g class="ly${on(3)}">${grey('M700 260 C 760 230, 780 200, 780 168')}${grey('M700 420 C 760 390, 780 360, 780 326')}</g>`;
+    g += `<g class="ly${on(4)}">${grey('M780 290 V130 H700', 5)}${grey('M655 96 V22', 5)}</g>`;
+    L.push(lab(1, 140, 200, 930, 120, 'Entrées d\'air (pièces sèches)', 'start', on(1)));
+    L.push(lab(2, 519, 280, 930, 180, 'Passage sous les portes', 'start', on(2)));
+    L.push(lab(3, 780, 162, 930, 240, 'Bouches hygroréglables', 'start', on(3)));
+    L.push(lab(4, 655, 60, 930, 60, 'Rejet par le caisson', 'start', on(4)));
+  } else {
+    g += `<g class="ly${on(1)}">${grey('M700 260 C 760 230, 780 200, 780 168')}${grey('M700 420 C 760 390, 780 360, 780 326')}${grey('M780 290 V112 H712', 5)}</g>`;
+    g += `<g class="ly${on(2)}"><rect x="596" y="80" width="118" height="60" rx="10" fill="none" stroke="#E4572E" stroke-width="3"/><path d="M626 70 q6 -8 0 -16 M646 70 q6 -8 0 -16 M666 70 q6 -8 0 -16" stroke="#E4572E" stroke-width="2.5" fill="none"/></g>`;
+    g += `<g class="ly${on(3)}">${red('M598 110 H330 V168', 5)}${red('M330 168 V326', 5)}${red('M330 172 C 330 210, 260 230, 230 260')}${red('M330 330 C 330 370, 260 390, 230 420')}</g>`;
+    g += `<g class="ly${on(4)}">${blue('M690 20 V82', 5)}${grey('M655 82 V18', 5)}</g>`;
+    L.push(lab(1, 780, 162, 930, 120, 'Air humide aspiré', 'start', on(1)));
+    L.push(lab(2, 714, 110, 930, 180, 'Échangeur : chaleur récupérée', 'start', on(2)));
+    L.push(lab(3, 330, 240, 930, 240, 'Air neuf préchauffé insufflé', 'start', on(3)));
+    L.push(lab(4, 690, 40, 930, 60, 'Prise d\'air neuf et rejet', 'start', on(4)));
+  }
+  return g + L.join('');
+}
+const SOL = [
+  {id:'murs', url:'/isolation-murs', name:'Isolation des murs', img:'/iso-ite.jpg', p:'Par l\'extérieur ou par l\'intérieur, des murs qui gardent la chaleur.'},
+  {id:'combles', url:'/isolation-combles', name:'Isolation des combles', img:'/iso-combles.jpg', p:'Le toit, première source de pertes de chaleur, enfin isolé.'},
+  {id:'planchers', url:'/isolation-planchers', name:'Isolation des planchers bas', img:'/iso-plancher.jpg', p:'Fini les sols froids au-dessus du garage ou du sous-sol.'},
+  {id:'ventilation', url:'/ventilation', name:'Ventilation (VMC)', img:'/vmc.jpg', p:'Un air sain et renouvelé, une maison protégée de l\'humidité.'},
+  {id:'fenetres', url:'/fenetres', name:'Fenêtres', img:'/fenetres.jpg', p:'Plus de lumière, moins de courants d\'air et de bruit.'}
+];
+document.getElementById('sub').innerHTML = SOL.map(s => `<a href="${s.url}"${s.id === PAGE ? ' aria-current="page"' : ''}>${s.name}</a>`).join('');
+document.getElementById('chapters').innerHTML = `<section class="ch" id="${PAGE}"><div class="wrap">
+  <div class="lead"><div><span class="k">${esc(D.k)}</span><h1>${esc(D.h)}</h1><p>${esc(D.p)}</p>${URG()}
+    <ul class="ben">${D.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
+    <figure><img src="${D.img}" alt="${esc(D.k)}"><figcaption>${esc(D.cap)}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
+  <div class="adv"><span class="k">Les avantages</span><h3>${esc(D.advT)}</h3><ul>${D.adv.map(([ic,b,t]) => `<li>${I(IC[ic])}<b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
+  ${poseBlock()}
+  <div class="mats"><span class="k">${esc(D.matsK)}</span><h3>${esc(D.matsT)}</h3>${D.refs ? `<div class="pgrid vref">${D.refs.map(it => `<article class="pcard"><div class="ph"><span class="lg"><img src="/logo/atlantic.png" alt="${esc(it.b)}"></span><span class="pw2">${esc(it.pw)}</span></div><span class="pref">${esc(it.t)}</span><h4>${esc(it.m)}</h4><p class="hk">${esc(it.hook)}</p><p class="ds">${esc(it.d)}</p><dl class="sp">${it.specs.map(([k,x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="pf"><span>Réf. fabricant ${esc(it.ref)}</span></div></article>`).join('')}</div>` : `<div class="grid">${D.mats.map(m => `<article class="mcard"><div class="sw">${m.ic ? `<div class="ic">${I(IC[m.ic])}</div>` : SW(m.t, m.c)}</div><h4>${esc(m.n)}</h4><p class="hk">${esc(m.hook)}</p><p class="ds">${esc(m.d)}</p><dl>${m.sp.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`).join('')}</div>`}
+    ${D.matsNote ? `<p class="pnote">${esc(D.matsNote)}</p>` : ''}</div>
+  <div class="aides"><div class="calc"><div class="lbl">Les financements pour cette solution</div>${URG()}
+    ${D.aid.lines.map(([l, sub, v]) => `<div class="r"><span class="op"></span><span class="nm">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="up">jusqu'à</span><b>${esc(v)}</b></div>`).join('')}
+    <div class="per">${esc(D.aid.per)}</div></div>
+    <div class="cta">${D.sim ? `<a class="btn b-green" href="/simulateur?produit=${D.sim}">Calculer mes aides</a>` : ''}<a class="btn ${D.sim ? 'b-wline' : 'b-green'}" href="/#fin">Être contacté</a><a class="btn b-wline" href="/financements">Tous les financements</a></div>
+    <p class="note">${esc(D.aid.note)} Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>
+</div></section>`;
+document.getElementById('cards').innerHTML = SOL.filter(s => s.id !== PAGE).map(s => `<article class="card"><div class="ph"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"></div><div class="tx"><h2><a class="cover" href="${s.url}">${s.name}</a></h2><p>${esc(s.p)}</p><span class="go">Découvrir la solution →</span></div></article>`).join('');
+document.querySelectorAll('.pscroll').forEach(initPose);
+const FIT = () => document.querySelectorAll('.pose').forEach(fitFig); FIT(); addEventListener('resize', FIT); addEventListener('load', FIT);
+}
+</script>
+</Base>

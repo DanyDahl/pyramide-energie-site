@@ -1,0 +1,944 @@
+---
+import Base from '../layouts/Base.astro';
+import EndBand from '../components/EndBand.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Isolation par l'extérieur ou par l'intérieur : que choisir ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par l'extérieur : la solution la plus complète. Elle enveloppe toute la maison, supprime les ponts thermiques, ne réduit pas vos pièces et rénove la façade en même temps.  Par l'intérieur : la solution la plus économique. Idéale quand la façade doit rester telle quelle (pierre, mitoyenneté, copropriété) ou pour isoler pièce par pièce. Un conseiller vient chez vous pour vous recommander la plus adaptée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles économies attendre d'une isolation des murs ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les murs représentent environ 20 à 25 % des pertes de chaleur d'une maison non isolée. Bien isolés, ils réduisent nettement la facture de chauffage et vous gagnez en confort : fini la sensation de paroi froide l'hiver, et la maison reste plus fraîche l'été."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il isoler les murs avant de changer de chauffage ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "C'est idéal : une maison mieux isolée a besoin d'un chauffage moins puissant, donc moins cher à l'achat et à l'usage. Mais les deux projets peuvent se faire dans l'ordre qui vous convient : nous dimensionnons toujours le chauffage selon l'isolation de votre maison."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle épaisseur d'isolant faut-il ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pour être performante et ouvrir droit aux aides, l'isolation doit atteindre une résistance thermique R d'au moins 3,7 m².K/W. Selon l'isolant, cela représente de 12 à 16 cm environ."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de temps durent les travaux ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quelques jours pour une isolation par l'intérieur, une à trois semaines pour une isolation par l'extérieur selon la surface. Vous continuez à vivre chez vous pendant le chantier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles aides pour isoler mes murs ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La Prime énergie (CEE), pour l'isolation par l'extérieur comme par l'intérieur. Son montant dépend de la surface isolée, de votre zone climatique et de vos revenus : jusqu'à environ 22 € par m² d'isolant pour un foyer modeste ou très modeste. Vous bénéficiez aussi d'une TVA réduite à 5,5 %. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi faut-il se décider avant le 30 avril 2027 ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le barème actuel de la Prime énergie pour l'isolation des murs s'applique aux devis signés jusqu'au 30 avril 2027. Les conditions pourront évoluer ensuite."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ai-je droit à MaPrimeRénov' pour isoler mes murs ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depuis le 1er janvier 2026, l'isolation des murs n'est plus financée par MaPrimeRénov' lorsqu'elle est réalisée seule. Elle peut l'être dans le cadre d'une rénovation d'ampleur accompagnée, qui combine plusieurs travaux. Nos conseillers vous orientent vers la formule la plus avantageuse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Les aides dépendent-elles de mes revenus ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. La Prime énergie est ouverte à tous les foyers, mais elle est environ deux fois plus élevée pour les foyers aux revenus modestes et très modestes. Notre simulateur vous indique votre catégorie en quelques secondes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce que je dois avancer la prime ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, la Prime énergie est déduite directement de notre offre. Nous montons tout le dossier à votre place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pyramide Énergie est-elle certifiée RGE ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. Pyramide Énergie est certifiée RGE (Reconnu garant de l'environnement), condition indispensable pour que vous puissiez bénéficier de la Prime énergie."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://pyramide-energie.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Isolation des murs",
+        "item": "https://pyramide-energie.com/isolation-murs"
+      }
+    ]
+  }
+];
+---
+<Base title={"Isolation des murs par l'extérieur ou l'intérieur : aides et solutions | Pyramide Énergie"} description={"Isolation des murs par l'extérieur (ITE) ou par l'intérieur (ITI) : avantages, procédés de pose, isolants, Prime énergie (CEE) jusqu'à 22 €/m². Estimez vos aides."} section="sol" schema={schema} tri>
+  <style is:inline slot="head">
+/* VOICE: vendeur et rassurant, jamais technique d'abord ; le bénéfice avant le matériel
+   IDEA: une vitrine de trois solutions, puis un chapitre par solution qu'on « ouvre » comme une fiche produit
+   PICTURE: photo réelle de chaque équipement + schéma animé de la maison (fonctionnement / raccordement)
+   COLOUR and TYPE: fond #F7F8F8, vert Pyramide, bleu pétrole ; orange chaleur réservé aux flux chauds des schémas ; Poppins + Inter
+   LAYOUT: vitrine 3 cartes, sous-menu collant, 3 chapitres identiques, comparatif, appel final */
+:root{color-scheme:light;--bg:#F7F8F8;--ink:#1E2328;--soft:#4A5157;--mute:#6B7378;--green:#94C11F;--green-d:#4E7410;--green-l:#EEF4DF;--blue:#174A65;--blue-2:#1F5A7A;--line:#E3E7DD;--hot:#E8833A;--cold:#5B9BD5;--air:#8DBBD3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:background .2s,border-color .2s;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-green{background:var(--green);color:#16200A}.b-green:hover{background:#86B01A}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{background:transparent;border:1px solid #C9D3D8;color:var(--blue)}.b-line:hover{border-color:var(--blue)}
+.b-wline{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}.b-wline:hover{border-color:#fff}
+.k{font-weight:600;color:var(--green-d);font-size:15px}
+.tri{position:fixed;top:0;right:0;border-top:110px solid var(--green);border-left:110px solid transparent;z-index:35;pointer-events:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px;max-width:1320px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px;align-items:center}
+.nav a{text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--green-d)}
+.nav .btn{margin-right:clamp(0px,5vw,66px)}
+/* vitrine */
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:28px}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.hero .intro p{margin:0;color:var(--soft);font-size:17px;max-width:32em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(23,74,101,.45)}
+.card.hl{border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .aid{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.card .aid span{font-size:13.5px;color:var(--mute)}.card .aid b{font:700 20px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.card .go{font-weight:600;color:var(--blue);font-size:14.5px}
+.pick{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick span{font-weight:600;margin-right:4px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:500 14.5px Inter,sans-serif;cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
+/* sous-menu */
+.sub{position:sticky;top:80px;z-index:20;background:rgba(247,248,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:16px 14px 14px;border-bottom:3px solid transparent;color:var(--mute)}
+.sub a.on{color:var(--ink);border-color:var(--green);font-weight:600}
+/* chapitres */
+.ch{padding:clamp(48px,6vw,96px) 0 0}
+.ch+.ch{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,96px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lead h1,.lead h2{font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 14px}
+.lead>div>p{margin:0 0 20px;color:var(--soft);font-size:17px}
+.ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ben li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.ben svg{flex:none;width:26px;height:26px;color:var(--green-d)}
+.ben b{display:block;font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.lead figure{margin:0;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.lead figure img{width:100%;height:100%;object-fit:cover}
+.lead figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.lead figure .tag{position:absolute;right:0;top:0;border-top:80px solid var(--green);border-left:80px solid transparent}
+/* schéma */
+.hscroll{margin-top:clamp(28px,4vw,48px);height:calc(100vh + var(--n,4) * 55vh);position:relative}
+.how{position:sticky;top:142px;height:calc(100vh - 156px);max-height:840px;overflow:hidden;align-content:start;grid-template-rows:auto auto minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.how .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.how h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:40px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fig{position:relative;background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 72%,#E9EEE3 72%);border-radius:18px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:12px 14px 12px 56px;position:relative;cursor:pointer;font-size:15px;line-height:1.45;color:var(--soft)}
+.steps li button b{display:block;color:var(--ink);font-family:Poppins;font-weight:600;font-size:15.5px;margin-bottom:2px}
+.steps li button i{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px Poppins,sans-serif;font-style:normal;background:var(--blue);color:#fff}
+.steps.cx li button i{background:var(--green);color:#16200A}
+.steps li button:hover,.steps li button[aria-pressed=true]{background:var(--bg);border-color:var(--line)}
+.steps[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+/* svg */
+.sv .house{fill:#fff;stroke:#BFCBD1;stroke-width:2}
+.sv .roof{fill:#3C4650}
+.sv .floor{stroke:#BFCBD1;stroke-width:2}
+.sv .eq{fill:#fff;stroke:#5E6B73;stroke-width:2}
+.sv .eqd{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .fan{fill:none;stroke:#5E6B73;stroke-width:2}
+.sv .fl{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 9;animation:flow 1.1s linear infinite}
+.sv .fl.air{stroke:var(--air)}.sv .fl.ref{stroke:var(--green)}.sv .fl.hot{stroke:var(--hot)}.sv .fl.cold{stroke:var(--cold)}.sv .fl.elec{stroke:#E4B42A;stroke-dasharray:3 7}
+.sv .solid{stroke-dasharray:none;animation:none}
+@keyframes flow{to{stroke-dashoffset:-38}}
+.sv .mk circle{stroke:#fff;stroke-width:3}
+.sv .mk text{font:700 19px Poppins,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.sv .mk.f circle{fill:var(--blue)}.sv .mk.c circle{fill:var(--green)}.sv .mk.c text{fill:#16200A}
+.sv .c-only{display:none}.cx-mode .sv .c-only{display:inline}.cx-mode .sv .f-only{display:none}
+.cx-mode .sv .fl{animation:none}
+.sv [data-s]{transition:opacity .3s}
+.focus .sv [data-s]:not(.on){opacity:.3}
+.sv .comp .cbody{fill:#5E6B73;transition:fill .3s}.sv .comp .cheat{opacity:0;transition:opacity .3s}.sv .comp .cheat path{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linecap:round}
+.sv .comp .clbl{opacity:0;font:600 15px Inter,sans-serif;fill:#C2410C;transition:opacity .3s}
+.focus .sv .comp.on .cbody{fill:var(--hot);filter:drop-shadow(0 0 8px rgba(232,131,58,.9))}.focus .sv .comp.on .cheat,.focus .sv .comp.on .clbl{opacity:1}
+.sv .warm{fill:var(--hot);opacity:.14}
+/* aides */
+.aides{margin-top:20px;background:var(--blue);color:#fff;border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:clamp(18px,3vw,40px);align-items:center;position:relative;overflow:hidden}
+.aides::after{content:"";position:absolute;right:0;bottom:0;border-bottom:70px solid var(--green);border-left:70px solid transparent}
+.aides .lbl{font-size:15px;color:#C9DCE6}
+.aides .amt{font:700 clamp(40px,4.4vw,60px)/1 Poppins,sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-top:6px}
+.aides .amt small{font:500 .36em Inter,sans-serif;color:#C9DCE6;display:block;margin-bottom:4px;letter-spacing:0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;font-size:15px}
+.dl div:last-child{border:0}
+.dl span{color:#C9DCE6}.dl b{white-space:nowrap}
+.urg{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#FFF1E0;color:#8A3B00;border:1px solid #F5C89A;border-radius:999px;padding:6px 14px 6px 12px;font-weight:600;font-size:13px;line-height:1.3;margin:10px 0 2px}
+.urg i{width:9px;height:9px;border-radius:50%;background:#F06A00;flex:none;box-shadow:0 0 0 0 rgba(240,106,0,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,106,0,0)}100%{box-shadow:0 0 0 0 rgba(240,106,0,0)}}
+.calc .urg{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.urg i{animation:none}}
+.aides .note{grid-column:1/-1;font-size:13px;color:#A9C3D1;margin:0;max-width:62em}
+.aides .cta{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+/* comparatif */
+.cmp{padding-top:clamp(56px,7vw,110px);padding-bottom:20px}
+.cmp h2{font-size:clamp(28px,3vw,40px);font-weight:600;margin:8px 0 24px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 16px Poppins,sans-serif;background:var(--bg)}
+tbody th{font-weight:600;color:var(--soft);width:22%}
+tr:last-child td,tr:last-child th{border-bottom:0}
+td .y{color:var(--green-d);font-weight:600}td .n{color:var(--mute)}
+td.amt{font:700 18px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.final{margin:clamp(40px,5vw,72px) 0 clamp(56px,7vw,100px);background:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,2.8vw,38px);font-weight:600}
+.final p{margin:8px 0 0;color:var(--soft)}
+.final .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+.card .aid{flex-wrap:wrap}.card .aid span{font-size:14px;color:var(--soft)}
+.card .sim{position:relative;z-index:2;font-weight:600;font-size:14px;color:var(--green-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.card h2 a.cover{text-decoration:none}.card h2 a.cover::after{content:"";position:absolute;inset:0;z-index:1}
+.aides{grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important}
+.calc{display:flex;flex-direction:column;max-width:600px;width:100%}
+.calc .lbl{margin-bottom:10px}
+.calc .r{display:grid;grid-template-columns:22px minmax(0,1fr) auto 8.6rem;gap:0 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.calc .op{font:600 18px Poppins,sans-serif;color:var(--green)}
+.calc .nm{font-size:16px;font-weight:500}.calc .nm small{display:block;font-size:13.5px;color:#A9C3D1;font-weight:400}
+.calc .up{justify-self:end;font-size:13px;color:#A9C3D1;white-space:nowrap}
+.calc b{justify-self:end;font:600 18px Poppins,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc .tot{border-bottom:0;border-top:2px solid rgba(255,255,255,.5);margin-top:-1px;padding-top:14px}
+.calc .tot .nm{font:600 17px Poppins,sans-serif}.calc .tot b{font:700 clamp(26px,2.6vw,34px)/1 Poppins,sans-serif;color:#fff}
+.calc .r:only-of-type{border-bottom:0}
+.aides .cta{flex-direction:column}
+/* showroom */
+.pw.swall{transform:translate(-50%,-50%) translateY(-10px)}.pw.swall.in{opacity:1;transform:translate(-50%,-50%)}
+.pw.swall .pi{filter:drop-shadow(0 22px 26px rgba(30,40,45,.22))}
+.pw.floor .pi{filter:drop-shadow(0 10px 18px rgba(30,40,45,.18))}
+.stage.studio .bgi{filter:blur(18px) brightness(1.06) saturate(.85)}
+.stage.studio::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:0}
+.stage.studio:has(.swall)::after{display:none}
+.stage.studio .capt{top:14px;bottom:auto}
+.pinfo .pref{font-size:13px;color:var(--mute);font-weight:500}
+
+.refs{margin-top:clamp(28px,4vw,48px)}
+.refs .rh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.refs h3{font-size:clamp(22px,2vw,28px);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);color:#2F4A08;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.badge svg{width:18px;height:18px;flex:none}
+
+.refs .rh h3{margin-top:4px}
+.show{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E9ECEA}
+.stage .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s,transform .8s}
+.stage.studio .bgi{filter:blur(14px) brightness(1.08) saturate(.8);transform:scale(1.08)}
+.stage.studio::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 62%,rgba(255,255,255,.85),rgba(255,255,255,.25) 70%,transparent);z-index:0}
+.pw{position:absolute;z-index:1;opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.pw .pi{display:block;width:100%;height:100%;object-fit:contain;filter:sepia(.06) saturate(1.02) brightness(.98) contrast(1.02)}
+.pw.floor{transform:translate(-50%,-100%) translateY(-14px)}
+.pw.floor.in{opacity:1;transform:translate(-50%,-100%)}
+.pw.floor::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(25,30,30,.55),rgba(25,30,30,0));z-index:-1;filter:blur(3px)}
+.pw.wall{transform:translate(-50%,0) translateY(-10px)}
+.pw.wall.in{opacity:1;transform:translate(-50%,0)}
+.pw.wall .pi{filter:sepia(.06) brightness(.99) drop-shadow(6px 16px 14px rgba(40,35,30,.22))}
+.pw.out{opacity:0}
+.tagm{position:absolute;left:14px;top:14px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--soft)}
+.stage.studio .tagm{display:none}
+.capt{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px -14px rgba(0,0,0,.4);font-weight:600;font-size:14px}
+.capt .cl{height:18px;width:auto}.capt .cl.sq{height:26px}
+.soon{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(247,248,248,.55);backdrop-filter:blur(6px)}
+.soon[hidden]{display:none}.soon img{height:30px}.soon b{font:600 20px Poppins,sans-serif}.soon span{font-size:14px;color:var(--mute)}
+.pane{padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.fams2 button[aria-pressed=true]{background:var(--blue);color:#fff}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:500;font-size:15px;min-height:56px;transition:border-color .2s,background .2s}
+.plist button:hover{border-color:var(--line);background:#fff}
+.plist button[aria-pressed=true]{border-color:var(--green);background:#fff;box-shadow:0 8px 20px -16px rgba(23,74,101,.5)}
+.plist .lg{display:flex;align-items:center;height:30px}.plist .lg img.sq{max-height:34px}.plist .lg img{max-height:24px;max-width:96px;width:auto}
+.pinfo{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.pinfo img{height:26px;width:auto;align-self:flex-start}.pinfo img.sq{height:40px}
+.pinfo h4{margin:4px 0 0;font:600 20px Poppins,sans-serif}
+.pinfo p{margin:0;color:var(--soft);font-size:15px}
+.pinfo .pick2{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:14px}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.pane{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.capt{display:none!important}.plist button{grid-template-columns:72px minmax(0,1fr)}.plist .lg img{max-width:72px;max-height:20px}.capt{font-size:12.5px;padding:6px 10px}.capt .cl{height:14px}}
+@media(prefers-reduced-motion:reduce){.pw,.stage .bgi,.pcard{transition:none}}
+.fams2{display:inline-flex;margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:stretch}
+.pgrid[hidden]{display:none}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .25s,transform .25s}
+.pcard:hover{box-shadow:0 22px 44px -30px rgba(23,74,101,.45);transform:translateY(-2px)}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+.pcard .lg img{height:24px;width:auto;display:block}.pcard .lg img.sq{height:38px}
+.pcard .pw2{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(23,74,101,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pcard h4{margin:4px 0 0;font:600 20px/1.25 Poppins,sans-serif}
+.pcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15.5px;line-height:1.4}
+.pcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
+.pcard .sp{margin:6px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.pcard .sp div{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.pcard .sp div:last-child{border-bottom:0}
+.pcard dt{color:var(--mute)}.pcard dd{margin:0;font-weight:600;text-align:right}
+.pcard .pf{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.pcard .pick2{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;cursor:pointer;font-size:13.5px}
+.pnote{margin:14px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.fams2{display:flex;width:100%}.fams2 button{flex:1}.pcard{padding:18px 16px 14px}}
+
+@media(max-width:640px){.calc .r{grid-template-columns:18px minmax(0,1fr) 6.4em}.calc .up{display:none}.calc b::before{content:"jusqu'à ";font:400 12px Inter,sans-serif;color:#A9C3D1}.calc .tot{grid-template-columns:18px minmax(0,1fr)}.calc .tot b{grid-column:2;justify-self:start;margin-top:8px}.aides{grid-template-columns:minmax(0,1fr)!important}}
+/* schémas v2 */
+.how{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.cfg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:-6px}
+.cfg[hidden]{display:none}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grp>span{font-size:14px;color:var(--mute);font-weight:500}
+.cfg .seg button[aria-pressed=true]{background:var(--green);color:#16200A}
+.cnote{margin:0 0 12px;font-size:14.5px;color:var(--soft);background:var(--green-l);border-radius:14px;padding:12px 14px}
+.cnote b{color:#2F4A08}
+.layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.layers[hidden]{display:none}.layers>span{color:var(--mute);font-weight:500}
+.lchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;min-height:36px;font:500 13.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lchip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid #9AA6AD;background:#fff}
+.lchip[aria-pressed=true]{border-color:var(--blue)}.lchip[aria-pressed=true]::before{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--blue)}
+.fig{background:linear-gradient(180deg,#EEF4F7 0,#F6F8F6 80%)}
+.sv .house{fill:#FBFCFC;stroke:#AEBBC2;stroke-width:5}
+.sv .wall{stroke:#AEBBC2;stroke-width:4}
+.sv .furn rect{fill:#E8EDF0}
+.sv .room rect{fill:#fff;stroke:#DCE3E6}.sv .room text{font:600 13px Inter,sans-serif;fill:#6B7378}
+.sv .eqlbl{font:600 12.5px Inter,sans-serif;fill:#4A5157}
+.sv .tab rect{fill:#E9EDEF;stroke:#5E6B73;stroke-width:2}
+.sv .insul{fill:none;stroke:#C7D3DA;stroke-width:2;stroke-dasharray:3 3}
+.sv .goul{fill:#F3F5F6;stroke:#C7D3DA;stroke-width:1.5}
+.sv .fl.ret{stroke:#F2B98E}.sv .fl.ecs{stroke:#D64545}.sv .fl.cond{stroke:#9DB9CF;stroke-width:3}
+.sv .rev{animation-direction:reverse}
+.cx-mode .sv .fl{animation:none;stroke-dasharray:none}.cx-mode .sv .fl.elec{stroke-dasharray:4 5}
+.how:not(.cx-mode) .sv .L.elec{display:none}
+.hide-ref .L.ref,.hide-hyd .L.hyd,.hide-chauf .L.chauf,.hide-ecs .L.ecs,.hide-cond .L.cond,.hide-elec .L.elec,.hide-cold .L.cold,.hide-air .L.air{display:none}
+.swipe{display:none;margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.tech{margin-top:clamp(28px,4vw,48px)}
+.tech h3{font-size:clamp(22px,2vw,28px);font-weight:600;margin-bottom:16px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,box-shadow .3s}
+.tcard.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.tcard h4{margin:0;font:600 20px Poppins,sans-serif}
+.tcard p{margin:0;color:var(--soft);font-size:15px}
+.tcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.tcard li{padding-left:24px;position:relative;font-size:15px}.tcard li::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.tcard .ideal{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px}.tcard .ideal b{color:var(--green-d)}
+.tcard .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:1000px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;padding:clamp(16px,2.2vw,28px)!important;gap:14px clamp(16px,2.4vw,32px)!important}}
+.how .fig{width:min(100%, calc((min(100vh - 156px, 840px) - 250px) * 1.786));margin:0 auto}
+.how .scol{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.how .hnum{display:block;font-weight:600;font-size:13.5px;color:var(--green-d);margin:0 0 8px}
+.how .col:first-child{min-height:0}
+@media(max-width:1000px){.how{top:122px;height:calc(100vh - 132px);max-height:none;grid-template-rows:auto auto auto auto;gap:10px;padding:14px}.how .fig{width:100%}
+  .how .cnote,.how .legend,.how .layers{display:none!important}.how .scol{overflow:visible}.how .steps li{display:none}.how .steps li.cur{display:block}.how h3{font-size:19px}.how .steps li button{padding-top:10px;padding-bottom:10px}}
+@media(max-width:700px){.how .cfg{flex-direction:row;flex-wrap:wrap;gap:6px}.how .grp{flex-direction:row}.how .grp>span{display:none}.how .fig svg{min-width:520px}.how .swipe{display:none}}
+@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.fig{overflow-x:auto}.fig svg{min-width:680px}.swipe{display:block}.cfg{flex-direction:column;align-items:stretch}.grp{flex-direction:column;align-items:stretch;gap:6px}.cfg .seg,.vw{display:flex;width:100%}.cfg .seg button,.vw button{flex:1;padding:0 8px;font-size:13.5px;line-height:1.2}.how .hd{flex-direction:column;align-items:stretch}}
+@media(max-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .card:last-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}.aides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aides .cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:900px){
+  .nav{display:none}.top .wrap{min-height:64px}.logo img{height:40px}.tri{border-top-width:64px;border-left-width:64px}
+  .tel{display:inline-flex!important}.sub{top:64px}html{scroll-padding-top:120px}
+  .hero .intro,.lead{grid-template-columns:minmax(0,1fr)}
+  .lead figure{order:-1;aspect-ratio:16/10}
+}
+@media(max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child{grid-column:auto}
+  .card .ph{aspect-ratio:16/9}
+  .ben{grid-template-columns:minmax(0,1fr)}
+  .aides{grid-template-columns:minmax(0,1fr)}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}
+  .stack td,.stack th{display:flow-root;border:0;padding:4px 0 4px 8.6em;width:auto}.stack tbody th{padding-left:0;font-family:Poppins;color:var(--ink);font-size:16px}
+  .stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.6em;color:var(--mute);font-weight:500}
+  .stack tr.row-h{display:none}
+}
+.tel{display:none;align-items:center;gap:8px;margin-left:auto;margin-right:40px;min-height:42px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.tel svg{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv .fl{animation:none}.card,.card .ph img{transition:none}}
+
+/* schéma « fonctionnement » seul, plus grand ; colonne d'étapes plus discrète */
+.how .vw{display:none!important}
+@media(min-width:1001px){.how{grid-template-columns:minmax(0,2.75fr) minmax(0,1fr)!important}
+  .how .fig{width:min(100%, calc((min(100vh - 156px, 860px) - 190px) * 1.786))}}
+.how .cnote{font-size:13px!important;line-height:1.5;padding:10px 12px!important}
+.how .hnum{font-size:12.5px}
+.steps{gap:4px}
+.steps li button{font-size:13px;line-height:1.45;padding:9px 10px 9px 44px}
+.steps li button b{font-size:13.5px;margin-bottom:1px}
+.steps li button i{width:26px;height:26px;font-size:13px;left:10px;top:9px}
+.legend{font-size:12.5px;margin-top:8px}
+
+/* mobile : l'étape en cours toujours visible, au-dessus du schéma ; hauteurs en svh (barres du navigateur déduites) */
+@media(max-width:1000px){
+  .how{display:flex!important;flex-direction:column;height:calc(100svh - 132px)!important;gap:8px!important;padding:12px!important}
+  .how .hd{order:0}.how .hd h3{font-size:18px!important}
+  .how .cfg{order:1;margin:0}
+  .how .scol{order:2;flex:none}
+  .how .col:first-child{order:3;flex:1;min-height:0;display:flex;flex-direction:column}
+  .how .fig{flex:1;min-height:0;width:100%!important;overflow-x:auto;overflow-y:hidden;border-radius:16px}
+  .how .fig svg{height:100%;width:auto!important;min-width:0!important;max-width:none;display:block}
+  .how .hnum{margin:0 0 4px}
+  .how .steps li.cur button{padding-top:8px!important;padding-bottom:8px!important}
+  .cfg .seg button{min-height:36px!important}
+}
+.crumb{font-size:13.5px;color:var(--mute);padding-top:22px}.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}.crumb li+li::before{content:"›";margin-right:6px;color:#A5ADB2}.crumb a{text-decoration:none;color:var(--blue)}.crumb a:hover{text-decoration:underline}
+.page .ch{padding-top:clamp(20px,3vw,40px)}
+.sub a[aria-current=page]{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--green)}
+.faq{padding-top:clamp(56px,7vw,110px)}
+.faq>.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.faq h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.faq h3{font-size:19px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}.faq h3::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--green)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#CFE0A6;box-shadow:0 14px 30px -24px rgba(23,74,101,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:15px 52px 15px 18px;font-weight:600;font-size:15.5px;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--green-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E7410' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.faq .a li{padding-left:16px;position:relative}.faq .a li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card .aid{flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px}
+.faq .a{padding:0 18px 16px;color:var(--soft);font-size:15px;line-height:1.65}.faq .a a{color:var(--blue);font-weight:600}
+.others{padding-top:clamp(56px,7vw,110px)}.others h2{font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:6px 0 20px}
+.others .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.others .cards .card:last-child{grid-column:auto}
+@media(max-width:900px){.faq .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.others .cards{grid-template-columns:minmax(0,1fr)}}
+
+.cmp2{padding-top:clamp(56px,7vw,110px)}
+.chd{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));column-gap:16px;margin:0 0 clamp(24px,3vw,40px)}
+.chd>div{grid-column:2/-1;text-align:center;max-width:760px;justify-self:center}
+.chd h2{font-size:clamp(28px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 0}
+.cgrid2{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));grid-template-rows:auto repeat(var(--r,6),auto) auto;column-gap:16px}
+.clab,.ccol{display:grid;grid-row:1/-1;grid-template-rows:subgrid}
+.clab .cc{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--ink);padding:14px 4px}
+.clab .cc i{width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-d);flex:none}.clab .cc i svg{width:18px;height:18px}
+.ccol{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;position:relative;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.ccol:hover{transform:translateY(-6px);box-shadow:0 34px 60px -36px rgba(23,74,101,.55);border-color:#CFE0A6}
+.ccol .goar{display:none}
+.ch2{position:relative;padding:22px 20px 18px;background:linear-gradient(160deg,#1F5A7A,#174A65);color:#fff;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ch2::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(148,193,31,.16)}
+.ch2 .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;transition:background .3s,color .3s}.ch2 .ic svg{width:24px;height:24px}
+.ch2 .tg{align-self:flex-start;background:var(--green);color:#16200A;border-radius:999px;padding:4px 10px;font:600 12px Inter,sans-serif}
+.ch2 h3{margin:0;font:600 19px/1.25 Poppins,sans-serif;color:#fff;position:relative;z-index:1}
+.ccol:hover .ch2 .ic{background:var(--green);color:#16200A}
+.ccol .cc{padding:14px 20px;display:flex;align-items:center;border-top:1px solid #F0F2EE;font-size:14.5px}
+.ccol .cc:nth-of-type(even){background:#FBFCF9}
+.cv{display:flex;gap:10px;align-items:center}
+.cv i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}.cv i svg{width:14px;height:14px}
+.cv.y i{background:var(--green);color:#16200A}.cv.y b{font-weight:600;color:var(--ink)}.cv.y small{display:block;font-size:12.5px;color:var(--mute)}
+.cv.n{color:#9AA2A6}.cv.n i{background:#EEF1EF;color:#9AA2A6}
+.cv.t{display:block;color:var(--soft);line-height:1.45}
+.cv.t small,.cv.n small{display:block;font-size:12.5px;color:var(--mute);font-style:normal}
+.c-ideal .cv.t{font-style:italic}
+.cv.a{flex-direction:column;align-items:flex-start;gap:2px}.cv.a b{font:700 26px/1.1 Poppins,sans-serif;color:var(--blue)}.cv.a small{font-size:12.5px;color:var(--mute)}
+.ccol .cf{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:1px solid var(--line);color:var(--blue);font-weight:600;font-size:14.5px;transition:background .3s,color .3s}
+.ccol .cf svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.ccol:hover .cf{background:var(--green-l);color:var(--green-d)}.ccol:hover .cf svg{transform:translateX(4px)}
+.clab .cf,.clab .ch2{visibility:hidden;background:none}
+.cnote2{padding-left:calc((100% - 48px) * .75 / (var(--n,3) + .75) + 16px);text-align:center;font-size:12.5px;color:var(--mute);margin:20px auto 0;max-width:760px}
+@media(max-width:900px){
+  .chd{display:block}.chd>div{margin:0 auto}.cnote2{padding-left:0}
+  .cgrid2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(4vw,16px));padding:6px max(4vw,16px) 18px;scrollbar-width:none}
+  .cgrid2::-webkit-scrollbar{display:none}
+  .clab{display:none}
+  .ccol{display:flex;flex-direction:column;flex:0 0 82%;scroll-snap-align:center}
+  .cgrid2[style*="--n:2"] .ccol{flex-basis:86%}
+  .ccol:hover{transform:none}
+  .ccol .cc{flex-direction:column;align-items:flex-start;gap:4px}
+  .ccol .cc::before{content:attr(data-l);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .ccol .cf{margin-top:auto}
+}
+
+/* ---------- isolation des murs ---------- */
+.lead figure .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead figure .replay{position:absolute;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.95);border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.adv{margin-top:clamp(40px,5vw,72px)}
+.adv h3,.pose h3,.mats h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:6px 0 18px}
+.adv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.adv li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.adv li svg{width:30px;height:30px;color:var(--green-d)}
+.adv li b{font:600 17px/1.3 Poppins,sans-serif}
+.adv li span{color:var(--soft);font-size:15px;line-height:1.55}
+.pscroll{margin-top:clamp(40px,5vw,72px);height:calc(100vh + var(--n) * 60vh);position:relative}
+.pose{position:sticky;top:142px;height:calc(100vh - 156px);max-height:820px;grid-template-rows:auto minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2vw,26px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px clamp(14px,2vw,26px);align-content:start;overflow:hidden}
+.pose .hintscroll{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green-d);transition:opacity .3s}.pose .hintscroll svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.pose .pbar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.pose .pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s}
+.pose .pleft{display:flex;flex-direction:column;min-height:0}
+.pose .wfig{width:min(100%, calc((min(100vh - 156px, 820px) - 210px) * 1.51));aspect-ratio:770/510;margin:0 auto;flex:none}.pose .wfig svg.wall{width:100%;height:100%}
+.pose .pstep{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.pose .snum{display:none;font-weight:600;font-size:13.5px;color:var(--green-d);margin-bottom:6px}
+.pose .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pose .hd h3{margin:2px 0 0;font-size:clamp(20px,1.9vw,26px)}.pose .hd{align-items:center}
+.pose .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pose .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pose .seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.pose .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pose .play{border:0;background:var(--green);color:#16200A;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pose .play svg{width:16px;height:16px}
+.pose .wfig{border-radius:18px;overflow:hidden;background:#EEF2F3;position:relative}
+.pose svg.wall{display:block;width:100%;height:auto}
+.pose ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.pose ol button{width:100%;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;font-size:14.5px;color:var(--soft);line-height:1.45;transition:border-color .2s,background .2s}
+.pose ol button i{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px Poppins,sans-serif;font-style:normal;color:var(--blue)}
+.pose ol button b{color:var(--ink);font-weight:600;font-size:15px}
+.pose ol button[aria-pressed=true]{border-color:var(--green);background:#fff;box-shadow:0 10px 24px -20px rgba(23,74,101,.6)}
+.pose ol button[aria-pressed=true] i{background:var(--green);border-color:var(--green);color:#16200A}
+.pose ol button.done i{background:var(--green-l);border-color:#CFE0A6}
+.pose .temp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pose .temp span{background:var(--bg);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--soft);flex:1;min-width:140px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pose .temp b{font:700 18px Poppins,sans-serif;color:var(--blue)}
+.pose .temp .hot b{color:#C2410C}
+.wall .ly{transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wall .ly.off{opacity:0}
+.wall .ly.off.fromL{transform:translateX(-40px)}.wall .ly.off.fromR{transform:translateX(40px)}
+.wall .lbl{transition:opacity .4s}.wall .lbl.off{opacity:0}
+.wall .ly.hl{filter:drop-shadow(0 0 0 transparent)}
+.wall .heat{transition:opacity .5s}
+.wall .flow{stroke-dasharray:8 10;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.house{margin-top:clamp(40px,5vw,72px);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.house h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:6px 0 12px}
+.house p{color:var(--soft);margin:0 0 14px}
+.house svg{display:block;width:100%;height:auto}
+.house .bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.house .bars div{display:grid;grid-template-columns:130px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:14px}
+.house .bars i{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.house .bars i em{display:block;height:100%;border-radius:6px;background:#F08A3C}
+.house .bars .on i em{background:#E4572E}
+.house .bars b{text-align:right;font-weight:600;white-space:nowrap}
+.mats{margin-top:clamp(40px,5vw,72px)}
+.mats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.mcard .sw{height:64px;border-radius:14px;position:relative;overflow:hidden}.mcard .sw svg{display:block}
+.mcard h4{margin:4px 0 0;font:600 19px/1.25 Poppins,sans-serif}
+.mcard .hk{margin:0;font-weight:600;color:var(--green);font-size:15px}
+.mcard .ds{margin:0;color:var(--soft);font-size:14.5px;line-height:1.6}
+.mcard dl{margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.mcard dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.mcard dl div:last-child{border-bottom:0}.mcard dt{color:var(--mute)}.mcard dd{margin:0;font-weight:600;text-align:right}
+.calc .per{font-size:14px;color:#C9DCE6;margin-top:8px}
+@media(max-width:1000px){.adv ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pose,.house{grid-template-columns:minmax(0,1fr)}
+  .pose{top:122px;height:calc(100vh - 132px);max-height:none;gap:10px;padding:14px;grid-template-rows:auto auto auto;align-content:start}.pose .hd h3{font-size:21px}.pose .hd .k{display:none}
+  .pose .pstep{overflow:visible}.pose .wfig{width:min(100%, calc((100vh - 132px - 330px) * 1.51))}.pose .temp{margin-top:8px}.pose .temp span{padding:7px 10px;min-width:0;display:block}.pose .temp b{display:block;font-size:16px}
+  .pose .snum{display:block}.pose ol li{display:none}.pose ol li.cur{display:block}.pose ol button{padding:10px 12px}}
+@media(max-width:1000px) and (max-height:700px){.pose .temp{display:none}}
+@media(max-width:640px){.adv ul{grid-template-columns:minmax(0,1fr)}.house .bars div{grid-template-columns:96px minmax(0,1fr) 84px}}
+@media(prefers-reduced-motion:reduce){.wall .ly,.wall .flow,.pose .hintscroll svg{transition:none;animation:none}}
+
+.cmp2{padding-top:clamp(56px,7vw,110px)}
+.chd{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));column-gap:16px;margin:0 0 clamp(24px,3vw,40px)}
+.chd>div{grid-column:2/-1;text-align:center;max-width:760px;justify-self:center}
+.chd h2{font-size:clamp(28px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;margin:8px 0 0}
+.cgrid2{display:grid;grid-template-columns:minmax(150px,.75fr) repeat(var(--n,3),minmax(0,1fr));grid-template-rows:auto repeat(var(--r,6),auto) auto;column-gap:16px}
+.clab,.ccol{display:grid;grid-row:1/-1;grid-template-rows:subgrid}
+.clab .cc{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--ink);padding:14px 4px}
+.clab .cc i{width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-d);flex:none}.clab .cc i svg{width:18px;height:18px}
+.ccol{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;position:relative;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.ccol:hover{transform:translateY(-6px);box-shadow:0 34px 60px -36px rgba(23,74,101,.55);border-color:#CFE0A6}
+.ccol .goar{display:none}
+.ch2{position:relative;padding:22px 20px 18px;background:linear-gradient(160deg,#1F5A7A,#174A65);color:#fff;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ch2::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(148,193,31,.16)}
+.ch2 .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;transition:background .3s,color .3s}.ch2 .ic svg{width:24px;height:24px}
+.ch2 .tg{align-self:flex-start;background:var(--green);color:#16200A;border-radius:999px;padding:4px 10px;font:600 12px Inter,sans-serif}
+.ch2 h3{margin:0;font:600 19px/1.25 Poppins,sans-serif;color:#fff;position:relative;z-index:1}
+.ccol:hover .ch2 .ic{background:var(--green);color:#16200A}
+.ccol .cc{padding:14px 20px;display:flex;align-items:center;border-top:1px solid #F0F2EE;font-size:14.5px}
+.ccol .cc:nth-of-type(even){background:#FBFCF9}
+.cv{display:flex;gap:10px;align-items:center}
+.cv i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}.cv i svg{width:14px;height:14px}
+.cv.y i{background:var(--green);color:#16200A}.cv.y b{font-weight:600;color:var(--ink)}.cv.y small{display:block;font-size:12.5px;color:var(--mute)}
+.cv.n{color:#9AA2A6}.cv.n i{background:#EEF1EF;color:#9AA2A6}
+.cv.t{display:block;color:var(--soft);line-height:1.45}
+.cv.t small,.cv.n small{display:block;font-size:12.5px;color:var(--mute);font-style:normal}
+.c-ideal .cv.t{font-style:italic}
+.cv.a{flex-direction:column;align-items:flex-start;gap:2px}.cv.a b{font:700 26px/1.1 Poppins,sans-serif;color:var(--blue)}.cv.a small{font-size:12.5px;color:var(--mute)}
+.ccol .cf{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:1px solid var(--line);color:var(--blue);font-weight:600;font-size:14.5px;transition:background .3s,color .3s}
+.ccol .cf svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.ccol:hover .cf{background:var(--green-l);color:var(--green-d)}.ccol:hover .cf svg{transform:translateX(4px)}
+.clab .cf,.clab .ch2{visibility:hidden;background:none}
+.cnote2{padding-left:calc((100% - 48px) * .75 / (var(--n,3) + .75) + 16px);text-align:center;font-size:12.5px;color:var(--mute);margin:20px auto 0;max-width:760px}
+@media(max-width:900px){
+  .chd{display:block}.chd>div{margin:0 auto}.cnote2{padding-left:0}
+  .cgrid2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(4vw,16px));padding:6px max(4vw,16px) 18px;scrollbar-width:none}
+  .cgrid2::-webkit-scrollbar{display:none}
+  .clab{display:none}
+  .ccol{display:flex;flex-direction:column;flex:0 0 82%;scroll-snap-align:center}
+  .cgrid2[style*="--n:2"] .ccol{flex-basis:86%}
+  .ccol:hover{transform:none}
+  .ccol .cc{flex-direction:column;align-items:flex-start;gap:4px}
+  .ccol .cc::before{content:attr(data-l);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .ccol .cf{margin-top:auto}
+}
+  </style>
+<main>
+<nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Isolation des murs</li></ol></nav>
+<section class="wrap hero" aria-labelledby="t">
+  <div class="intro">
+    <div><span class="k">Nos solutions d'isolation des murs</span><h1 id="t">Des murs isolés, une maison qui garde sa chaleur.</h1></div>
+    <p>Par l'extérieur ou par l'intérieur, nos équipes isolent vos murs pour un confort durable en toute saison et des factures plus légères. Découvrez la solution faite pour votre maison, et les aides auxquelles elle vous donne droit.</p>
+  </div>
+  <div class="cards" id="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  <div class="pick" role="group" aria-label="Trouver ma solution"><span>Vous cherchez plutôt à…</span>
+    <button class="chip" type="button" data-to="ite">rénover aussi ma façade</button>
+    <button class="chip" type="button" data-to="ite">isoler sans perdre de place</button>
+    <button class="chip" type="button" data-to="iti">garder ma façade telle quelle</button>
+    <button class="chip" type="button" data-to="iti">isoler pièce par pièce</button>
+    <button class="chip" type="button" data-to="iti">maîtriser mon budget</button>
+  </div>
+</section>
+<section class="wrap cmp2" aria-labelledby="tc" style="--n:2;--r:8">
+  <div class="chd"><div><span class="k">En un coup d'œil</span><h2 id="tc">Par l'extérieur ou par l'intérieur : comparez.</h2></div></div>
+  <div class="cgrid2"><div class="clab" aria-hidden="true"><div class="ch2"></div><div class="cc c-how"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>Où est posé l&#x27;isolant</div><div class="cc c-space"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></i>Surface habitable</div><div class="cc c-bridges"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></i>Ponts thermiques</div><div class="cc c-facade"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Façade</div><div class="cc c-admin"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg></i>Démarches</div><div class="cc c-time"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Durée des travaux</div><div class="cc c-ideal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></i>Idéale si</div><div class="cc c-aid"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/></svg></i>Aides jusqu&#x27;à</div><div class="cf"></div></div><a class="ccol" href="/isolation-murs-exterieur"><div class="ch2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M1 21h22M7 21V11M17 21V11"/></svg></span><span class="tg">La plus performante</span><h3>Isolation par l&#x27;extérieur</h3></div><div class="cc c-how" data-l="Où est posé l&#x27;isolant"><span class="cv t">Sur la façade, côté extérieur</span></div><div class="cc c-space" data-l="Surface habitable"><span class="cv y"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aucune surface perdue</b></span></span></div><div class="cc c-bridges" data-l="Ponts thermiques"><span class="cv y"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Supprimés</b></span></span></div><div class="cc c-facade" data-l="Façade"><span class="cv y"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Rénovée</b><small>enduit ou bardage</small></span></span></div><div class="cc c-admin" data-l="Démarches"><span class="cv t">Déclaration préalable<small>nous la préparons pour vous</small></span></div><div class="cc c-time" data-l="Durée des travaux"><span class="cv t">1 à 3 semaines</span></div><div class="cc c-ideal" data-l="Idéale si"><span class="cv t">Vous voulez la meilleure performance et une façade neuve</span></div><div class="cc c-aid" data-l="Aides jusqu&#x27;à"><span class="cv a"><b>22 €/m²</b><small>Prime énergie (CEE)</small></span></div><div class="cf"><span>Découvrir la solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="ccol" href="/isolation-murs-interieur"><div class="ch2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M8 5v14M8 10h13"/></svg></span><span class="tg">Budget maîtrisé</span><h3>Isolation par l&#x27;intérieur</h3></div><div class="cc c-how" data-l="Où est posé l&#x27;isolant"><span class="cv t">Contre les murs, côté intérieur</span></div><div class="cc c-space" data-l="Surface habitable"><span class="cv n"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h10"/></svg></i><span>Environ 12 à 15 cm<small>par mur isolé</small></span></span></div><div class="cc c-bridges" data-l="Ponts thermiques"><span class="cv t">Traités au mieux à chaque jonction</span></div><div class="cc c-facade" data-l="Façade"><span class="cv y"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Inchangée</b></span></span></div><div class="cc c-admin" data-l="Démarches"><span class="cv y"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aucune démarche</b></span></span></div><div class="cc c-time" data-l="Durée des travaux"><span class="cv t">Quelques jours</span></div><div class="cc c-ideal" data-l="Idéale si"><span class="cv t">Vous voulez un budget maîtrisé ou garder votre façade</span></div><div class="cc c-aid" data-l="Aides jusqu&#x27;à"><span class="cv a"><b>22 €/m²</b><small>Prime énergie (CEE)</small></span></div><div class="cf"><span>Découvrir la solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a></div>
+  <p class="cnote2">Aides : montant maximal pour un foyer aux revenus très modestes. Seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p>
+</section>
+<section class="wrap" id="aideshub" style="margin-top:28px"></section>
+<section class="wrap faq" aria-labelledby="faq-t"><div class="hd"><div><span class="k">Questions fréquentes</span><h2 id="faq-t">Toutes vos questions sur l'isolation des murs</h2></div><a class="btn b-line" href="/simulateur?produit=ite">Estimer mes aides</a></div><div class="grid"><div><h3>Choisir sa solution</h3><details><summary>Isolation par l&#x27;extérieur ou par l&#x27;intérieur : que choisir ?</summary><div class="a"><ul><li><b>Par l'extérieur</b> : la solution la plus complète. Elle enveloppe toute la maison, supprime les ponts thermiques, ne réduit pas vos pièces et rénove la façade en même temps.</li><li><b>Par l'intérieur</b> : la solution la plus économique. Idéale quand la façade doit rester telle quelle (pierre, mitoyenneté, copropriété) ou pour isoler pièce par pièce.</li></ul>Un conseiller vient chez vous pour vous recommander la plus adaptée.</div></details><details><summary>Quelles économies attendre d&#x27;une isolation des murs ?</summary><div class="a">Les murs représentent environ 20 à 25 % des pertes de chaleur d'une maison non isolée. Bien isolés, ils réduisent nettement la facture de chauffage et vous gagnez en confort : fini la sensation de paroi froide l'hiver, et la maison reste plus fraîche l'été.</div></details><details><summary>Faut-il isoler les murs avant de changer de chauffage ?</summary><div class="a">C'est idéal : une maison mieux isolée a besoin d'un chauffage moins puissant, donc moins cher à l'achat et à l'usage. Mais les deux projets peuvent se faire dans l'ordre qui vous convient : nous dimensionnons toujours le chauffage selon l'isolation de votre maison.</div></details><details><summary>Quelle épaisseur d&#x27;isolant faut-il ?</summary><div class="a">Pour être performante et ouvrir droit aux aides, l'isolation doit atteindre une résistance thermique R d'au moins 3,7 m².K/W. Selon l'isolant, cela représente de 12 à 16 cm environ.</div></details><details><summary>Combien de temps durent les travaux ?</summary><div class="a">Quelques jours pour une isolation par l'intérieur, une à trois semaines pour une isolation par l'extérieur selon la surface. Vous continuez à vivre chez vous pendant le chantier.</div></details></div><div><h3>Les aides</h3><details><summary>Quelles aides pour isoler mes murs ?</summary><div class="a">La Prime énergie (CEE), pour l'isolation par l'extérieur comme par l'intérieur. Son montant dépend de la surface isolée, de votre zone climatique et de vos revenus : jusqu'à environ 22 € par m² d'isolant pour un foyer modeste ou très modeste. Vous bénéficiez aussi d'une TVA réduite à 5,5 %. Le montant indiqué en ligne est une estimation : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</div></details><details><summary>Pourquoi faut-il se décider avant le 30 avril 2027 ?</summary><div class="a">Le barème actuel de la Prime énergie pour l'isolation des murs s'applique aux devis signés jusqu'au 30 avril 2027. Les conditions pourront évoluer ensuite.</div></details><details><summary>Ai-je droit à MaPrimeRénov&#x27; pour isoler mes murs ?</summary><div class="a">Depuis le 1er janvier 2026, l'isolation des murs n'est plus financée par MaPrimeRénov' lorsqu'elle est réalisée seule. Elle peut l'être dans le cadre d'une rénovation d'ampleur accompagnée, qui combine plusieurs travaux. Nos conseillers vous orientent vers la formule la plus avantageuse.</div></details><details><summary>Les aides dépendent-elles de mes revenus ?</summary><div class="a">Oui. La Prime énergie est ouverte à tous les foyers, mais elle est environ deux fois plus élevée pour les foyers aux revenus modestes et très modestes. Notre <a href="/simulateur?produit=ite">simulateur</a> vous indique votre catégorie en quelques secondes.</div></details><details><summary>Est-ce que je dois avancer la prime ?</summary><div class="a">Non, la Prime énergie est déduite directement de notre offre. Nous montons tout le dossier à votre place.</div></details><details><summary>Pyramide Énergie est-elle certifiée RGE ?</summary><div class="a">Oui. Pyramide Énergie est certifiée RGE (Reconnu garant de l'environnement), condition indispensable pour que vous puissiez bénéficier de la Prime énergie.</div></details></div></div></section>
+<EndBand />
+</main>
+<script is:inline>window.PAGE = "hub";</script>
+<script is:inline>
+{
+const PAGE = window.PAGE;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  euro:'<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  warm:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
+  shield:'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  brush:'<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1-1 2-2 2 2 2 6 2 8-1 1-1.5 1-3 0-4"/>',
+  key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/>',
+  room:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h9"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  stone:'<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M5 14h14M9 9h6M12 14v6"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  quiet:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1 1 1 5 0 6"/>'
+};
+const URL_OF = {ite:'/isolation-murs-exterieur', iti:'/isolation-murs-interieur'};
+/* Barème CEE BAR-EN-102 (v. A65.4) : kWh cumac par m² d'isolant ; fiche abrogée au 1er mai 2027 */
+const CEE_FIN = '2027-05-01', CEE_ON = new Date() < new Date(CEE_FIN);
+const URG = () => CEE_ON ? `<span class="urg"><i></i>Barème actuel de la prime valable jusqu'au 30 avril 2027</span>` : '';
+const S = [
+{
+  id:'ite', name:'Isolation des murs par l\'extérieur', short:'Par l\'extérieur', img:'/iso-ite.jpg',
+  card:'Un manteau isolant posé sur la façade : toute la maison est enveloppée et la façade est rénovée en même temps.',
+  k:'Isolation des murs par l\'extérieur', h:'Toute la maison enveloppée, la façade comme neuve.',
+  p:'Nous posons un isolant performant sur vos murs extérieurs, puis une finition enduit ou bardage. La chaleur reste à l\'intérieur l\'hiver, la fraîcheur l\'été, et votre maison change de visage.',
+  ben:[['euro','Une facture de chauffage allégée','Les murs sont l\'une des premières sources de pertes de chaleur.'],['warm','Fini les murs froids','Une température homogène, sans sensation de paroi froide.'],['home','Aucune surface perdue','Vos pièces restent intactes, vous vivez chez vous pendant les travaux.'],['brush','Une façade rénovée','Un ravalement complet qui valorise votre maison.']],
+  adv:[['shield','Les ponts thermiques supprimés','L\'isolant passe devant les planchers et les murs de refend : la maison est enveloppée sans interruption.'],['home','Pas un mètre carré perdu','Tout se passe à l\'extérieur : vos pièces gardent leurs dimensions et leur aménagement.'],['key','Vous restez chez vous','Aucun meuble à déplacer, aucune poussière à l\'intérieur pendant le chantier.'],['sun','Plus de fraîcheur en été','Les murs gardent leur inertie côté intérieur : la maison se réchauffe beaucoup plus lentement.'],['brush','Une façade qui change de visage','Enduit dans la teinte de votre choix ou bardage bois : c\'est aussi un ravalement complet.'],['layers','Des murs protégés','Le manteau isolant protège la maçonnerie des intempéries et des écarts de température.']],
+  mats:[
+    {n:'Polystyrène graphité sous enduit', c:'#9AA1A6', t:'eps', hook:'Le meilleur rapport performance-prix.', d:'Des panneaux légers et très isolants, collés et chevillés, recouverts d\'un enduit minéral. La solution la plus répandue pour les maisons individuelles.', sp:[['Conductivité λ','0,031 W/m.K'],['Épaisseur type','120 mm'],['Résistance R','3,85 m².K/W'],['Finition','Enduit, teinte au choix']]},
+    {n:'Laine de roche sous enduit', c:'#C8A96A', t:'rock', hook:'Isolation, acoustique et résistance au feu.', d:'Un isolant minéral incombustible qui laisse respirer les murs et atténue les bruits extérieurs. Idéal en bord de route ou pour les maisons anciennes.', sp:[['Conductivité λ','0,036 W/m.K'],['Épaisseur type','140 mm'],['Résistance R','3,90 m².K/W'],['Atout','Incombustible, perspirant']]},
+    {n:'Fibre de bois sous enduit', c:'#B98A55', t:'wood', hook:'Le confort d\'été au naturel.', d:'Un isolant biosourcé dense qui retarde l\'entrée de la chaleur en été et régule l\'humidité. Pour une maison saine et fraîche toute l\'année.', sp:[['Conductivité λ','0,040 W/m.K'],['Épaisseur type','160 mm'],['Résistance R','4,00 m².K/W'],['Atout','Biosourcé, confort d\'été']]},
+    {n:'Isolant sous bardage', c:'#A8743F', t:'board', hook:'Une façade entièrement transformée.', d:'Une laine isolante entre une ossature, protégée par un pare-pluie et habillée d\'un bardage bois, composite ou fibre-ciment.', sp:[['Conductivité λ','0,032 W/m.K'],['Épaisseur type','140 mm'],['Résistance R','4,35 m².K/W'],['Finition','Bardage au choix']]}
+  ],
+  cmp:{how:'Sur la façade, côté extérieur', space:'<span class="y">Aucune surface perdue</span>', bridges:'<span class="y">Supprimés</span>', facade:'<span class="y">Rénovée</span> (enduit ou bardage)', admin:'Déclaration préalable, nous la préparons', time:'1 à 3 semaines', ideal:'Vous voulez la meilleure performance et une façade neuve'}
+},
+{
+  id:'iti', name:'Isolation des murs par l\'intérieur', short:'Par l\'intérieur', img:'/iso-iti.jpg',
+  card:'Un doublage isolant posé côté intérieur, pièce par pièce : la solution la plus économique, sans toucher à la façade.',
+  k:'Isolation des murs par l\'intérieur', h:'Des pièces plus chaudes, sans toucher à votre façade.',
+  p:'Nous posons un isolant performant le long de vos murs donnant sur l\'extérieur, fermé par des plaques de plâtre prêtes à peindre. Rapide, économique et réalisable pièce par pièce.',
+  ben:[['euro','La solution la plus économique','Le meilleur rapport coût-économies pour isoler vos murs.'],['warm','Des pièces qui chauffent vite','Le mur n\'est plus froid au toucher, le confort arrive tout de suite.'],['stone','Votre façade reste intacte','Idéal pour une maison en pierre, mitoyenne ou en copropriété.'],['room','Pièce par pièce','Les travaux avancent à votre rythme, sans démarche administrative.']],
+  adv:[['euro','Un budget maîtrisé','Moins de matériel et pas d\'échafaudage : c\'est la façon la plus économique d\'isoler vos murs.'],['stone','La façade préservée','Pierre apparente, maison de caractère, mitoyenneté ou copropriété : l\'extérieur ne change pas.'],['key','Aucune démarche d\'urbanisme','L\'aspect extérieur ne change pas : aucune déclaration en mairie.'],['room','À votre rythme','Une pièce, un étage ou toute la maison : vous choisissez par où commencer.'],['clock','Un chantier rapide','Quelques jours suffisent pour une maison, avec des murs livrés prêts à peindre.'],['quiet','Un intérieur plus calme','L\'isolant atténue aussi les bruits venant de l\'extérieur.']],
+  mats:[
+    {n:'Laine minérale sur ossature métallique', c:'#D9C27A', t:'wool', hook:'La plus performante en intérieur.', d:'Une ossature légère remplie de laine de verre, une membrane pare-vapeur et des plaques de plâtre. Des murs droits, isolés et prêts à peindre.', sp:[['Conductivité λ','0,032 W/m.K'],['Épaisseur type','120 mm + plâtre'],['Résistance R','3,75 m².K/W'],['Finition','Plaque de plâtre']]},
+    {n:'Doublage collé isolant + plâtre', c:'#AEB4B8', t:'glued', hook:'Rapide et peu encombrant.', d:'Un panneau qui associe isolant et plaque de plâtre, collé directement sur le mur. Idéal quand on veut aller vite sur des murs sains et droits.', sp:[['Conductivité λ','0,030 W/m.K'],['Épaisseur type','120 + 13 mm'],['Résistance R','4,00 m².K/W'],['Atout','Pose rapide']]},
+    {n:'Laine de bois sur ossature', c:'#B98A55', t:'wood', hook:'Biosourcé et confortable.', d:'Un isolant naturel qui régule l\'humidité et apporte un vrai confort d\'été, posé sur ossature avec pare-vapeur et plâtre.', sp:[['Conductivité λ','0,038 W/m.K'],['Épaisseur type','145 mm'],['Résistance R','3,80 m².K/W'],['Atout','Naturel, confort d\'été']]}
+  ],
+  cmp:{how:'Contre les murs, côté intérieur', space:'Environ 12 à 15 cm par mur isolé', bridges:'Traités au mieux à chaque jonction', facade:'<span class="y">Inchangée</span>', admin:'<span class="y">Aucune démarche</span>', time:'Quelques jours', ideal:'Vous voulez un budget maîtrisé ou garder votre façade'}
+}];
+/* ---------- schéma du procédé de pose ---------- */
+const POSE = {
+  ite:{variants:[['enduit','Sous enduit'],['bardage','Sous bardage']], steps:{
+    enduit:[['Préparation de la façade','Nettoyage, dépose des volets et descentes d\'eau, pose du rail de départ.'],['Pose des panneaux isolants','Collés puis chevillés au mur, joints serrés et décalés.'],['Sous-enduit armé','Un treillis en fibre de verre noyé dans le sous-enduit renforce l\'ensemble.'],['Enduit de finition','La teinte et l\'aspect de votre choix, puis repose des volets et gouttières.']],
+    bardage:[['Préparation de la façade','Nettoyage, dépose des volets et descentes d\'eau.'],['Ossature et isolant','Des montants fixés au mur, remplis d\'isolant.'],['Pare-pluie','Une membrane protège l\'isolant tout en laissant respirer le mur.'],['Bardage','Les lames de finition, posées sur tasseaux avec une lame d\'air ventilée.']]}},
+  iti:{variants:[['ossature','Sur ossature'],['colle','Doublage collé']], steps:{
+    ossature:[['Préparation','Dépose des plinthes, prises et radiateurs, protection des sols.'],['Ossature et isolant','Rails et montants métalliques le long du mur, remplis de laine isolante.'],['Pare-vapeur','Une membrane étanche protège l\'isolant de l\'humidité de la maison.'],['Plaques de plâtre','Vissées sur l\'ossature, joints bandés : des murs neufs prêts à peindre.'],['Finitions','Repose des prises, plinthes et radiateurs ; peinture si vous le souhaitez.']],
+    colle:[['Préparation','Dépose des plinthes, prises et radiateurs, vérification du mur.'],['Plots de colle','Un mortier adhésif appliqué en plots sur le dos des panneaux.'],['Pose des panneaux','Isolant et plâtre en un seul panneau, plaqués et réglés contre le mur.'],['Finitions','Joints bandés, repose des prises, plinthes et radiateurs.']]}}
+};
+const C = {brick:'#C98B6B', mortar:'#E8D2C2', ins:'#9AA1A6', ins2:'#D9C27A', ins3:'#B98A55', render:'#F2EEE6', mesh:'#7E8C96', plaster:'#FBFBF9', wood:'#A8743F', foil:'#7FB2D6'};
+function wallSVG(kind, v, step){
+  // mur maçonné entre x 470 et 560, sol à y 470 ; extérieur à gauche, intérieur à droite
+  const on = n => step >= n ? '' : ' off';
+  let g = `<defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8E8F1"/><stop offset="1" stop-color="#EEF4F7"/></linearGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF3E8"/><stop offset="1" stop-color="#F6E7D4"/></linearGradient>
+    <pattern id="brick" width="46" height="26" patternUnits="userSpaceOnUse"><rect width="46" height="26" fill="${C.mortar}"/><rect x="1" y="1" width="44" height="11" rx="1.5" fill="${C.brick}"/><rect x="-22" y="14" width="44" height="11" rx="1.5" fill="${C.brick}"/><rect x="24" y="14" width="44" height="11" rx="1.5" fill="${C.brick}"/></pattern>
+    <pattern id="eps" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${C.ins}"/><circle cx="4" cy="4" r="1.3" fill="#8A9196"/><circle cx="11" cy="10" r="1.1" fill="#8A9196"/></pattern>
+    <pattern id="wool" width="24" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="16" fill="${C.ins2}"/><path d="M0 8 Q6 2 12 8 T24 8" fill="none" stroke="#C4A85E" stroke-width="2"/></pattern>
+    <pattern id="woolw" width="24" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="16" fill="${C.ins2}"/><path d="M0 8 Q6 2 12 8 T24 8" fill="none" stroke="#C4A85E" stroke-width="2"/></pattern>
+    <pattern id="meshp" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E9ECEC"/><path d="M0 0L8 8M8 0L0 8" stroke="${C.mesh}" stroke-width=".8"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E4572E"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E4572E"/></marker>
+  </defs>
+  <rect x="0" y="0" width="470" height="470" fill="url(#sky)"/>
+  <rect x="560" y="0" width="440" height="470" fill="url(#room)"/>
+  <rect x="0" y="470" width="1000" height="50" fill="#D9DED8"/><rect x="560" y="462" width="440" height="8" fill="#C9A77E"/>
+  <text x="140" y="44" font-family="Poppins" font-weight="600" font-size="20" fill="#174A65">Extérieur</text>
+  <text x="${kind === 'ite' ? 870 : 890}" y="44" text-anchor="end" font-family="Poppins" font-weight="600" font-size="20" fill="#9A4A16">Intérieur</text>
+  <rect x="470" y="20" width="90" height="450" fill="url(#brick)"/>
+  <text x="515" y="500" text-anchor="middle" font-family="Inter" font-size="15" fill="#4A5157">Mur existant</text>`;
+  const labels = [];
+  const L = (n, x1, y1, x2, y2, t, anchor) => labels.push(`<g class="lbl${on(n)}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#174A65" stroke-width="1.2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="#174A65"/><g transform="translate(${x2} ${y2})"><circle r="16" fill="#174A65"/><text y="5.5" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="16" fill="#fff">${n}</text><text x="${anchor === 'end' ? -23 : 23}" y="6" text-anchor="${anchor || 'start'}" font-family="Inter" font-weight="600" font-size="19" fill="#1E2328">${t}</text></g></g>`);
+  if (kind === 'ite') {
+    if (v === 'enduit') {
+      g += `<g class="ly fromL${on(1)}"><rect x="455" y="458" width="15" height="6" fill="#6B7378"/></g>
+      <g class="ly fromL${on(2)}"><rect x="466" y="20" width="4" height="438" fill="#D7D2C8"/><rect x="398" y="20" width="68" height="438" fill="url(#eps)"/>${[70,170,270,370].map(y => `<path d="M398 ${y}h80" stroke="#F4F4F2" stroke-width="3"/><circle cx="398" cy="${y}" r="6" fill="#F4F4F2"/>`).join('')}<path d="M398 120h68M398 220h68M398 320h68M398 420h68" stroke="#80878C" stroke-width="1"/></g>
+      <g class="ly fromL${on(3)}"><rect x="391" y="20" width="7" height="438" fill="url(#meshp)"/></g>
+      <g class="ly fromL${on(4)}"><rect x="384" y="20" width="7" height="438" fill="${C.render}"/><rect x="384" y="20" width="2" height="438" fill="#E2DCCF"/></g>`;
+      L(1, 462, 461, 372, 430, 'Rail de départ', 'end'); L(2, 430, 160, 372, 130, 'Isolant (12 à 16 cm)', 'end'); L(3, 394, 250, 372, 230, 'Sous-enduit + treillis', 'end'); L(4, 387, 340, 372, 330, 'Enduit de finition', 'end');
+    } else {
+      g += `<g class="ly fromL${on(1)}"><rect x="455" y="458" width="15" height="6" fill="#6B7378"/></g>
+      <g class="ly fromL${on(2)}"><rect x="400" y="20" width="70" height="438" fill="url(#wool)"/>${[20,150,280,410].map(y => `<rect x="400" y="${y}" width="70" height="10" fill="#B88A55"/>`).join('')}</g>
+      <g class="ly fromL${on(3)}"><rect x="396" y="20" width="4" height="438" fill="#4E6E83"/></g>
+      <g class="ly fromL${on(4)}">${[40,140,240,340].map(y => `<rect x="388" y="${y}" width="8" height="60" fill="#8B5E34"/>`).join('')}<rect x="370" y="20" width="14" height="438" fill="${C.wood}"/>${Array.from({length:18}, (_,i) => `<path d="M370 ${32+i*24}h14" stroke="#8B5E34" stroke-width="1.5"/>`).join('')}</g>`;
+      L(1, 462, 461, 372, 430, 'Préparation', 'end'); L(2, 435, 200, 372, 130, 'Ossature + isolant', 'end'); L(3, 398, 260, 372, 230, 'Pare-pluie', 'end'); L(4, 377, 340, 372, 330, 'Bardage ventilé', 'end');
+    }
+  } else {
+    if (v === 'ossature') {
+      g += `<g class="ly fromR${on(1)}"><rect x="562" y="452" width="20" height="10" fill="#C9A77E" opacity=".0"/><path d="M566 462h60" stroke="#9AA4AA" stroke-width="4"/><path d="M566 24h60" stroke="#9AA4AA" stroke-width="4"/></g>
+      <g class="ly fromR${on(2)}"><rect x="566" y="26" width="60" height="434" fill="url(#woolw)"/>${[26].map(()=>'').join('')}<rect x="616" y="26" width="6" height="434" fill="#B9C1C6"/><rect x="566" y="26" width="3" height="434" fill="#B9C1C6"/></g>
+      <g class="ly fromR${on(3)}"><rect x="626" y="22" width="3" height="440" fill="${C.foil}" opacity=".9"/></g>
+      <g class="ly fromR${on(4)}"><rect x="629" y="22" width="12" height="440" fill="${C.plaster}" stroke="#DADDE0"/></g>
+      <g class="ly fromR${on(5)}"><rect x="641" y="446" width="8" height="16" fill="#fff" stroke="#DADDE0"/><rect x="641" y="300" width="6" height="22" rx="2" fill="#fff" stroke="#C9CDD0"/></g>`;
+      L(1, 596, 462, 400, 440, 'Rails au sol et au plafond', 'end'); L(2, 596, 160, 400, 120, 'Ossature + laine isolante', 'end'); L(3, 627, 240, 400, 200, 'Pare-vapeur', 'end'); L(4, 635, 300, 400, 280, 'Plaque de plâtre', 'end'); L(5, 645, 311, 400, 360, 'Prises, plinthes, peinture', 'end');
+    } else {
+      g += `<g class="ly fromR${on(1)}"><path d="M566 462h4" stroke="#9AA4AA" stroke-width="2"/></g>
+      <g class="ly fromR${on(2)}">${[60,150,240,330,420].map(y => `<ellipse cx="567" cy="${y}" rx="5" ry="14" fill="#BDB6AA"/>`).join('')}</g>
+      <g class="ly fromR${on(3)}"><rect x="572" y="22" width="52" height="440" fill="url(#eps)"/><rect x="624" y="22" width="12" height="440" fill="${C.plaster}" stroke="#DADDE0"/></g>
+      <g class="ly fromR${on(4)}"><rect x="636" y="446" width="8" height="16" fill="#fff" stroke="#DADDE0"/><rect x="636" y="300" width="6" height="22" rx="2" fill="#fff" stroke="#C9CDD0"/></g>`;
+      L(1, 568, 462, 400, 440, 'Préparation', 'end'); L(2, 567, 150, 400, 130, 'Plots de colle', 'end'); L(3, 600, 250, 400, 230, 'Panneau isolant + plâtre', 'end'); L(4, 640, 311, 400, 330, 'Finitions', 'end');
+    }
+  }
+  // flux de chaleur : avant travaux, la chaleur traverse ; après, elle reste dedans
+  const done = step >= POSE[kind].steps[v].length;
+  g += `<g class="heat">${done
+    ? [130,250,370].map(y => `<path class="flow" d="M900 ${y} C 800 ${y-10}, 720 ${y-10}, 690 ${y}" fill="none" stroke="#E4572E" stroke-width="4" marker-end="url(#ah)"/><path class="flow" d="M690 ${y+14} C 730 ${y+30}, 820 ${y+30}, 880 ${y+24}" fill="none" stroke="#E4572E" stroke-width="3" opacity=".55" marker-end="url(#ab)"/>`).join('')
+    : [130,250,370].map(y => `<path class="flow" d="M900 ${y} C 760 ${y}, 560 ${y}, ${kind === 'ite' ? 160 : 160} ${y}" fill="none" stroke="#E4572E" stroke-width="${step ? 3 : 4}" opacity="${step ? .45 : .9}" marker-end="url(#ah)"/>`).join('')}</g>`;
+  return g + labels.join('');
+}
+function poseBlock(kind){
+  const P = POSE[kind];
+  const n = Math.max(...Object.values(P.steps).map(x => x.length));
+  return `<div class="pscroll" data-kind="${kind}" style="--n:${n}"><div class="pose"><div class="hd"><div><span class="k">Le procédé de pose</span><h3>Comment nous isolons vos murs, étape par étape</h3></div>
+    <div class="ctl"><div class="seg" role="group" aria-label="Variante">${P.variants.map(([v,l],i) => `<button type="button" data-v="${v}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+    <span class="hintscroll">${I('<path d="M12 5v14M6 13l6 6 6-6"/>')}Faites défiler pour dérouler la pose</span></div>
+    <div class="pbar"><i></i></div></div>
+    <div class="pleft"><div class="wfig"><svg class="wall" viewBox="${kind === 'ite' ? '120 10 770 510' : '140 10 770 510'}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Coupe du mur pendant la pose de l'isolation"></svg></div>
+      <div class="temp"><span>Côté intérieur, le mur est à <b class="tw">≈ 14 °C</b></span><span class="hot">Chaleur qui s'échappe <b class="tl">Élevée</b></span></div></div>
+    <div class="pstep"><span class="snum"></span><ol></ol></div></div></div>`;
+}
+function initPose(wrap){
+  const el = wrap.querySelector('.pose'), kind = wrap.dataset.kind, P = POSE[kind], svg = el.querySelector('svg.wall'), ol = el.querySelector('ol');
+  let v = P.variants[0][0], step = -1;
+  const N = () => P.steps[v].length;
+  const draw = force => {
+    const st = P.steps[v], s2 = Math.min(stepFromScroll(), st.length);
+    if (s2 === step && !force) return; step = s2;
+    svg.innerHTML = wallSVG(kind, v, step);
+    ol.innerHTML = st.map(([b,t],i) => `<li class="${step === i+1 ? 'cur' : ''}"><button type="button" data-i="${i+1}" aria-pressed="${step === i+1}" class="${step > i+1 ? 'done' : ''}"><i>${i+1}</i><b>${esc(b)}</b>${esc(t)}</button></li>`).join('');
+    el.querySelector('.snum').textContent = step ? `Étape ${step} sur ${st.length}` : 'Avant les travaux';
+    const full = step >= st.length;
+    el.querySelector('.tw').textContent = full ? '≈ 19 °C' : step ? '…' : '≈ 14 °C';
+    el.querySelector('.tl').textContent = full ? 'Fortement réduite' : step ? 'En cours…' : 'Élevée';
+    el.querySelector('.pbar i').style.width = (step / st.length * 100) + '%';
+    el.querySelector('.hintscroll').style.opacity = full ? 0 : 1;
+    // l'étape en cours reste visible dans la colonne de droite
+    const box = el.querySelector('.pstep'), cur = ol.querySelector('li.cur');
+    if (box.scrollHeight > box.clientHeight + 2) box.scrollTo({top: cur ? cur.offsetTop - box.offsetTop - 8 : 0, behavior:'smooth'});
+  };
+  // progression : la section reste fixe à l'écran, le défilement fait avancer les étapes
+  function stepFromScroll(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && wrap.classList.contains('static')) return N();
+    const r = wrap.getBoundingClientRect(), span = wrap.offsetHeight - el.offsetHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -(r.top - stickTop()) / span)) : 1;
+    return Math.min(N(), Math.floor(p * (N() + 1)));
+  }
+  const stickTop = () => parseFloat(getComputedStyle(el).top) || 0;
+  const goto = i => { const span = wrap.offsetHeight - el.offsetHeight, top = wrap.getBoundingClientRect().top + scrollY - stickTop();
+    scrollTo({top: top + span * (i + .5) / (N() + 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  el.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; v = b.dataset.v; el.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    // on repart de zéro : retour au début de la séquence
+    const top = wrap.getBoundingClientRect().top + scrollY - stickTop();
+    scrollTo({top, behavior:'auto'}); step = -1; draw(true); });
+  ol.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goto(+b.dataset.i); });
+  let raf; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => draw()); }, {passive:true});
+  addEventListener('resize', () => draw(true));
+  draw(true);
+}
+/* ---------- maison : où part la chaleur ---------- */
+const LOSS = [['Toiture','25 à 30 %',28,'roof'],['Murs','20 à 25 %',23,'walls'],['Air et ventilation','20 à 25 %',22,'air'],['Fenêtres','10 à 15 %',13,'win'],['Planchers bas','7 à 10 %',9,'floor']];
+function houseBlock(){
+  return `<div class="house"><div><span class="k">Où part la chaleur ?</span><h3>Les murs, une des premières sources de pertes.</h3>
+    <p>Dans une maison non isolée, environ un quart de la chaleur s'échappe par les murs. Les isoler, c'est garder cette chaleur chez vous.</p>
+    <div class="seg" role="group" aria-label="Affichage" style="display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px"><button type="button" class="hb" data-h="0" aria-pressed="true" style="border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer">Murs non isolés</button><button type="button" class="hb" data-h="1" aria-pressed="false" style="border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer">Murs isolés</button></div>
+    <div class="bars">${LOSS.map(([n,t,p,k]) => `<div class="${k === 'walls' ? 'on' : ''}" data-k="${k}"><span>${n}</span><i><em style="width:${p*3}%"></em></i><b>${t}</b></div>`).join('')}</div>
+    <p style="font-size:12.5px;color:var(--mute);margin-top:10px">Répartition indicative des pertes de chaleur d'une maison individuelle non isolée (source : ADEME).</p></div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="Pertes de chaleur d'une maison"></svg></div>`;
+}
+function houseSVG(ins){
+  const hot = '#E4572E', ok = '#94C11F';
+  const arrow = (x1,y1,x2,y2,w,c,o) => `<path class="flow" d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${w}" opacity="${o}" fill="none" marker-end="url(#hm${c === hot ? 'h' : 'g'})"/>`;
+  return `<defs><marker id="hmh" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${hot}"/></marker><marker id="hmg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ok}"/></marker>
+    <linearGradient id="hin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDEBD8"/><stop offset="1" stop-color="#F9DCC0"/></linearGradient></defs>
+    <rect width="600" height="440" fill="#F2F6F8" rx="18"/>
+    <path d="M110 190 L300 70 L490 190" fill="#3C4A52"/>
+    <rect x="140" y="190" width="320" height="200" fill="url(#hin)"/>
+    <rect x="${ins ? 126 : 132}" y="186" width="${ins ? 14 : 8}" height="208" fill="${ins ? ok : '#C98B6B'}"/><rect x="460" y="186" width="${ins ? 14 : 8}" height="208" fill="${ins ? ok : '#C98B6B'}"/>
+    <rect x="180" y="230" width="70" height="60" fill="#CFE3EE" stroke="#174A65" stroke-width="3"/><rect x="350" y="230" width="70" height="60" fill="#CFE3EE" stroke="#174A65" stroke-width="3"/>
+    <rect x="270" y="300" width="56" height="90" fill="#8B5E34"/>
+    <rect x="100" y="390" width="400" height="12" fill="#9AA1A6"/>
+    <text x="300" y="168" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="15" fill="#fff">25 à 30 %</text>
+    ${arrow(300,120,300,40,6,hot,.8)}
+    ${ins ? arrow(110,300,84,300,3,ok,.9) + arrow(490,300,516,300,3,ok,.9) : arrow(130,260,40,250,9,hot,.95) + arrow(130,330,40,340,9,hot,.95) + arrow(470,260,560,250,9,hot,.95) + arrow(470,330,560,340,9,hot,.95)}
+    <text x="${ins ? 70 : 30}" y="${ins ? 290 : 230}" font-family="Poppins" font-weight="600" font-size="15" fill="${ins ? '#4E7410' : hot}">${ins ? 'Murs isolés' : 'Murs : 20 à 25 %'}</text>
+    ${arrow(215,230,215,200,3,hot,.6)}${arrow(385,230,385,200,3,hot,.6)}
+    ${arrow(300,402,300,430,4,hot,.6)}`;
+}
+function initHouse(el){
+  const svg = el.querySelector('svg'); let ins = 0;
+  const draw = () => { svg.innerHTML = houseSVG(ins); el.querySelectorAll('.hb').forEach(b => { const on = +b.dataset.h === ins; b.setAttribute('aria-pressed', String(on)); b.style.background = on ? 'var(--blue)' : 'none'; b.style.color = on ? '#fff' : 'var(--soft)'; });
+    const w = el.querySelector('.bars [data-k="walls"]'); w.querySelector('em').style.width = ins ? '9%' : '69%'; w.querySelector('b').textContent = ins ? 'Réduites' : '20 à 25 %'; w.querySelector('em').style.background = ins ? '#94C11F' : ''; };
+  el.addEventListener('click', e => { const b = e.target.closest('.hb'); if (!b) return; ins = +b.dataset.h; draw(); });
+  draw();
+}
+/* ---------- film ITE (séquence d'images de l'accueil) ---------- */
+function initFilm(fig){
+  const img = fig.querySelector('.film'); if (!img) return;
+  const N = 49, src = i => `/f/ite/${String(i).padStart(3,'0')}.jpg`, cache = [];
+  let loaded = false, raf;
+  const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const im = new Image(); im.src = src(i); cache.push(im); } };
+  const play = () => { load(); cancelAnimationFrame(raf); const t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 5200;
+    const tick = t => { const k = D ? Math.min(1, (t - t0) / D) : 1, e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2; const i = Math.round(e * (N - 1)); if (cache[i] && cache[i].complete) img.src = cache[i].src; if (k < 1) raf = requestAnimationFrame(tick); };
+    setTimeout(() => raf = requestAnimationFrame(tick), 400); };
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { play(); io.disconnect(); } }), {threshold:.5});
+  io.observe(fig);
+  fig.querySelector('.replay').addEventListener('click', play);
+}
+/* ---------- textures des isolants ---------- */
+function SW(t, c){
+  const id = 'p' + Math.random().toString(36).slice(2, 8);
+  const pat = {
+    eps:`<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c}"/><circle cx="4" cy="5" r="1.6" fill="#7F868B"/><circle cx="12" cy="12" r="1.3" fill="#7F868B"/><circle cx="13" cy="3" r="1" fill="#B4BABE"/></pattern>`,
+    wool:`<pattern id="${id}" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="${c}"/><path d="M0 7 Q7 0 14 7 T28 7" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern>`,
+    rock:`<pattern id="${id}" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="${c}"/><path d="M0 3h20M0 7h20" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/><path d="M4 0v10M13 0v10" stroke="rgba(255,255,255,.18)"/></pattern>`,
+    wood:`<pattern id="${id}" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="${c}"/><path d="M0 3 Q12 1 24 3M0 8 Q12 10 24 8" fill="none" stroke="rgba(60,30,0,.25)" stroke-width="1.4"/></pattern>`,
+    board:`<pattern id="${id}" width="34" height="64" patternUnits="userSpaceOnUse"><rect width="34" height="64" fill="${c}"/><path d="M33 0v64" stroke="rgba(60,30,0,.35)" stroke-width="2"/><path d="M6 0 Q10 32 6 64M20 0 Q16 32 20 64" stroke="rgba(60,30,0,.15)" fill="none"/></pattern>`,
+    glued:`<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c}"/><circle cx="5" cy="5" r="1.5" fill="#888F94"/><circle cx="12" cy="11" r="1.2" fill="#888F94"/></pattern>`
+  }[t];
+  const cap = t === 'glued' ? '<rect x="0" y="48" width="100%" height="16" fill="#FBFBF9"/>' : '';
+  return `<svg width="100%" height="64" aria-hidden="true"><defs>${pat}</defs><rect width="100%" height="64" fill="url(#${id})"/>${cap}</svg>`;
+}
+/* ---------- aides ---------- */
+const AID = {cee:{H1:1600, H2:1300, H3:880}, prix:13.8};
+const perM2 = Math.floor(AID.cee.H1 * AID.prix / 100) / 10; // € par m², foyer modeste en zone H1
+const AIDE = () => `<div class="aides"><div class="calc"><div class="lbl">Les aides pour cette solution</div>${URG()}
+    <div class="r"><span class="op"></span><span class="nm">Prime énergie (CEE)<small>par m² d'isolant posé</small></span><span class="up">jusqu'à</span><b>${String(perM2).replace('.', ',')} €/m²</b></div>
+    <div class="per">Soit environ 2 200 € pour 100 m² de murs isolés, plus une TVA réduite à 5,5 %.</div></div>
+  <div class="cta"><a class="btn b-green" href="/simulateur?produit=${PAGE === 'hub' ? 'ite' : PAGE}">Calculer mes aides</a><a class="btn b-wline" href="/#fin">Être contacté</a></div>
+  <p class="note">Montant maximal pour un foyer aux revenus modestes ou très modestes, logement de plus de 2 ans dans les zones climatiques les plus froides. Le même barème s'applique par l'extérieur et par l'intérieur. La prime est déduite directement de notre offre. Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>`;
+/* ---------- rendu ---------- */
+const cardHTML = s => `<article class="card" data-id="${s.id}"><div class="ph"><img src="${s.img}" alt="${esc(s.name)}" loading="eager"></div>
+  <div class="tx"><h2><a class="cover" href="${URL_OF[s.id]}">${s.name}</a></h2><p>${esc(s.card)}</p>${URG()}
+  <div class="aid"><span>Aides : Prime énergie (CEE)</span><a class="sim" href="/simulateur?produit=${s.id}">Estimer mes aides</a></div>
+  <span class="go">Découvrir la solution →</span></div></article>`;
+const cards = document.getElementById('cards');
+if (cards) cards.innerHTML = S.filter(s => PAGE === 'hub' || s.id !== PAGE).map(cardHTML).join('') + (PAGE === 'hub' ? '' : `<article class="card"><div class="ph"><img src="/sol-pac-ext.jpg" alt="Pompe à chaleur" loading="lazy"></div><div class="tx"><h2><a class="cover" href="/chauffage">Nos solutions de chauffage</a></h2><p>Pompe à chaleur air/eau, air/air, chauffe-eau thermodynamique : une maison bien isolée se chauffe avec un équipement plus petit, donc moins cher.</p><div class="aid"><span>Aides : Prime énergie (CEE) avec Coup de pouce</span></div><span class="go">Découvrir nos solutions →</span></div></article>`);
+const sub = document.getElementById('sub');
+if (sub) sub.innerHTML = S.map(s => `<a href="${URL_OF[s.id]}"${s.id === PAGE ? ' aria-current="page"' : ''}>${s.name}</a>`).join('');
+const ch = document.getElementById('chapters');
+if (ch) { const s = S.find(x => x.id === PAGE); ch.innerHTML = `<section class="ch" id="${s.id}"><div class="wrap">
+  <div class="lead"><div><span class="k">${s.k}</span><h1>${esc(s.h)}</h1><p>${esc(s.p)}</p>${URG()}
+    <ul class="ben">${s.ben.map(([ic,b,t]) => `<li>${I(IC[ic])}<span><b>${esc(b)}</b>${esc(t)}</span></li>`).join('')}</ul></div>
+    <figure><img src="${s.img}" alt="${esc(s.name)}"><figcaption>${s.id === 'ite' ? 'Panneaux isolants chevillés, puis sous-enduit armé et enduit de finition' : 'Ossature, isolant et pare-vapeur avant les plaques de plâtre'}</figcaption><span class="tag" aria-hidden="true"></span></figure></div>
+  <div class="adv"><span class="k">Les avantages du procédé</span><h3>Pourquoi choisir l'isolation ${s.id === 'ite' ? 'par l\'extérieur' : 'par l\'intérieur'}</h3><ul>${s.adv.map(([ic,b,t]) => `<li>${I(IC[ic])}<b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
+  ${poseBlock(s.id)}
+  <div class="mats"><span class="k">Exemples de solutions que nous posons</span><h3>Des isolants choisis pour votre maison</h3><div class="grid">${s.mats.map(m => `<article class="mcard"><div class="sw">${SW(m.t, m.c)}</div><h4>${esc(m.n)}</h4><p class="hk">${esc(m.hook)}</p><p class="ds">${esc(m.d)}</p><dl>${m.sp.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`).join('')}</div>
+    <p class="pnote">Épaisseurs données à titre d'exemple : toutes nos solutions atteignent une résistance thermique R d'au moins 3,7 m².K/W, la performance exigée pour les aides.</p></div>
+  ${AIDE()}
+</div></section>`;
+  document.querySelectorAll('.pscroll').forEach(initPose);
+  document.querySelectorAll('.lead figure').forEach(initFilm);
+}
+const hs = document.getElementById('house'); if (hs) { hs.innerHTML = houseBlock(); initHouse(hs.firstElementChild); }
+const ab = document.getElementById('aideshub'); if (ab) ab.innerHTML = AIDE();
+const tbl = document.getElementById('tbl');
+if (tbl) { const rows = [['Où est posé l\'isolant','how'],['Surface habitable','space'],['Ponts thermiques','bridges'],['Façade','facade'],['Démarches','admin'],['Durée des travaux','time'],['Idéale si','ideal'],['Aides','aid']];
+  const val = (s,k) => k === 'aid' ? 'Prime énergie (CEE), jusqu\'à ' + String(perM2).replace('.', ',') + ' €/m²' : s.cmp[k];
+  const draw = () => { const small = matchMedia('(max-width:640px)').matches;
+    tbl.innerHTML = small ? `<tbody>${S.map(s => `<tr><th scope="row">${s.name}</th>${rows.map(([l,k]) => `<td data-l="${esc(l)}">${val(s,k)}</td>`).join('')}</tr>`).join('')}</tbody>`
+      : `<thead><tr><th scope="col">Critère</th>${S.map(s => `<th scope="col">${s.name}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,k]) => `<tr><th scope="row">${l}</th>${S.map(s => `<td>${val(s,k)}</td>`).join('')}</tr>`).join('')}</tbody>`; };
+  draw(); addEventListener('resize', draw); }
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  document.querySelectorAll('.card').forEach(x => x.classList.toggle('hl', x.dataset.id === c.dataset.to));
+  setTimeout(() => { location.href = URL_OF[c.dataset.to]; }, 350);
+}));
+}
+</script>
+</Base>

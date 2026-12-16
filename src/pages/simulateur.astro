@@ -1,0 +1,681 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title={"Simulateur d'aides : estimez vos primes en 2 minutes | Pyramide Énergie"} description={"Estimez gratuitement vos aides pour une pompe à chaleur, l'isolation ou la ventilation : Prime énergie (CEE), Coup de pouce, TVA à 5,5 %. Résultat immédiat."} section="sim" tri>
+  <style is:inline slot="head">
+/* VOICE: simple, rassurant, rapide ; une question à la fois
+   IDEA: la maison du film devient le tableau de bord de vos aides
+   PICTURE: le panneau de droite (la maison + le montant) qui s'affine à chaque réponse
+   COLOUR and TYPE: fond #F7F8F8, vert Pyramide #94C11F, bleu pétrole #174A65 ; Poppins + Inter
+   LAYOUT: question à gauche, estimation en direct à droite ; barre d'estimation en bas sur mobile */
+:root{color-scheme:light;--bg:#F7F8F8;--ink:#1E2328;--soft:#4A5157;--mute:#6B7378;--green:#94C11F;--green-d:#4E7410;--green-l:#EEF4DF;--blue:#174A65;--blue-2:#1F5A7A;--line:#E3E7DD}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:background .2s,border-color .2s,opacity .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-green{background:var(--green);color:#16200A}.b-green:hover{background:#86B01A}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{background:transparent;border:1px solid #C9D3D8;color:var(--blue)}.b-line:hover{border-color:var(--blue)}
+.btn[disabled]{opacity:.4;cursor:default}
+.tri{position:fixed;top:0;right:0;border-top:110px solid var(--green);border-left:110px solid transparent;z-index:15;pointer-events:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,248,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px;flex-wrap:wrap}
+.logo img{height:58px;width:auto;display:block}
+.nav{display:flex;gap:26px;flex-wrap:wrap;margin-left:auto;font-weight:500;font-size:15px;margin-right:clamp(0px,5vw,66px)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--green-d)}
+/* simulateur */
+.sim{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(16px,2.4vh,32px) 24px;align-items:start}
+.head{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.k{font-weight:600;color:var(--green-d);font-size:15px}
+.head h1{font-size:clamp(26px,2.5vw,38px);font-weight:700;letter-spacing:-.02em}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:clamp(12px,2vh,22px)}
+.bar{flex:1;height:4px;border-radius:4px;background:#E1E6E9;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .5s}
+.prog span{font-size:14px;color:var(--mute);white-space:nowrap}
+.back{background:none;border:0;cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;padding:8px 0;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.back[hidden]{display:none}
+.q{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q h2{font-size:clamp(22px,1.9vw,28px);font-weight:600;margin-bottom:8px}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--green-l);color:#34500A;border-radius:14px;padding:9px 14px;font-size:14px;margin:4px 0 clamp(12px,2vh,20px);max-width:44em}
+.hint svg{flex:none;width:18px;height:18px;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:clamp(100px,15vh,128px);padding:18px 12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:18px;cursor:pointer;text-align:center;font-weight:500;font-size:15.5px;line-height:1.3;transition:border-color .2s,box-shadow .2s,transform .2s}
+.opt:hover{border-color:#B9C6CD;transform:translateY(-2px);box-shadow:0 10px 24px -18px rgba(23,74,101,.45)}
+.opt svg{width:34px;height:34px;color:var(--blue)}
+.opt .big{font:600 26px Poppins,sans-serif;color:var(--blue)}
+.opt small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.opt::after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid #C9D3D8;background:#fff}
+.opt[aria-pressed=true]{border:2px solid var(--blue);box-shadow:0 10px 24px -16px rgba(23,74,101,.55)}
+.opt[aria-pressed=true]::after{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2316200A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.wide .opts{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.fam+.fam{margin-top:18px}.fam h3{font:600 15px Inter,sans-serif;color:var(--green-d);margin:0 0 10px;display:flex;align-items:center;gap:10px}.fam h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.next{margin-top:clamp(14px,2.4vh,24px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* surface */
+.surf{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px 24px;max-width:620px}
+.surf .val{display:flex;align-items:baseline;gap:8px;font:700 46px/1 Poppins,sans-serif;color:var(--blue);margin-bottom:12px}
+.surf .val small{font:500 18px Inter,sans-serif;color:var(--mute)}
+.surf .val input{width:2.3em;font:inherit;color:inherit;border:0;border-bottom:2px dashed #C9D3D8;background:none;padding:0;text-align:left}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+/* adresse */
+.addr{position:relative;max-width:620px}
+.addr label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.addr input{width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:16px;padding:0 18px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
+.addr input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(23,74,101,.12)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -20px rgba(23,74,101,.4);list-style:none;margin:0;padding:6px;z-index:5;max-height:320px;overflow:auto}
+.sugg[hidden]{display:none}
+.sugg li{padding:11px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.sugg li b{font-weight:600;color:var(--blue);white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--green-l)}
+.picked{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:#fff;border:1.5px solid var(--green);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.picked[hidden]{display:none}
+.picked svg{width:18px;height:18px;color:var(--green-d)}
+.empty{margin-top:10px;font-size:14px;color:var(--mute)}
+/* foyer */
+.step{display:flex;align-items:center;gap:14px;margin:0 0 clamp(12px,2vh,22px)}
+.step button{width:48px;height:48px;border-radius:14px;border:1.5px solid #C9D3D8;background:#fff;font-size:22px;cursor:pointer;color:var(--blue)}
+.step output{min-width:64px;text-align:center;font:700 32px Poppins,sans-serif;color:var(--blue)}
+.step span{color:var(--mute);font-size:15px}
+.sub{font:600 17px Poppins,sans-serif;margin:0 0 10px}
+.inc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.inc .opt{min-height:100px;padding-top:30px}
+/* panneau */
+.panel{position:sticky;top:96px;background:var(--blue);color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(23,74,101,.8)}
+.ph{position:relative;height:clamp(110px,22vh,200px);background:#0F3346 url(/env.jpg) center 60%/cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,74,101,0) 35%,var(--blue))}
+.ph .tag{position:absolute;left:18px;top:16px;z-index:1;background:rgba(255,255,255,.92);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px}
+.pb{padding:0 26px 22px;display:flex;flex-direction:column;gap:10px;margin-top:-28px;position:relative;z-index:1}
+.pb .lbl{font-size:15px;color:#C9DCE6}
+.amt{font:700 clamp(36px,3.6vw,52px)/1 Poppins,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.amt small{font:500 .38em Inter,sans-serif;color:#C9DCE6;display:block;letter-spacing:0;margin-bottom:6px}
+.prec{display:flex;flex-direction:column;gap:6px}
+.prec .bar{background:rgba(255,255,255,.16)}
+.prec span{font-size:13.5px;color:#C9DCE6}
+.recap{list-style:none;margin:2px 0 0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:2px}
+.recap li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:3px 0}
+.recap li span{color:#A9C3D1}
+.recap li button{background:none;border:0;padding:0;color:#fff;font-weight:600;cursor:pointer;text-align:right;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.recap .none{color:#A9C3D1;font-size:14px}
+/* résultat */
+.res{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;top:0;right:0;border-top:70px solid var(--green);border-left:70px solid transparent}
+.res .total{font:700 clamp(44px,5vw,72px)/1 Poppins,sans-serif;color:var(--blue);letter-spacing:-.03em;white-space:nowrap}
+.res h2{font-size:clamp(24px,2.4vw,32px);font-weight:600}
+.res p{margin:0;color:var(--soft);font-size:16px;max-width:38em}
+.fin100{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--blue);color:#fff;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14.5px}.fin100 svg{width:18px;height:18px;color:var(--green)}
+.badge{display:inline-flex;align-self:flex-start;background:var(--green);color:#16200A;border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px}.badge[hidden]{display:none}
+.ph0{display:block;font:600 clamp(20px,1.8vw,26px)/1.25 Poppins,sans-serif;color:rgba(255,255,255,.85);letter-spacing:0}
+.brk{margin:2px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.brk div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.brk dt{font-weight:600;font-size:15px}.brk dt small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.brk dd{margin:0;font:600 17px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
+.res .lede{font-size:15.5px;color:var(--soft)}
+.res .rac{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#F4F7F8;border-radius:14px;padding:12px 16px;max-width:460px}
+.res .rac span{font-weight:600;font-size:15px}.res .rac small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.res .rac b{font:700 22px Poppins,sans-serif;color:var(--blue);white-space:nowrap}.res .rac.z{background:var(--green-l)}.res .rac.z b{color:#3F6408}
+.cond summary{cursor:pointer;font-size:13px;color:var(--mute);list-style:none;display:inline-flex;gap:6px;align-items:center}
+.cond summary::-webkit-details-marker{display:none}.cond summary::after{content:"+";font-weight:700;color:var(--green-d)}.cond[open] summary::after{content:"−"}
+.cond .legal{margin-top:8px!important}
+.incl{display:flex;gap:8px;flex-wrap:wrap}
+.incl span{background:var(--green-l);color:#2F4A08;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.legal{font-size:13px!important;color:var(--mute)!important}
+.urg{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#FFF1E0;color:#8A3B00;border:1px solid #F5C89A;border-radius:999px;padding:6px 14px 6px 12px;font-weight:600;font-size:13.5px;line-height:1.3}
+.urg i{width:9px;height:9px;border-radius:50%;background:#F06A00;flex:none;box-shadow:0 0 0 0 rgba(240,106,0,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,106,0,0)}100%{box-shadow:0 0 0 0 rgba(240,106,0,0)}}
+#urgp:empty{display:none}#urgp .urg{margin-top:2px}
+.opt{position:relative}.otag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;background:#F06A00;color:#fff;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.urg i{animation:none}}
+
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.form[hidden]{display:none}
+.form input{min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:16px Inter,sans-serif;background:var(--bg)}
+.form .full{grid-column:1/-1}
+.form label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--soft)}
+.form label.ck input{min-height:0;width:18px;height:18px;margin-top:3px;accent-color:var(--green)}
+.ok{background:var(--green-l);border-radius:16px;padding:16px 18px;color:#2F4A08;font-weight:500}
+.ok[hidden],.res [hidden]{display:none}
+.restart{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:8px 0;align-self:flex-start;font-size:14.5px}
+/* mobile */
+.mbar{display:none}
+.tel{display:none}
+@media(max-width:900px){
+  .sim{grid-template-columns:minmax(0,1fr)}
+  .panel{display:none}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--blue);color:#fff;border-radius:18px;padding:12px 18px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+  .mbar span{font-size:13.5px;color:#C9DCE6}.mbar b{font:700 22px Poppins,sans-serif;white-space:nowrap}
+  .nav{display:none}
+  .top .wrap{min-height:64px}.logo img{height:40px}.tri{border-top-width:64px;border-left-width:64px}
+  .tel{display:inline-flex;align-items:center;gap:8px;margin-left:auto;margin-right:40px;min-height:42px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.tel svg{width:17px;height:17px}
+  .sim .head{display:none}.first .head{display:flex}.head h1{font-size:28px}
+  .done ~ .mbar,.fin-on .mbar{display:none}
+  .sim{padding-bottom:120px}
+}
+@media(max-width:600px){.opts,.wide .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:118px}.form{grid-template-columns:minmax(0,1fr)}.logo img{height:40px}}
+.done .head{display:none}
+.res h2{font-size:clamp(21px,1.8vw,26px)}
+.res .legal{font-size:12.5px!important}
+.acts .restart{margin-left:6px;align-self:center}
+@media(max-height:760px) and (min-width:901px){.opt{min-height:96px}.wide .opts{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.res .total{font-size:50px}.res{gap:8px;padding:20px 28px}.res h2{font-size:21px}.sim{padding-bottom:12px}.res .next{margin-top:8px}.top .wrap{min-height:64px}.logo img{height:40px}.tri{border-top-width:84px;border-left-width:84px}.panel{top:80px}.head .k{display:none}}
+@media(prefers-reduced-motion:reduce){.q{animation:none}.bar i{transition:none}}
+  </style>
+<main class="wrap sim">
+  <section aria-live="polite" id="main">
+    <div class="head">
+      <span class="k" id="hk">Simulateur d'aides</span>
+      <h1>Vos aides en deux minutes.</h1>
+    </div>
+    <div class="prog"><button class="back" id="back" type="button" hidden>← Retour</button><div class="bar"><i id="pbar"></i></div><span id="pnum"></span></div>
+    <div id="stage"></div>
+  </section>
+  <aside class="panel" aria-label="Votre estimation">
+    <div class="ph"><span class="tag" id="ptag">Votre projet</span></div>
+    <div class="pb">
+      <span class="lbl" id="plbl">Vos aides estimées</span>
+      <div class="amt" id="amt"></div>
+      <span class="badge" id="bdg" hidden>Projet potentiellement financé à 100 %</span><div id="urgp"></div>
+      <div class="prec"><div class="bar"><i id="prec"></i></div><span id="ptxt"></span></div>
+      <ul class="recap" id="recap"></ul>
+    </div>
+  </aside>
+</main>
+<div class="mbar" aria-hidden="true"><span id="mlbl">Vos aides estimées</span><b id="mamt"></b></div>
+<script is:inline>
+{
+/* ============ Paramètres de calcul (à déplacer côté serveur en production) ============ */
+const CFG = {
+  bareme: 'barèmes en vigueur au 11 décembre 2026 (arrêté du 8 décembre 2026)',
+  devisPAC: 13000,                    // devis type Pyramide Énergie, PAC air/eau posée, TTC (TVA 5,5 %) ; toutes nos PAC ont un Etas ≥ 140 %
+  /* PAC air/eau pouvant être financée à 100 % (règle Pyramide Énergie, déc. 2026) :
+     H1 ≥ 90 m² : très modestes et modestes · H1 70–90 m² : très modestes · H2 ≥ 70 m² : très modestes */
+  full100: s => s.produit === 'pac-air-eau' && (
+    (s.zone === 'H1' && s.surface >= 90 && (s.cat === 'tm' || s.cat === 'm')) ||
+    (s.zone === 'H1' && s.surface >= 70 && s.surface < 90 && s.cat === 'tm') ||
+    (s.zone === 'H2' && s.surface >= 70 && s.cat === 'tm')),
+  cee: {
+    base: 109200,                     // BAR-TH-171 maison, Etas ≥ 140 %
+    fSurf: s => s < 70 ? .5 : s < 90 ? .7 : 1,
+    fZone: {H1:1.2, H2:1, H3:.7},
+    /* Coup de pouce Chauffage, arrêté du 8 décembre 2026 (opérations engagées depuis le 11 décembre 2026),
+       remplacement d'une chaudière individuelle charbon / fioul / gaz, résidence principale, modèle agréé :
+       volume × coefficient + forfait ; plafond 800 000 kWh cumac pour les très modestes et modestes */
+    coupDePouce: {tm:5, m:3, i:5, s:5},
+    forfait: {tm:358000, m:358000, i:690000, s:0},
+    plafond: {tm:800000, m:800000, i:Infinity, s:Infinity},
+    prixMWh: {tm:13.8, m:13.8, i:7.3, s:7.3}
+  },
+  /* MaPrimeRénov' par geste : plus aucun forfait pour la PAC air/eau (réservée à la rénovation d'ampleur) */
+  mpr: {forfait:{tm:0, m:0, i:0, s:0}},
+  /* PAC air/air : fiche BAR-TH-129 (v. A27.3). Puissance ≤ 12 kW, SCOP ≥ 3,9. Pas de Coup de pouce, pas de MaPrimeRénov'. */
+  aa: {
+    scop: 4.3,                        // on installe le matériel qui maximise la prime : SCOP ≥ 4,3 (barème supérieur)
+    maison: {lo:{H1:77900, H2:63700, H3:42500}, hi:{H1:80200, H2:65600, H3:43700}},
+    appart: {H1:21300, H2:17400, H3:11600},
+    fSurf: {maison: s => s < 35 ? .3 : s < 60 ? .5 : s < 70 ? .6 : s < 90 ? .7 : s < 110 ? 1 : s <= 130 ? 1.1 : 1.6,
+            appart: s => s < 35 ? .5 : s < 60 ? .7 : s < 70 ? 1 : s < 90 ? 1.2 : s < 110 ? 1.5 : s <= 130 ? 1.9 : 2.5}
+  },
+  /* Ballon thermodynamique : fiche BAR-TH-148 (v. A78.4). Bonification (arrêté du 17 août 2026) : ×7 ménages modestes et très modestes, ×4 autres ménages,
+     si aucun équipement fioul, gaz ou charbon ne produit l'eau chaude après les travaux ; opérations engagées avant le 1er janvier 2027.
+     MaPrimeRénov' par geste : chauffe-eau thermodynamique retiré depuis le 1er septembre 2026 en métropole. */
+  /* Isolation des murs (extérieur ou intérieur) : fiche BAR-EN-102 (v. A65.4), R ≥ 3,7 m².K/W, professionnel RGE.
+     kWh cumac par m² d'isolant selon la zone ; pas de Coup de pouce ; MaPrimeRénov' par geste : murs retirés depuis le 1er janvier 2026.
+     Fiche abrogée au 1er mai 2027 (devis signés jusqu'au 30 avril 2027). */
+  iso: {kwh:{H1:1600, H2:1300, H3:880}, fin:'2027-05-01'},
+  /* Combles et toitures : BAR-EN-101 (v. A64.6), R ≥ 7 combles perdus / R ≥ 6 rampants, kWh cumac par m² ; fiche abrogée au 1er mai 2027 */
+  combles: {kwh:{H1:1700, H2:1400, H3:920}},
+  /* Plancher bas : BAR-EN-103 (v. A64.6), R ≥ 3, kWh cumac par m² ; fiche abrogée au 1er mai 2027 */
+  plancher: {kwh:{H1:1100, H2:890, H3:590}},
+  /* Fenêtres : BAR-EN-104 (v. A54.2), remplacement de fenêtres à simple vitrage, kWh cumac par m² de fenêtre ; opérations engagées avant le 1er juillet 2028 */
+  fenetres: {kwh:{H1:3800, H2:3100, H3:2100}},
+  /* VMC : simple flux hygroréglable BAR-TH-127 (v. A58.6, installation individuelle, caisson basse consommation : R = 0,9 type A, 1 type B)
+     et double flux BAR-TH-125 (v. A54.5, installation individuelle modulée) ; × facteur de surface habitable */
+  vmc: {sf:{H1:31600, H2:25900, H3:17200}, R:{A:.9, B:1}, df:{H1:42000, H2:34400, H3:22900},
+        fSurf: s => s < 35 ? .3 : s < 60 ? .5 : s < 70 ? .6 : s < 90 ? .7 : s < 110 ? 1 : s <= 130 ? 1.1 : 1.6},
+  cet: {
+    kwh: {maison:14700, appart:11800},
+    bonus: {tm:7, m:7, i:4, s:4},
+    bonusFin: '2027-01-01'            // date limite d'engagement (signature du devis) ; à repousser si le dispositif est prolongé
+  },
+  plafonds: { // revenu fiscal de référence, 1 à 5 personnes puis + par personne
+    idf:  {tm:[24031,35270,42357,49455,56580,7116], m:[29253,42933,51564,60208,68877,8663], i:[40851,60051,71846,84562,96817,12257]},
+    autre:{tm:[17363,25393,30540,35676,40835,5151], m:[22259,32553,39148,45735,52348,6598], i:[31185,45842,55196,64550,73907,9357]}
+  }
+};
+const ZONES = {
+  H1:'01 02 03 05 08 10 14 15 19 21 23 25 27 28 38 39 42 43 45 51 52 54 55 57 58 59 60 61 62 63 67 68 69 70 71 73 74 75 76 77 78 80 87 88 89 90 91 92 93 94 95',
+  H2:'04 07 09 12 16 17 18 22 24 26 29 31 32 33 35 36 37 40 41 44 46 47 48 49 50 53 56 64 65 72 79 81 82 84 85 86',
+  H3:'06 11 13 2A 2B 30 34 66 83'
+};
+const ZONE_OF = {}; for (const z in ZONES) ZONES[z].split(' ').forEach(d => ZONE_OF[d] = z);
+const IDF = new Set(['75','77','78','91','92','93','94','95']);
+const FOSSILE = new Set(['fioul','gaz','charbon']);
+/* ============ Outils ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => new Intl.NumberFormat('fr-FR').format(n).replace(/ | /g,' ') + ' €';
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[-'’]/g,' ').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
+const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  maison:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  appart:'<path d="M5 21V4h14v17"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1"/><path d="M3 21h18"/>',
+  cle:'<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/>',
+  bail:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+  loc:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/><path d="M12 16v3"/>',
+  rs:'<circle cx="17" cy="6" r="2.5"/><path d="M2 20l7-9 4 5 3-3 6 7z"/>',
+  fioul:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  gaz:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
+  charbon:'<path d="M4 17l3-6 5-2 6 3 2 5-5 3H8z"/><path d="M9 11l2 4 5-1"/>',
+  elec:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  bois:'<path d="M4 17h16M6 20l12-6M6 14l12 6"/><path d="M12 3c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-3 2-5 1 1 2 2 2 3"/>',
+  pac:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="13" cy="12" r="4"/><path d="M13 8v8M9 12h8M6 8v8"/>',
+  info:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  devis:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h4"/><circle cx="16" cy="17" r="1"/>',
+  tel:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  clim:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M6 10h12M8 16c0 1.5-1 2-1 3M12 16c0 1.5-1 2-1 3M16 16c0 1.5-1 2-1 3"/>',
+  ballon:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 8c1 1.5 2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 1-2.5 2-4z"/>',
+  oui:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  roof:'<path d="M2 12L12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M8 15h8"/>',
+  floor:'<path d="M3 8h18M3 14h18"/><path d="M6 14v6M12 14v6M18 14v6"/>',
+  vmc:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 3-5 4-3s-4 3-4 3c-4 0-5-3-3-4s3 4 3 4c0 4-3 5-4 3s4-3 4-3"/>',
+  win:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+  ite:'<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21V11M17 21V11"/><path d="M3 21h18"/>',
+  iti:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 3v18M8 8h3M8 13h3M8 18h3"/>',
+  non:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M4 4l16 16"/>'
+};
+const PROD = {
+  'pac-air-eau': {url:'/pompe-a-chaleur-air-eau', lbl:'Pompe à chaleur air/eau', court:'PAC air/eau', pour:'une pompe à chaleur air/eau'},
+  'pac-air-air': {url:'/pompe-a-chaleur-air-air', lbl:'Pompe à chaleur air/air', court:'PAC air/air', pour:'une pompe à chaleur air/air'},
+  'ite': {url:'/isolation-murs-exterieur', lbl:'Isolation des murs par l\'extérieur', court:'Murs, par l\'extérieur', pour:'l\'isolation de vos murs par l\'extérieur', iso:true, urg:true, tab:'iso'},
+  'iti': {url:'/isolation-murs-interieur', lbl:'Isolation des murs par l\'intérieur', court:'Murs, par l\'intérieur', pour:'l\'isolation de vos murs par l\'intérieur', iso:true, urg:true, tab:'iso'},
+  'combles': {url:'/isolation-combles', lbl:'Isolation des combles', court:'Combles', pour:'l\'isolation de vos combles', iso:true, urg:true, tab:'combles'},
+  'plancher': {url:'/isolation-planchers', lbl:'Isolation du plancher bas', court:'Plancher bas', pour:'l\'isolation de votre plancher bas', iso:true, urg:true, tab:'plancher'},
+  'vmc': {url:'/ventilation', lbl:'Ventilation (VMC)', court:'Ventilation', pour:'votre ventilation (VMC)'},
+  'fenetres': {url:'/fenetres', lbl:'Fenêtres', court:'Fenêtres', pour:'le remplacement de vos fenêtres', iso:true, tab:'fenetres'},
+  'ballon': {url:'/chauffe-eau-thermodynamique', lbl:'Chauffe-eau thermodynamique', court:'Chauffe-eau thermo.', pour:'un chauffe-eau thermodynamique'}
+};
+const ISO = s => !!(s.produit && PROD[s.produit].iso);
+const M2Q = {
+  ite:['Quelle surface de murs souhaitez-vous isoler ?','Additionnez la surface des murs donnant sur l\'extérieur, fenêtres et portes déduites. Une estimation suffit : un conseiller la mesurera avec vous.','m² de murs à isoler',10,600,300,100,'Murs à isoler'],
+  iti:['Quelle surface de murs souhaitez-vous isoler ?','Additionnez la surface des murs donnant sur l\'extérieur, fenêtres et portes déduites. Une estimation suffit : un conseiller la mesurera avec vous.','m² de murs à isoler',10,600,300,100,'Murs à isoler'],
+  combles:['Quelle surface de combles souhaitez-vous isoler ?','En combles perdus, c\'est à peu près la surface au sol de l\'étage du dessous. Sous rampants, la surface des pans de toiture. Une estimation suffit.','m² de combles',10,400,250,80,'Combles à isoler'],
+  plancher:['Quelle surface de plancher souhaitez-vous isoler ?','C\'est la surface du plafond de votre garage, sous-sol ou vide sanitaire, sous les pièces chauffées. Une estimation suffit.','m² de plancher',10,400,250,60,'Plancher à isoler'],
+  fenetres:['Quelle surface de fenêtres souhaitez-vous remplacer ?','Comptez environ 1,5 m² pour une fenêtre classique et 2,5 m² pour une porte-fenêtre. Une estimation suffit.','m² de fenêtres',1,80,60,12,'Fenêtres']
+};
+const M2 = s => M2Q[s.produit] || M2Q.ite;
+const LOGT = s => s.logement === 'appart' ? 'appartement' : s.logement === 'maison' ? 'maison' : 'logement';
+/* ============ Questions ============ */
+const Q = [
+  {id:'produit', t:'Quels travaux envisagez-vous ?', hint:'Choisissez votre projet : chaque type de travaux a son propre barème d\'aides.', groups:[['Chauffage et eau chaude',['pac-air-eau','pac-air-air','ballon']],['Isolation',['ite','iti','combles','plancher']],['Ventilation et fenêtres',['vmc','fenetres']]], opts:[['pac-air-eau','Pompe à chaleur air/eau','pac'],['pac-air-air','Pompe à chaleur air/air','clim'],['ballon','Chauffe-eau thermodynamique','ballon'],['ite','Isolation des murs par l\'extérieur','ite'],['iti','Isolation des murs par l\'intérieur','iti'],['combles','Isolation des combles','roof'],['plancher','Isolation du plancher bas','floor'],['vmc','Ventilation (VMC)','vmc'],['fenetres','Remplacement de fenêtres','win']]},
+  {id:'logement', t:'Votre projet concerne :', opts:[['maison','Une maison','maison'],['appart','Un appartement','appart']]},
+  {id:'statut', t: s => `Dans ce${s.logement === 'appart' ? 't appartement' : 'tte maison'}, vous êtes :`, opts:[['po','Propriétaire et j\'y habite','cle'],['pb','Propriétaire et je le loue','bail'],['loc','Locataire','loc'],['rs','Propriétaire d\'une résidence secondaire','rs']]},
+  {id:'age', t: s => s.logement === 'appart' ? 'Votre immeuble a été construit il y a :' : 'Votre maison a été construite il y a :', hint:'Cela nous permet de vérifier votre éligibilité aux différentes aides.', opts:[['lt2','<span class="big">&lt; 2 ans</span>'],['mid','<span class="big">2 à 15 ans</span>'],['gt15','<span class="big">+ 15 ans</span>']]},
+  {id:'chauffage', t:'Aujourd\'hui, comment chauffez-vous votre maison ?', hint:'Si vous avez plusieurs modes de chauffage, choisissez le principal.', opts:[['fioul','Chaudière fioul','fioul'],['gaz','Chaudière gaz','gaz'],['charbon','Chaudière charbon','charbon'],['elec','Électrique','elec'],['bois','Bois','bois'],['pac','Pompe à chaleur','pac']], when: s => s.produit === 'pac-air-eau'},
+  {id:'ecs', t:'Après les travaux, votre eau chaude sera produite :', hint:'La prime est bonifiée lorsque plus aucune chaudière fioul, gaz ou charbon ne produit votre eau chaude.', opts:[['seul','Uniquement par le chauffe-eau thermodynamique','oui'],['mixte','Encore en partie par une chaudière fioul, gaz ou charbon','non']], when: s => s.produit === 'ballon'},
+  {id:'vmc', t:'Quel type de ventilation envisagez-vous ?', hint:'Pas d\'inquiétude si vous hésitez : un conseiller vous recommandera la plus adaptée.', opts:[['B','Simple flux hygroréglable (type B)','vmc'],['A','Simple flux hygroréglable (type A)','vmc'],['df','Double flux','vmc']], when: s => s.produit === 'vmc'},
+  {id:'vitrage', t:'Vos fenêtres actuelles sont :', hint:'La Prime énergie finance le remplacement de fenêtres à simple vitrage.', opts:[['simple','En simple vitrage','win'],['double','Déjà en double vitrage','win']], when: s => s.produit === 'fenetres'},
+  {id:'surface', t: s => s.produit === 'vmc' ? 'Quelle est la surface habitable de votre logement ?' : s.produit === 'pac-air-air' ? 'Quelle surface votre pompe à chaleur air/air va-t-elle chauffer ?' : 'Quelle surface votre future pompe à chaleur va-t-elle chauffer ?', hint: s => s.produit === 'vmc' ? 'La surface de tout le logement ventilé. Une estimation suffit.' : s.produit === 'pac-air-air' ? 'Additionnez la surface des pièces équipées d\'une unité murale. Une estimation suffit.' : 'Additionnez la surface des pièces équipées de radiateurs ou d\'un plancher chauffant. Une estimation suffit.', when: s => s.produit !== 'ballon' && !ISO(s) && cee(s) !== false},
+  {id:'murs', t: s => M2(s)[0], hint: s => M2(s)[1], when: s => ISO(s) && cee(s) !== false},
+  {id:'adresse', t: s => `Où se situe votre ${LOGT(s)} ?`, hint:'Votre commune nous indique votre zone climatique et le barème d\'aides qui s\'applique.'},
+  {id:'revenus', t:'Votre foyer', hint:'Nous vous demandons uniquement ce qui sert à calculer vos aides. Rien n\'est enregistré.', when: s => mprPossible(s) !== false || cee(s) !== false},
+  {id:'motif', t:'Pourquoi faites-vous cette simulation ?', opts:[['info','Je me renseigne (budget, primes)','info'],['devis','Je souhaite obtenir un devis','devis'],['conseiller','Je souhaite être contacté par un conseiller','tel']]}
+];
+const QI = id => Q.findIndex(q => q.id === id);
+const TX = (v, s) => typeof v === 'function' ? v(s) : v;
+/* ============ État ============ */
+const S = {personnes:2};
+let hist = [];
+let cur = 0;
+let communes = null, ban = true;
+/* Éligibilité : true / false / undefined (inconnue) */
+function cee(s){
+  if (s.age === 'lt2') return false;                                  // bâtiments existants (plus de 2 ans)
+  if (s.logement === 'appart' && s.produit === 'pac-air-eau') return false;
+  if (s.produit === 'fenetres' && s.vitrage === 'double') return false;  // BAR-EN-104 : remplacement de simple vitrage uniquement
+  return true; // BAR-TH-171 / 129 / 148 : tout statut d'occupation
+}
+function mprPossible(s){
+  return false;                                                       // depuis le 11 décembre 2026 : plus aucun geste du simulateur n'est financé par MaPrimeRénov'
+  if (s.produit && s.produit !== 'pac-air-eau') return false;         // air/air : non éligible ; ballon : retiré du parcours par geste au 1er septembre 2026
+  if (s.logement === 'appart' || s.age === 'lt2') return false;
+  if (s.statut === 'loc' || s.statut === 'rs') return false;
+  if (s.age === 'mid') return false;
+  if (s.statut === undefined || s.age === undefined) return undefined;
+  return true;
+}
+const bonusCETActif = () => new Date() < new Date(CFG.cet.bonusFin);
+const isoActif = () => new Date() < new Date(CFG.iso.fin);
+function urgenceIso(){ return isoActif() ? `<span class="urg"><i></i>Barème actuel de la prime valable jusqu'au 30 avril 2027</span>` : ''; }
+function urgence(){ // pastille « c'est maintenant » : jours restants avant la fin de la bonification ballon
+  if (!bonusCETActif()) return '';
+  const j = Math.ceil((new Date(CFG.cet.bonusFin) - new Date()) / 864e5);
+  return `<span class="urg"><i></i>Prime bonifiée jusqu'au 31 décembre · ${j <= 1 ? 'dernier jour' : `plus que ${j} jours`}</span>`;
+}
+function coupDePouce(s){ // true si la bonification s'applique
+  if (s.produit === 'pac-air-eau') return s.statut !== 'rs' && FOSSILE.has(s.chauffage);
+  if (s.produit === 'ballon') return s.ecs === 'seul' && bonusCETActif();
+  return false;
+}
+function fin100(s){ return CFG.full100(s) && cee(s) === true && coupDePouce(s); }
+function calcul(s){ // s complet sur les champs utiles
+  let ceeE = 0, mpr = 0, kwh = 0;
+  if (cee(s)) {
+    if (s.produit === 'pac-air-eau') {
+      const v = CFG.cee.base * CFG.cee.fSurf(s.surface) * CFG.cee.fZone[s.zone];
+      kwh = coupDePouce(s) ? Math.min(v * CFG.cee.coupDePouce[s.cat] + CFG.cee.forfait[s.cat], CFG.cee.plafond[s.cat]) : v;
+    } else if (s.produit === 'pac-air-air') {
+      const t = s.logement === 'appart' ? CFG.aa.appart : CFG.aa.maison[CFG.aa.scop >= 4.3 ? 'hi' : 'lo'];
+      kwh = t[s.zone] * CFG.aa.fSurf[s.logement === 'appart' ? 'appart' : 'maison'](s.surface);
+    } else if (s.produit === 'combles') {
+      kwh = CFG.combles.kwh[s.zone] * s.murs;
+    } else if (s.produit === 'plancher') {
+      kwh = CFG.plancher.kwh[s.zone] * s.murs;
+    } else if (s.produit === 'fenetres') {
+      kwh = CFG.fenetres.kwh[s.zone] * s.murs;
+    } else if (s.produit === 'vmc') {
+      kwh = (s.vmc === 'df' ? CFG.vmc.df[s.zone] : CFG.vmc.sf[s.zone] * CFG.vmc.R[s.vmc]) * CFG.vmc.fSurf(s.surface);
+    } else if (ISO(s)) {
+      kwh = CFG.iso.kwh[s.zone] * s.murs;
+    } else if (s.produit === 'ballon') {
+      kwh = CFG.cet.kwh[s.logement === 'appart' ? 'appart' : 'maison'] * (coupDePouce(s) ? CFG.cet.bonus[s.cat] : 1);
+    }
+    ceeE = kwh / 1000 * CFG.cee.prixMWh[s.cat];
+  }
+  if (mprPossible(s)) mpr = CFG.mpr.forfait[s.cat]; // cumul intégral, sans écrêtement
+  return {cee:ceeE, mpr, cdp: cee(s) && coupDePouce(s), total: Math.floor((ceeE + mpr) / 10) * 10};
+}
+/* Fourchette : on parcourt toutes les réponses encore inconnues */
+function fourchette(s){
+  const k = (key, all) => s[key] != null ? [s[key]] : all;
+  let lo = Infinity, hi = 0;
+  for (const produit of k('produit', Object.keys(PROD)))
+  for (const logement of k('logement', ['maison','appart']))
+  for (const statut of k('statut', ['po','pb','loc','rs']))
+  for (const age of k('age', ['mid','gt15']))
+  for (const chauffage of produit === 'pac-air-eau' ? k('chauffage', ['gaz','elec']) : [undefined])
+  for (const ecs of produit === 'ballon' ? k('ecs', ['seul','mixte']) : [undefined])
+  for (const surface of produit !== 'ballon' && !PROD[produit].iso ? k('surface', [30,50,80,100,120,140]) : [undefined])
+  for (const murs of PROD[produit].iso ? k('murs', produit === 'fenetres' ? [8,15] : [60,100,150]) : [undefined])
+  for (const vmc of produit === 'vmc' ? k('vmc', ['B','df']) : [undefined])
+  for (const vitrage of produit === 'fenetres' ? k('vitrage', ['simple']) : [undefined])
+  for (const zone of k('zone', ['H1','H2','H3']))
+  for (const cat of k('cat', ['tm','m','i','s'])) {
+    const x = {produit, logement, statut, age, chauffage, ecs, surface, murs, vmc, vitrage, zone, cat};
+    if (fin(x)) continue;
+    const t = calcul(x).total;
+    lo = Math.min(lo, t); hi = Math.max(hi, t);
+  }
+  return hi ? [lo, hi] : [0, 0];
+}
+function catLabel(c){ return {tm:'Très modestes', m:'Modestes', i:'Intermédiaires', s:'Supérieurs'}[c]; }
+function plafonds(){
+  const t = CFG.plafonds[S.idf ? 'idf' : 'autre'], n = S.personnes;
+  const v = a => n <= 5 ? a[n-1] : a[4] + (n-5) * a[5];
+  return {tm:v(t.tm), m:v(t.m), i:v(t.i)};
+}
+/* ============ Parcours ============ */
+function fin(s){
+  if (s.logement === 'appart' && s.produit === 'pac-air-eau') return 'appart';
+  if (s.age === 'lt2') return 'recent';
+  if (cee(s) === false && mprPossible(s) === false) return 'conseil';
+  return null;
+}
+function visibles(){ return Q.filter(q => !q.when || q.when(S)); }
+function render(){
+  const vis = visibles();
+  const q = Q[cur];
+  const idx = vis.indexOf(q);
+  $('pbar').style.width = q ? ((idx) / vis.length * 100) + '%' : '100%';
+  $('pnum').textContent = q ? `Question ${idx+1} sur ${vis.length}` : 'Terminé';
+  $('back').hidden = !hist.length;
+  const st = $('stage');
+  $('main').classList.toggle('done', !q);
+  document.body.classList.toggle('fin-on', !q);
+  $('main').classList.toggle('first', cur === 0);
+  $('hk').textContent = 'Simulateur d\'aides' + (S.produit ? ' · ' + PROD[S.produit].lbl : '');
+  if (!q) { st.innerHTML = resultat(); bindResult(); live(); window.scrollTo(0,0); return; }
+  let h = `<div class="q ${q.id==='motif'||q.id==='statut'||q.id==='produit'||q.id==='ecs'||q.id==='vmc'||q.id==='vitrage'?'wide':''}"><h2>${TX(q.t, S)}</h2>`;
+  if (q.hint) h += `<div class="hint">${I(IC.i)}<span>${TX(q.hint, S)}</span></div>`;
+  if (q.opts) {
+    const btn = ([v,l,ic]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${S[q.id]===v}">${ic?I(IC[ic]):''}<span>${l}</span>${q.id === 'produit' && v === 'ballon' && bonusCETActif() ? '<em class="otag">Prime bonifiée jusqu\'au 31/12</em>' : ''}</button>`;
+    h += q.groups ? q.groups.map(([g, ids]) => `<div class="fam"><h3>${g}</h3><div class="opts">${ids.map(id => btn(q.opts.find(o => o[0] === id))).join('')}</div></div>`).join('')
+      : `<div class="opts">` + q.opts.map(btn).join('') + `</div>`;
+  } else if (q.id === 'surface' || q.id === 'murs') {
+    const mur = q.id === 'murs', M = M2(S), lo = mur ? M[3] : 20, hi = mur ? M[4] : 400, rmax = mur ? M[5] : 250, v = S[q.id] ?? (mur ? M[6] : 100), stp = mur && S.produit === 'fenetres' ? 1 : 5;
+    h += `<div class="surf"><div class="val"><input id="sv" type="number" inputmode="numeric" min="${lo}" max="${hi}" value="${v}" aria-label="Surface en m²"><small>${mur ? M[2] : S.produit === 'vmc' ? 'm² habitables' : 'm² chauffés'}</small></div>
+      <input id="sr" type="range" min="${lo}" max="${rmax}" step="${stp}" value="${Math.min(v, rmax)}" aria-label="Surface en m²">
+      <div class="ticks"><span>${lo} m²</span><span>${rmax} m² et +</span></div></div>
+      <div class="next"><button class="btn b-green" id="go" type="button">Continuer</button></div>`;
+  } else if (q.id === 'adresse') {
+    h += `<div class="addr"><label for="ad">Adresse ou commune</label>
+      <input id="ad" type="text" autocomplete="off" placeholder="Ex. : 12 rue des Lilas, Orléans ou 45000" role="combobox" aria-expanded="false" aria-controls="sg" aria-autocomplete="list" value="${esc(S.adresseTexte||'')}">
+      <ul class="sugg" id="sg" role="listbox" hidden></ul>
+      <div class="picked" id="pk" ${S.zone?'':'hidden'}>${I(IC.pin)}<span id="pkt">${esc(S.lieu||'')}</span></div>
+      <div class="empty" id="em" hidden>Aucune commune trouvée en France métropolitaine. Essayez avec le code postal.</div></div>
+      <div class="next"><button class="btn b-green" id="go" type="button" ${S.zone?'':'disabled'}>Continuer</button></div>`;
+  } else if (q.id === 'revenus') {
+    h += `<p class="sub">Combien de personnes composent votre foyer, vous compris ?</p>
+      <div class="step"><button type="button" id="mn" aria-label="Une personne de moins">−</button><output id="np">${S.personnes}</output><span id="npl"></span><button type="button" id="pl" aria-label="Une personne de plus">+</button></div>
+      <p class="sub">Quel est le revenu fiscal de référence de votre foyer ?</p>
+      <div class="opts inc" id="inc"></div>
+      <p class="legal" style="margin-top:12px;font-size:13px;color:var(--mute)">Il figure sur votre dernier avis d'impôt. Pour un foyer de plusieurs déclarants, additionnez les montants.</p>`;
+  }
+  st.innerHTML = h + `</div>`;
+  bind(q);
+  live();
+}
+function avancer(){
+  hist.push(cur);
+  const f = fin(S);
+  if (f) { S._fin = f; cur = Q.length; render(); return; }
+  let n = cur + 1;
+  while (n < Q.length && Q[n].when && !Q[n].when(S)) n++;
+  cur = n; render();
+  window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function aller(i){ // retour direct à une question depuis le récapitulatif
+  if (Q[i].when && !Q[i].when(S)) return;
+  hist.push(cur); delete S._fin; cur = i; render();
+}
+$('back').addEventListener('click', () => { if (!hist.length) return; cur = hist.pop(); delete S._fin; render(); });
+function bind(q){
+  const st = $('stage');
+  st.querySelectorAll('.opt[data-v]').forEach(b => b.addEventListener('click', () => {
+    S[q.id] = b.dataset.v;
+    st.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+    live();
+    setTimeout(avancer, 260);
+  }));
+  if (q.id === 'surface' || q.id === 'murs') {
+    const sv = $('sv'), sr = $('sr'), key = q.id, M = M2(S), lo = key === 'murs' ? M[3] : 20, hi = key === 'murs' ? M[4] : 400, rmax = key === 'murs' ? M[5] : 250;
+    const set = v => { S[key] = Math.max(lo, Math.min(hi, +v || 0)); live(); };
+    sr.addEventListener('input', () => { sv.value = sr.value; set(sr.value); });
+    sv.addEventListener('input', () => { sr.value = Math.min(rmax, +sv.value || lo); set(sv.value); });
+    if (S[key] == null) set(sv.value);
+    $('go').addEventListener('click', avancer);
+  }
+  if (q.id === 'adresse') bindAdresse();
+  if (q.id === 'revenus') bindRevenus();
+}
+/* ============ Adresse ============ */
+async function chargerCommunes(){
+  if (communes) return communes;
+  const txt = await (await fetch('/communes.csv')).text();
+  communes = txt.trim().split('\n').slice(1).map(l => { const [cp, nom, dep, pop] = l.split(';'); return {cp, nom, dep, pop: +pop || 0, n: norm(nom)}; });
+  return communes;
+}
+async function chercherBAN(q){ // Base Adresse Nationale (production) ; bloquée dans l'aperçu, on bascule sur la liste des communes
+  const r = await fetch('https://data.geopf.fr/geocodage/search?autocomplete=1&limit=7&q=' + encodeURIComponent(q));
+  const j = await r.json();
+  return j.features.map(f => { const p = f.properties, c = p.citycode || ''; return {label:p.label, cp:p.postcode, nom:p.city, dep: c.startsWith('97') ? c.slice(0,3) : c.slice(0,2)}; }).filter(x => ZONE_OF[x.dep]);
+}
+async function chercher(q){
+  if (ban && q.length >= 3) {
+    try { return await chercherBAN(q); } catch (e) { ban = false; }
+  }
+  const list = await chargerCommunes();
+  const part = q.includes(',') ? q.split(',').pop() : q;
+  const cp = (part.match(/\b\d{5}\b/) || [])[0] || (/^\s*\d{2,4}\s*$/.test(part) ? part.trim() : null);
+  const mots = norm(part).replace(/\d+/g,' ').split(' ').filter(w => w.length > 1);
+  const out = [];
+  for (const c of list) {
+    if (cp && !c.cp.startsWith(cp)) continue;
+    if (mots.length && !mots.every(w => c.n.includes(w))) {
+      if (!cp) continue;
+      if (!mots.some(w => c.n.includes(w))) continue;
+    }
+    out.push(c);
+  }
+  const m0 = mots.join(' ');
+  out.sort((a,b) => (m0 ? (b.n === m0) - (a.n === m0) || b.n.startsWith(m0) - a.n.startsWith(m0) : 0) || b.pop - a.pop || a.cp.localeCompare(b.cp));
+  return out.slice(0, 8).map(c => ({label: c.nom, cp: c.cp, nom: c.nom, dep: c.dep}));
+}
+function bindAdresse(){
+  const ad = $('ad'), sg = $('sg'), go = $('go');
+  let res = [], sel = -1, n = 0;
+  const show = () => {
+    sg.innerHTML = res.map((r,i) => `<li role="option" id="o${i}" aria-selected="${i===sel}" data-i="${i}"><span>${esc(r.label)}</span><b>${esc(r.cp)}</b></li>`).join('');
+    sg.hidden = !res.length; ad.setAttribute('aria-expanded', !!res.length);
+    $('em').hidden = !!res.length || ad.value.trim().length < 2;
+  };
+  const pick = r => {
+    S.dep = r.dep; S.zone = ZONE_OF[r.dep]; S.idf = IDF.has(r.dep);
+    S.lieu = `${r.nom} (${r.cp})`; S.adresseTexte = r.label === r.nom ? `${r.nom} ${r.cp}` : r.label;
+    ad.value = S.adresseTexte; res = []; show(); $('em').hidden = true;
+    $('pk').hidden = false; $('pkt').textContent = S.lieu; go.disabled = false; live();
+  };
+  ad.addEventListener('input', async () => {
+    const v = ad.value.trim(), k = ++n;
+    S.zone = undefined; go.disabled = true; $('pk').hidden = true; live();
+    if (v.length < 2) { res = []; show(); return; }
+    const r = await chercher(v);
+    if (k !== n) return;
+    res = r; sel = r.length ? 0 : -1; show();
+  });
+  ad.addEventListener('keydown', e => {
+    if (!res.length) { if (e.key === 'Enter' && !go.disabled) avancer(); return; }
+    if (e.key === 'ArrowDown') { sel = (sel + 1) % res.length; show(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = (sel - 1 + res.length) % res.length; show(); e.preventDefault(); }
+    else if (e.key === 'Enter' && sel >= 0) { pick(res[sel]); e.preventDefault(); }
+    else if (e.key === 'Escape') { res = []; show(); }
+  });
+  sg.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pick(res[+li.dataset.i]); } });
+  go.addEventListener('click', avancer);
+  chargerCommunes();
+  if (!S.zone) ad.focus();
+}
+/* ============ Foyer et revenus ============ */
+function bindRevenus(){
+  const draw = () => {
+    $('np').textContent = S.personnes;
+    $('npl').textContent = S.personnes > 1 ? 'personnes' : 'personne';
+    $('mn').disabled = S.personnes <= 1;
+    const p = plafonds(), f = n => `<b style="white-space:nowrap;font-weight:600">${eur(n)}</b>`;
+    const o = [['tm', `Jusqu'à<br>${f(p.tm)}`], ['m', `De ${f(p.tm+1)}<br>à ${f(p.m)}`], ['i', `De ${f(p.m+1)}<br>à ${f(p.i)}`], ['s', `Plus de<br>${f(p.i)}`]];
+    $('inc').innerHTML = o.map(([v,l]) => `<button type="button" class="opt" data-c="${v}" aria-pressed="${S.cat===v}"><span>${l}</span></button>`).join('');
+    $('inc').querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      S.cat = b.dataset.c; $('inc').querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); live(); setTimeout(avancer, 260);
+    }));
+  };
+  $('mn').addEventListener('click', () => { if (S.personnes > 1) { S.personnes--; S.cat = undefined; draw(); live(); } });
+  $('pl').addEventListener('click', () => { if (S.personnes < 12) { S.personnes++; S.cat = undefined; draw(); live(); } });
+  draw();
+}
+/* ============ Estimation en direct ============ */
+let shown = 0, anim;
+function compter(to){
+  cancelAnimationFrame(anim);
+  const from = shown, t0 = performance.now(), d = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600;
+  const step = t => { const k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3); shown = Math.round(from + (to - from) * e);
+    const txt = eur(shown); $('mamt').textContent = txt; $('amt').innerHTML = (pre ? '<small>jusqu\'à</small>' : '') + esc(txt); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+let pre = true;
+function live(){
+  const f = S._fin;
+  const keys = ['produit','logement','statut','age', S.produit === 'pac-air-eau' ? 'chauffage' : S.produit === 'ballon' ? 'ecs' : null, S.produit !== 'ballon' && !ISO(S) ? 'surface' : null, ISO(S) ? 'murs' : null, S.produit === 'vmc' ? 'vmc' : null, S.produit === 'fenetres' ? 'vitrage' : null, 'zone','cat'].filter(Boolean);
+  const known = keys.filter(k => S[k] != null).length;
+  let [lo, hi] = f ? [0,0] : fourchette(S);
+  const exact = !f && lo === hi && S.cat;
+  pre = !exact && !f;
+  if (!S.produit && !f) {
+    cancelAnimationFrame(anim); shown = 0;
+    $('amt').innerHTML = '<span class="ph0">Votre estimation apparaîtra ici</span>'; $('mamt').textContent = '—';
+    $('plbl').textContent = 'Vos aides'; $('mlbl').textContent = 'Vos aides'; $('bdg').hidden = true; $('urgp').innerHTML = '';
+    $('prec').style.width = '0%'; $('ptxt').textContent = 'Choisissez vos travaux pour lancer l\'estimation';
+  } else {
+  if (f) { cancelAnimationFrame(anim); shown = 0; $('amt').innerHTML = '<small>votre projet</small><span style="font-size:.62em">À étudier ensemble</span>'; $('mamt').textContent = 'À étudier'; } else compter(hi);
+  $('plbl').textContent = exact ? 'Vos aides estimées' : 'Vos aides, selon vos réponses';
+  $('mlbl').textContent = f ? 'Votre projet' : exact ? 'Vos aides estimées' : 'Vos aides, jusqu\'à';
+  const pct = f ? 100 : exact ? 100 : Math.round(known / keys.length * 100);
+  $('bdg').hidden = !(exact && fin100(S));
+  $('urgp').innerHTML = f ? '' : S.produit === 'ballon' && S.ecs !== 'mixte' ? urgence() : S.produit && PROD[S.produit].urg ? urgenceIso() : '';
+  $('prec').style.width = pct + '%';
+  $('ptxt').textContent = exact ? 'Estimation complète' : f ? 'Parcours terminé' : `Estimation affinée à ${pct} %`;
+  }
+  const L = {ecs:{seul:'Chauffe-eau seul', mixte:'Avec chaudière'}, logement:{maison:'Maison',appart:'Appartement'}, statut:{po:'Propriétaire occupant',pb:'Propriétaire bailleur',loc:'Locataire',rs:'Résidence secondaire'}, age:{lt2:'Moins de 2 ans',mid:'2 à 15 ans',gt15:'Plus de 15 ans'}, chauffage:{fioul:'Fioul',gaz:'Gaz',charbon:'Charbon',elec:'Électrique',bois:'Bois',pac:'Pompe à chaleur'}};
+  const rows = [
+    ['produit','Équipement', S.produit && PROD[S.produit].court], ['logement','Logement', L.logement[S.logement]], ['statut','Statut', L.statut[S.statut]], ['age','Construction', L.age[S.age]],
+    ['chauffage','Chauffage actuel', S.produit === 'pac-air-eau' && L.chauffage[S.chauffage]], ['ecs','Eau chaude après travaux', S.produit === 'ballon' && L.ecs[S.ecs]], ['surface','Surface chauffée', S.surface != null && Q[QI('surface')].when(S) ? S.surface + ' m²' : null], ['vmc','Type de VMC', S.produit === 'vmc' && {B:'Simple flux hygro B', A:'Simple flux hygro A', df:'Double flux'}[S.vmc]], ['vitrage','Fenêtres actuelles', S.produit === 'fenetres' && {simple:'Simple vitrage', double:'Double vitrage'}[S.vitrage]], ['murs', M2(S)[7], S.murs != null && Q[QI('murs')].when(S) ? S.murs + ' m²' : null],
+    ['adresse','Commune', S.zone ? S.lieu : null], ['revenus','Foyer', S.cat ? `${S.personnes} pers. · ${catLabel(S.cat).toLowerCase()}` : null]
+  ].filter(r => r[2]);
+  $('recap').innerHTML = rows.length ? rows.map(([id,l,v]) => `<li><span>${l}</span><button type="button" data-q="${id}">${esc(v)}</button></li>`).join('') : '<li class="none">Vos réponses s\'afficheront ici.</li>';
+  $('recap').querySelectorAll('button').forEach(b => b.addEventListener('click', () => aller(Q.findIndex(q => q.id === b.dataset.q))));
+}
+/* ============ Résultat ============ */
+function resultat(){
+  const f = S._fin;
+  const contact = '';
+  const again = `<button class="restart" id="rs" type="button">↺ Refaire une simulation</button>`;
+  if (f) {
+    const T = {
+      appart: ['Pour un appartement, parlons-en ensemble.', 'Les aides et les solutions dépendent de votre immeuble et de votre copropriété. Un conseiller étudie votre situation avec vous, sans engagement.'],
+      recent: [(S.logement === 'appart' ? 'Votre immeuble est récent' : 'Votre maison est récente') + ' : elle part déjà avec une longueur d\'avance.', 'Les aides publiques s\'adressent aux logements de plus de 2 ans. Un conseiller peut tout de même vous proposer la solution la plus économique pour votre confort.'],
+      conseil: S.produit === 'fenetres' ? ['Vos fenêtres méritent un échange personnalisé.', 'Comme vos fenêtres actuelles sont déjà en double vitrage, la Prime énergie ne s\'applique pas. Vous bénéficiez en revanche d\'une TVA réduite à 5,5 % si les fenêtres sont posées par un professionnel. Un conseiller vous aide à voir si le remplacement est pertinent pour votre maison.'] : ['Votre projet mérite un échange personnalisé.', 'Dans votre situation, les aides publiques ne s\'appliquent pas à cet équipement. Un conseiller vous aide à choisir la solution la plus rentable pour votre logement.']
+    }[f];
+    return `<div class="q res"><span class="k">Votre résultat</span><h2>${T[0]}</h2><p>${T[1]}</p>
+      <div class="acts next"><a class="btn b-line" href="/chauffage">Découvrir nos solutions</a><a class="btn b-blue" href="/projet?etape=contact${S.produit ? '&travaux=' + S.produit : ''}">Être contacté par un conseiller</a></div>${again}</div>`;
+  }
+  const r = calcul(S);
+  S._total = r.total;
+  const cta = [`<a class="btn b-line" href="${PROD[S.produit].url}">Découvrir cette solution</a>`, `<a class="btn b-blue" href="/projet?etape=contact&travaux=${S.produit}">Être contacté par un conseiller</a>`];
+  const incl = [r.mpr > 0 ? 'MaPrimeRénov\' incluse' : '', r.cee > 0 ? 'Prime énergie (CEE) incluse' : '', r.cdp ? (S.produit === 'ballon' ? 'Bonification eau chaude décarbonée' : 'Coup de pouce Chauffage') + ' appliqué' + (S.produit === 'ballon' ? 'e' : '') : ''].filter(Boolean);
+  const extra = S.produit === 'ballon'
+    ? (r.cdp ? `<p class="legal">Bonification valable pour un devis signé au plus tard le ${new Date(new Date(CFG.cet.bonusFin) - 864e5).toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}, si votre eau chaude n'est plus produite par une chaudière fioul, gaz ou charbon après les travaux. Non cumulable avec une pompe à chaleur air/eau qui produit l'eau chaude.</p>`
+       : S.ecs === 'mixte' ? `<p class="legal">En confiant entièrement votre production d'eau chaude au chauffe-eau thermodynamique, votre prime pourrait être multipliée par ${CFG.cet.bonus[S.cat]}.</p>` : '')
+    : S.produit === 'combles' ? `<p class="legal">Prime calculée pour ${S.murs} m² d'isolant posé, au même barème en combles perdus et sous rampants, pour une résistance thermique R d'au moins 7 (combles perdus) ou 6 (rampants), posée par une entreprise RGE. Barème actuel valable pour les devis signés jusqu'au 30 avril 2027. Une TVA réduite à 5,5 % s'applique en plus.</p>`
+    : S.produit === 'plancher' ? `<p class="legal">Prime calculée pour ${S.murs} m² d'isolant posé sous un plancher situé au-dessus d'un espace non chauffé, pour une résistance thermique R d'au moins 3 posée par une entreprise RGE. Barème actuel valable pour les devis signés jusqu'au 30 avril 2027. Une TVA réduite à 5,5 % s'applique en plus.</p>`
+    : S.produit === 'fenetres' ? `<p class="legal">Prime calculée pour ${S.murs} m² de fenêtres remplaçant des fenêtres à simple vitrage, avec des fenêtres performantes posées par un professionnel. Une TVA réduite à 5,5 % s'applique en plus, et un éco-prêt à taux zéro jusqu'à 7 000 € est possible.</p>`
+    : S.produit === 'vmc' ? `<p class="legal">Prime calculée pour ${S.vmc === 'df' ? 'une VMC double flux à haute performance' : 'une VMC simple flux hygroréglable de type ' + S.vmc + ' avec caisson basse consommation'}, dans un logement de ${S.surface} m². Une TVA réduite à 5,5 % s'applique en plus.</p>`
+    : S.produit === 'pac-air-eau' ? `<p class="legal">Prime calculée selon la fiche BAR-TH-171 pour ${S.surface} m² chauffés${r.cdp ? `, avec le Coup de pouce Chauffage de l'arrêté du 8 décembre 2026 (opérations engagées depuis le 11 décembre 2026) : remplacement d'une chaudière individuelle au fioul, au gaz ou au charbon, dans une résidence principale, par une pompe à chaleur agréée posée par une entreprise RGE` : ''}. Depuis le 11 décembre 2026, la pompe à chaleur air/eau n'est plus financée par MaPrimeRénov' : la prime énergie (CEE) est la seule aide, déduite directement de votre devis.</p>`
+    : ISO(S) ? `<p class="legal">Prime calculée pour ${S.murs} m² de murs isolés, au même barème par l'extérieur et par l'intérieur, pour une isolation de résistance thermique R d'au moins 3,7 m².K/W posée par une entreprise RGE. Barème actuel valable pour les devis signés jusqu'au 30 avril 2027. Une TVA réduite à 5,5 % s'applique en plus.</p>` : '';
+  const rows = [r.cee > 0 ? ['Prime énergie (CEE)', r.cdp ? (S.produit === 'ballon' ? 'bonifiée' : 'avec Coup de pouce Chauffage') : '', r.cee] : null, r.mpr > 0 ? ['MaPrimeRénov\'', 'avancée par Pyramide', r.mpr] : null].filter(Boolean);
+  const full = fin100(S);
+  return `<div class="q res"><span class="k">Vos aides estimées pour ${PROD[S.produit].pour}</span>
+    <div class="total">${esc(eur(r.total))}</div>
+    ${full ? `<span class="fin100">${I('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}Votre pompe à chaleur pourrait être financée à 100 %</span>` : ''}
+    ${r.cdp && S.produit === 'ballon' ? urgence() : PROD[S.produit].urg && r.cee > 0 ? urgenceIso() : ''}
+    ${rows.length > 1 ? `<dl class="brk">${rows.map(([n, d, v]) => `<div><dt>${n}${d ? `<small>${d}</small>` : ''}</dt><dd>${esc(eur(Math.round(v / 10) * 10))}</dd></div>`).join('')}</dl>` : ''}
+    ${S.produit === 'pac-air-eau' && r.total > 0 ? (full ? `<div class="rac z"><span>Reste à charge estimé</span><b>0 €</b></div>` : `<div class="rac"><span>Reste à charge estimé<small>sur un devis type de ${esc(eur(CFG.devisPAC))} TTC</small></span><b>${esc(eur(Math.max(0, Math.ceil((CFG.devisPAC - r.total) / 10) * 10)))}</b></div>`) : ''}
+    <p class="lede">Déduites directement de notre devis : vous n'avancez rien, et nous prenons en charge vos demandes de primes.</p>
+    <div class="acts next">${cta.join('')}${again}</div>
+    <details class="cond"><summary>Estimation sous réserve d'éligibilité · voir les conditions</summary>${extra}<p class="legal">Montant estimatif, calculé selon les ${CFG.bareme}. Seul un conseiller Pyramide Énergie peut confirmer le montant réel de vos aides, après un échange sur votre projet.</p></details></div>`;
+}
+function bindResult(){
+  const rs = $('rs'); rs && rs.addEventListener('click', () => { for (const k in S) delete S[k]; S.personnes = 2; hist = []; cur = 0; render(); });
+}
+window.__peSim = () => ({...S, total: S._total || null});
+/* Pré-sélection depuis une page produit : /simulateur?produit=ballon */
+{
+  const pp = new URLSearchParams(location.search).get('produit');
+  if (PROD[pp]) { S.produit = pp; cur = 1; }
+}
+render();
+}
+</script>
+</Base>
