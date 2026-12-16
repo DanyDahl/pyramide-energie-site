@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Pyramide Énergie',
-  url: 'https://pyramides-energies.com',
+  url: 'https://www.pyramides-energies.com',
   tagline: "L'expert de la rénovation énergétique de votre habitat",
   phone: '01 88 81 21 00',
   phoneHref: 'tel:+33188812100',

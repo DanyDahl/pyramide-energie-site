@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://pyramides-energies.com/sitemap.xml
+Sitemap: https://www.pyramides-energies.com/sitemap.xml
