@@ -3,11 +3,11 @@
 
 export const SITE = {
   name: 'Pyramide Énergie',
-  url: 'https://pyramide-energie.com',
+  url: 'https://pyramides-energies.com',
   tagline: "L'expert de la rénovation énergétique de votre habitat",
   phone: '01 88 81 21 00',
   phoneHref: 'tel:+33188812100',
-  email: 'contact@pyramide-energie.com',
+  email: 'contact@pyramides-energies.com',
   street: '3 bis rue Magnier Bedu',
   postalCode: '95410',
   city: 'Groslay',
