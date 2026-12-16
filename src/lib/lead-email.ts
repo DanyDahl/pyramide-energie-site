@@ -37,6 +37,8 @@ export function leadEmail(f: Record<string, any>) {
     ['Foyer', [f.personnes && `${f.personnes} personne${f.personnes > 1 ? 's' : ''}`, f.categorie && `revenus ${label('categorie', f.categorie).toLowerCase()}`, f.rfr && `RFR ${eur(Number(f.rfr))}`].filter(Boolean).join(' · ')],
     ['Aides estimées (simulateur)', sim && typeof sim.total === 'number' ? eur(sim.total) : ''],
     ['Précisions', f.precisions],
+    ['Intention', ({ info: 'Se renseigne', devis: 'Souhaite un devis', conseiller: 'Souhaite être contacté par un conseiller' } as Record<string, string>)[f.motif] ?? ''],
+    ['Reste à charge estimé', sim && sim.full ? '0 € (financement à 100 %)' : sim && typeof sim.reste === 'number' ? eur(sim.reste) : ''],
     ['Origine', f.source === 'simulateur' ? 'Simulateur d\'aides' : 'Formulaire « Parlons de votre projet »'],
     ['Dossier', f.ref],
   ].filter(([, v]) => v) as [string, string][];

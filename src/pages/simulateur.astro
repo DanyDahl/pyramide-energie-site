@@ -438,6 +438,16 @@ function render(){
   document.body.classList.toggle('fin-on', !q);
   $('main').classList.toggle('first', cur === 0);
   $('hk').textContent = 'Simulateur d\'aides' + (S.produit ? ' · ' + PROD[S.produit].lbl : '');
+  if (!q && !S._fin && S.motif) {
+    /* Fin de la simulation : on enregistre la synthèse et on emmène le visiteur vers le formulaire de contact, déjà rempli */
+    const r = calcul(S), pac = S.produit === 'pac-air-eau' && r.total > 0, full = pac && fin100(S);
+    S._total = r.total;
+    try {
+      sessionStorage.setItem('pe_sim', JSON.stringify({...S, total: r.total, full, devis: pac ? CFG.devisPAC : null, reste: pac && !full ? Math.max(0, Math.ceil((CFG.devisPAC - r.total) / 10) * 10) : full ? 0 : null}));
+      location.href = '/projet?etape=contact' + (S.produit ? '&travaux=' + S.produit : '');
+      return;
+    } catch (_) {}
+  }
   if (!q) { st.innerHTML = resultat(); bindResult(); live(); window.scrollTo(0,0); try { sessionStorage.setItem('pe_sim', JSON.stringify(window.__peSim())); } catch (_) {} return; }
   let h = `<div class="q ${q.id==='motif'||q.id==='statut'||q.id==='produit'||q.id==='ecs'||q.id==='vmc'||q.id==='vitrage'?'wide':''}"><h2>${TX(q.t, S)}</h2>`;
   if (q.hint) h += `<div class="hint">${I(IC.i)}<span>${TX(q.hint, S)}</span></div>`;
