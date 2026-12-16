@@ -179,6 +179,10 @@ h3.sep{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 }
 .print-head{display:none;justify-content:space-between;align-items:center;margin-bottom:18px}.print-head img{height:44px}
 .chips .chip{max-width:100%;white-space:normal;text-align:left}
+.incb{display:flex;gap:12px;align-items:flex-start;background:#FFF7E8;border:1px solid #F2D9A6;border-radius:16px;padding:14px 16px;margin:0 0 22px;color:#5A4306}
+.incb>svg{width:22px;height:22px;flex:none;color:#B7791F;margin-top:1px}
+.incb b{display:block;font-size:15.5px;color:var(--ink)}.incb span{display:block;font-size:14px;margin-top:2px;line-height:1.5}
+.incb .sbe{margin-top:8px;background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
   </style>
 <main>
 <section class="wrap phero">
@@ -341,6 +345,15 @@ function intBlock(head){
     <h3>Budget envisagé <em class="opt-l">(facultatif)</em></h3>${chips('budget', BUDGET)}
     <h3>Pour préparer votre projet <em class="opt-l">(facultatif)</em></h3>${chips('docs', DOCS, true)}`;
 }
+/* Revenus non communiqués : inviter à les indiquer pour obtenir l'estimation des aides (sauf rénovation intérieure seule) */
+function incBanner(){
+  if (F.sim || onlyInt() || F.cat !== 'nsp') return '';
+  const pac = F.travaux.includes('pac-air-eau') && F.logement === 'maison';
+  return `<div class="incb">${I(IC.info)}<div><b>Vos aides peuvent être estimées</b><span>${pac
+    ? 'Indiquez la fourchette de revenus de votre foyer : nous afficherons tout de suite le montant estimé de vos aides et votre reste à charge.'
+    : 'Indiquez la fourchette de revenus de votre foyer : votre conseiller pourra vous présenter dès son appel une estimation des aides mobilisables pour vos travaux.'}</span>
+    <button type="button" class="sbe" id="goinc">Indiquer mes revenus</button></div></div>`;
+}
 function body(){
   if (cur === 0) return `<span class="num">Étape 1 sur 3</span><h2>Quels travaux envisagez-vous ?${RQ}</h2><p class="hint">Plusieurs choix possibles. Vous hésitez encore ? Un conseiller vous aide à choisir.</p>
     ${F.sim ? `<div class="from">${I(IC.calc)}Nous avons repris les réponses de votre simulation. Vous pouvez les compléter.</div>` : ''}
@@ -366,7 +379,7 @@ function body(){
     </div>
     <h3>Revenu fiscal de référence du foyer${RQ}</h3><p class="hint" style="margin-top:-6px">Votre revenu fiscal de référence nous permet d'estimer le montant de vos aides.</p><div class="chips" id="incw" role="group">${incHTML()}</div>`;
   return `<span class="num">${DIRECT ? 'Dernière étape' : 'Étape 3 sur 3'}</span><h2>Où pouvons-nous vous joindre ?</h2><p class="hint">Un conseiller Pyramide Énergie vous rappelle pour faire le point sur votre projet${F.sim || estimation() ? ' et confirmer vos aides' : ''}.</p>
-    ${(() => { const S = F.sim || estimation(); return S ? simBox(S) : ''; })()}
+    ${(() => { const S = F.sim || estimation(); return S ? simBox(S) : incBanner(); })()}
     <div class="fields">
       <div class="fd"><label for="cp1">Prénom${RQ}</label><input id="cp1" autocomplete="given-name" value="${esc(F.prenom || '')}"><span class="err">Indiquez votre prénom.</span></div>
       <div class="fd"><label for="cp2">Nom${RQ}</label><input id="cp2" autocomplete="family-name" value="${esc(F.nom || '')}"><span class="err">Indiquez votre nom.</span></div>
@@ -460,6 +473,7 @@ function bindRest(c){
     cpIn.addEventListener('input', fill); fill();
   }
   $('ok') && $('ok').addEventListener('change', e => { if (e.target.checked) { $('cs').classList.remove('bad'); $('cerr').hidden = true; } });
+  $('goinc') && $('goinc').addEventListener('click', () => { readFields(); dir = -1; cur = 1; render(); setTimeout(() => { const w = $('incw'); if (w) { const r = w.getBoundingClientRect(); scrollTo({top: scrollY + r.top - 160, behavior: 'smooth'}); } }, 60); });
   $('sbe') && $('sbe').addEventListener('click', () => { readFields(); dir = -1; cur = 0; render(); top(); });
   $('bk') && $('bk').addEventListener('click', () => { readFields(); dir = -1; cur--; render(); top(); });
   $('stl').querySelectorAll('li.done button').forEach(b => b.addEventListener('click', () => { readFields(); dir = -1; cur = +b.dataset.go; render(); top(); }));
