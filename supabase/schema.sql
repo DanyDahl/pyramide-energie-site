@@ -33,3 +33,10 @@ create table if not exists public.newsletter (
 -- Sécurité : aucune lecture ni écriture publique. Seul le serveur du site (clé service_role) écrit.
 alter table public.leads enable row level security;
 alter table public.newsletter enable row level security;
+
+-- Autorisations : seul le rôle serveur (clé secrète du site) peut écrire et lire ces tables.
+grant usage on schema public to service_role;
+grant select, insert, update on public.leads to service_role;
+grant select, insert, update on public.newsletter to service_role;
+revoke all on public.leads from anon, authenticated;
+revoke all on public.newsletter from anon, authenticated;
