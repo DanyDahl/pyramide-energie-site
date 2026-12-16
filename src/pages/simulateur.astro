@@ -189,7 +189,7 @@ input[type=range]{width:100%;accent-color:var(--green);height:28px}
 /* ============ Paramètres de calcul (à déplacer côté serveur en production) ============ */
 const CFG = {
   bareme: 'barèmes en vigueur au 11 décembre 2026 (arrêté du 8 décembre 2026)',
-  devisPAC: 13000,                    // devis type Pyramide Énergie, PAC air/eau posée, TTC (TVA 5,5 %) ; toutes nos PAC ont un Etas ≥ 140 %
+  devisPAC: 12200,                    // devis type Pyramide Énergie, PAC air/eau posée, TTC (TVA 5,5 %) ; toutes nos PAC ont un Etas ≥ 140 %
   /* PAC air/eau pouvant être financée à 100 % (règle Pyramide Énergie, déc. 2026) :
      H1 ≥ 90 m² : très modestes et modestes · H1 70–90 m² : très modestes · H2 ≥ 70 m² : très modestes */
   full100: s => s.produit === 'pac-air-eau' && (

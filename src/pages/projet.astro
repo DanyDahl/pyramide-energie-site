@@ -257,13 +257,34 @@ let cur = 0, dir = 1;
 /* Le visiteur a fait une simulation : il arrive directement sur ses coordonnées, ses réponses sont reprises */
 const DIRECT = !!F.sim;
 if (DIRECT) cur = LAST;
-const CAT = [['tm','Très modestes'],['m','Modestes'],['i','Intermédiaires'],['s','Supérieurs']];
+const CAT = [['tm','Très modestes'],['m','Modestes'],['i','Intermédiaires'],['s','Supérieurs'],['nsp','Non communiqués']];
 /* Plafonds de revenu fiscal de référence 2026 (1 à 5 personnes, puis par personne en plus) : mêmes valeurs que le simulateur */
 const PLAF = {
   idf:  {tm:[24031,35270,42357,49455,56580,7116], m:[29253,42933,51564,60208,68877,8663], i:[40851,60051,71846,84562,96817,12257]},
   autre:{tm:[17363,25393,30540,35676,40835,5151], m:[22259,32553,39148,45735,52348,6598], i:[31185,45842,55196,64550,73907,9357]}
 };
 const IDF_DEP = ['75','77','78','91','92','93','94','95'];
+/* Estimation pompe à chaleur air/eau : MÊMES paramètres que le simulateur (src/pages/simulateur.astro, objet CFG).
+   À modifier aux deux endroits en cas de changement de barème. */
+const ZONES = {
+  H1:'01 02 03 05 08 10 14 15 19 21 23 25 27 28 38 39 42 43 45 51 52 54 55 57 58 59 60 61 62 63 67 68 69 70 71 73 74 75 76 77 78 80 87 88 89 90 91 92 93 94 95',
+  H2:'04 07 09 12 16 17 18 22 24 26 29 31 32 33 35 36 37 40 41 44 46 47 48 49 50 53 56 64 65 72 79 81 82 84 85 86',
+  H3:'06 11 13 2A 2B 30 34 66 83'
+};
+const ZONE_OF = {}; for (const z in ZONES) ZONES[z].split(' ').forEach(d => ZONE_OF[d] = z);
+const PAC = {devis: 12200, base: 109200, fSurf: s => s < 70 ? .5 : s < 90 ? .7 : 1, fZone: {H1: 1.2, H2: 1, H3: .7},
+  coef: {tm: 5, m: 3, i: 5, s: 5}, forfait: {tm: 358000, m: 358000, i: 690000, s: 0}, plafond: {tm: 800000, m: 800000, i: Infinity, s: Infinity},
+  prix: {tm: 13.8, m: 13.8, i: 7.3, s: 7.3}};
+function estimation(){
+  const zone = ZONE_OF[(F.cp || '').slice(0, 2)];
+  if (!F.travaux.includes('pac-air-eau') || F.logement !== 'maison' || !zone || !PAC.prix[F.cat] || !(F.surface > 0) || !F.chauffage || F.age === 'lt2') return null;
+  const cdp = F.statut !== 'rs' && ['gaz', 'fioul'].includes(F.chauffage);
+  const v = PAC.base * PAC.fSurf(F.surface) * PAC.fZone[zone];
+  const kwh = cdp ? Math.min(v * PAC.coef[F.cat] + PAC.forfait[F.cat], PAC.plafond[F.cat]) : v;
+  const total = Math.floor(kwh / 1000 * PAC.prix[F.cat] / 10) * 10;
+  const full = cdp && ((zone === 'H1' && F.surface >= 90 && (F.cat === 'tm' || F.cat === 'm')) || (zone === 'H1' && F.surface >= 70 && F.surface < 90 && F.cat === 'tm') || (zone === 'H2' && F.surface >= 70 && F.cat === 'tm'));
+  return {produit: 'pac-air-eau', total, full, devis: PAC.devis, reste: full ? 0 : Math.max(0, Math.ceil((PAC.devis - total) / 10) * 10), motif: '', estimation: 'formulaire'};
+}
 const MOTIF = {info: 'Je me renseigne', devis: 'Je souhaite obtenir un devis', conseiller: 'Je souhaite être contacté par un conseiller'};
 const euro = n => n.toLocaleString('fr-FR').replace(/\u202f| /g, '\u00a0') + '\u00a0€';
 function fourchettes(){
@@ -274,13 +295,15 @@ function fourchettes(){
   return [['tm', `Jusqu'à ${euro(p.tm)}`], ['m', `De ${euro(p.tm + 1)} à ${euro(p.m)}`], ['i', `De ${euro(p.m + 1)} à ${euro(p.i)}`], ['s', `Plus de ${euro(p.i)}`]]
     .map(([c, l]) => `<button type="button" class="chip inc" data-f="cat" data-v="${c}" aria-pressed="${F.cat === c}">${l}</button>`).join('');
 }
-function drawInc(){ const w = $('incw'); if (!w) return; const h = fourchettes(); w.innerHTML = h || '<p class="none2">Indiquez d\'abord le code postal du logement : les plafonds dépendent de la région.</p>'; bindChips(w); }
+const NSP_INC = () => `<button type="button" class="chip inc" data-f="cat" data-v="nsp" aria-pressed="${F.cat === 'nsp'}">Je ne sais pas</button>`;
+function incHTML(){ return (fourchettes() || '<p class="none2">Indiquez le code postal du logement pour afficher les fourchettes de revenus.</p>') + NSP_INC(); }
+function drawInc(){ const w = $('incw'); if (!w) return; w.innerHTML = incHTML(); bindChips(w); }
 function tile(id, val, label, ic, sub, on, radio){
   return `<button type="button" class="tile${radio ? ' radio' : ''}" data-f="${id}" data-v="${val}" aria-pressed="${on}"><span class="ti">${I(IC[ic])}</span><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ck">${I(IC.chk)}</span></button>`;
 }
 const chips = (id, arr, multi) => `<div class="chips" role="group">${arr.map(([v,l]) => `<button type="button" class="chip" data-f="${id}" data-v="${v}" data-multi="${multi ? 1 : ''}" aria-pressed="${multi ? (F[id] || []).includes(v) : F[id] === v}">${esc(l)}</button>`).join('')}</div>`;
-function simBox(){
-  const S = F.sim, eur = n => (Math.round(n / 10) * 10).toLocaleString('fr-FR') + ' €';
+function simBox(S){
+  const eur = n => (Math.round(n / 10) * 10).toLocaleString('fr-FR') + ' €';
   const trav = F.travaux.filter(v => v !== 'nsp').map(v => L(TRAV, v)).join(', ');
   const it = [
     F.logement && (F.logement === 'maison' ? 'Maison' : 'Appartement') + (F.surface ? ' de ' + F.surface + ' m²' : ''),
@@ -294,7 +317,7 @@ function simBox(){
        ${S.full ? `<div class="rz">${I(IC.chk)}<span><b>Votre pompe à chaleur pourrait être financée à 100 %</b>Reste à charge estimé : 0 €</span></div>`
          : S.reste != null ? `<div class="rr"><span>Reste à charge estimé<small>sur un devis type de ${eur(S.devis || 13000)} TTC</small></span><b>${eur(S.reste)}</b></div>` : ''}`
     : `<div class="sbt"><small>${esc(trav || 'Votre projet')}</small><strong class="sm">Un conseiller étudie votre situation</strong></div>`;
-  return `<div class="simbox"><span class="sbk">${I(IC.calc)}Votre simulation</span>${amount}
+  return `<div class="simbox"><span class="sbk">${I(IC.calc)}${S.estimation ? 'Votre estimation' : 'Votre simulation'}</span>${amount}
     <ul>${it.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <p class="sbn">Estimation sous réserve d'éligibilité : seul un conseiller Pyramide Énergie peut confirmer le montant réel de vos aides.</p>
     <button type="button" class="sbe" id="sbe">Modifier ou compléter mes informations</button></div>`;
@@ -316,9 +339,9 @@ function body(){
     <h3 class="sep">Votre foyer${RQ}</h3><p class="hint" style="margin-top:-6px">Ces informations sont nécessaires pour que nous puissions estimer le montant de vos aides. Elles servent uniquement à ce calcul.</p>
     <div class="fields"><div class="fd"><label>Personnes dans le foyer</label><div class="stepper"><button type="button" data-p="-1" aria-label="Une personne de moins">−</button><output id="pp">${F.personnes} personne${F.personnes > 1 ? 's' : ''}</output><button type="button" data-p="1" aria-label="Une personne de plus">+</button></div></div>
     </div>
-    <h3>Revenu fiscal de référence du foyer${RQ}</h3><p class="hint" style="margin-top:-6px">Il figure en haut de votre dernier avis d'impôt (additionnez les montants si vous êtes plusieurs à déclarer).</p><div class="chips" id="incw" role="group">${fourchettes() || '<p class="none2">Indiquez d\'abord le code postal du logement : les plafonds dépendent de la région.</p>'}</div>`;
-  return `<span class="num">${DIRECT ? 'Dernière étape' : 'Étape 3 sur 3'}</span><h2>Où pouvons-nous vous joindre ?</h2><p class="hint">Un conseiller Pyramide Énergie vous rappelle pour faire le point sur votre projet${F.sim ? ' et confirmer vos aides' : ''}.</p>
-    ${F.sim ? simBox() : ''}
+    <h3>Revenu fiscal de référence du foyer${RQ}</h3><p class="hint" style="margin-top:-6px">Votre revenu fiscal de référence nous permet d'estimer le montant de vos aides.</p><div class="chips" id="incw" role="group">${incHTML()}</div>`;
+  return `<span class="num">${DIRECT ? 'Dernière étape' : 'Étape 3 sur 3'}</span><h2>Où pouvons-nous vous joindre ?</h2><p class="hint">Un conseiller Pyramide Énergie vous rappelle pour faire le point sur votre projet${F.sim || estimation() ? ' et confirmer vos aides' : ''}.</p>
+    ${(() => { const S = F.sim || estimation(); return S ? simBox(S) : ''; })()}
     <div class="fields">
       <div class="fd"><label for="cp1">Prénom${RQ}</label><input id="cp1" autocomplete="given-name" value="${esc(F.prenom || '')}"><span class="err">Indiquez votre prénom.</span></div>
       <div class="fd"><label for="cp2">Nom${RQ}</label><input id="cp2" autocomplete="family-name" value="${esc(F.nom || '')}"><span class="err">Indiquez votre nom.</span></div>
@@ -399,8 +422,12 @@ function bindRest(c){
         cSel.innerHTML = '<option value="">Choisissez votre commune</option>' + list.map(c => `<option${c.nom === cIn.value ? ' selected' : ''}>${esc(c.nom)}</option>`).join('');
         cSel.hidden = false; cIn.hidden = true;
       } else { cSel.hidden = true; cIn.hidden = false; }
-      const before = F.cp; readFields(); if (F.cp !== before || !$('incw')?.querySelector('.inc')) { if (F.cp !== before) F.cat = ''; drawInc(); } $('nx').disabled = !valid(); live();
+      readFields();
+      const reg = /^\d{5}$/.test(F.cp) ? (IDF_DEP.includes(F.cp.slice(0, 2)) ? 'idf' : 'autre') : '';
+      if (reg !== incReg) { if (incReg && F.cat !== 'nsp') F.cat = ''; incReg = reg; drawInc(); }   // fourchettes selon la région
+      $('nx').disabled = !valid(); live();
     };
+    let incReg = /^\d{5}$/.test(F.cp || '') ? (IDF_DEP.includes(F.cp.slice(0, 2)) ? 'idf' : 'autre') : '';
     cSel.addEventListener('change', () => { cIn.value = cSel.value; readFields(); live(); });
     cpIn.addEventListener('input', fill); fill();
   }
@@ -432,7 +459,7 @@ const ref = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); r
 function fiche(){
   return {ref: ref(), cree: new Date().toISOString(), statut: 'nouveau', source: F.sim ? 'simulateur' : (document.referrer ? 'site' : 'direct'),
     travaux: F.travaux, precisions: F.precisions || '', prio: F.prio, delai: F.delai || '', logement: F.logement || '', occupant: F.statut || '', age: F.age || '', surface: F.surface || '', chauffage: F.chauffage || '', dpe: F.dpe || '',
-    personnes: F.personnes, categorie: F.cat || '', rfr: F.rfr || '', prenom: F.prenom, nom: F.nom, tel: F.tel, email: F.email, cp: F.cp, commune: F.commune, creneau: F.creneau, motif: F.sim?.motif || '', simulation: F.sim || null};
+    personnes: F.personnes, categorie: F.cat || '', rfr: F.rfr || '', prenom: F.prenom, nom: F.nom, tel: F.tel, email: F.email, cp: F.cp, commune: F.commune, creneau: F.creneau, motif: F.sim?.motif || '', simulation: F.sim || estimation()};
 }
 let saved = null;
 async function send(){

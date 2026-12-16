@@ -12,7 +12,7 @@ const LABELS: Record<string, Record<string, string>> = {
   occupant: { po: 'Propriétaire occupant', pb: 'Propriétaire bailleur', loc: 'Locataire', rs: 'Résidence secondaire' },
   age: { lt2: 'Moins de 2 ans', mid: '2 à 15 ans', gt15: 'Plus de 15 ans', nsp: 'Ne sait pas' },
   chauffage: { gaz: 'Chaudière gaz', fioul: 'Chaudière fioul', elec: 'Électrique', bois: 'Bois', pac: 'Pompe à chaleur', autre: 'Autre' },
-  categorie: { tm: 'Très modestes', m: 'Modestes', i: 'Intermédiaires', s: 'Supérieurs' },
+  categorie: { tm: 'Très modestes', m: 'Modestes', i: 'Intermédiaires', s: 'Supérieurs', nsp: 'Non communiqués' },
   creneau: { matin: 'le matin', midi: 'le midi', aprem: 'l\'après-midi', soir: 'en fin de journée' },
 };
 const label = (k: string, v: unknown) => LABELS[k]?.[String(v)] ?? String(v ?? '');
@@ -35,7 +35,7 @@ export function leadEmail(f: Record<string, any>) {
     ['Chauffage actuel', label('chauffage', f.chauffage)],
     ['DPE', f.dpe === 'nsp' ? 'Non connu' : f.dpe],
     ['Foyer', [f.personnes && `${f.personnes} personne${f.personnes > 1 ? 's' : ''}`, f.categorie && `revenus ${label('categorie', f.categorie).toLowerCase()}`, f.rfr && `RFR ${eur(Number(f.rfr))}`].filter(Boolean).join(' · ')],
-    ['Aides estimées (simulateur)', sim && typeof sim.total === 'number' ? eur(sim.total) : ''],
+    ['Aides estimées', sim && typeof sim.total === 'number' ? eur(sim.total) : ''],
     ['Précisions', f.precisions],
     ['Intention', ({ info: 'Se renseigne', devis: 'Souhaite un devis', conseiller: 'Souhaite être contacté par un conseiller' } as Record<string, string>)[f.motif] ?? ''],
     ['Reste à charge estimé', sim && sim.full ? '0 € (financement à 100 %)' : sim && typeof sim.reste === 'number' ? eur(sim.reste) : ''],
