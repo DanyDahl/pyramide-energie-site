@@ -781,6 +781,11 @@ a.ccard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:
  .nlf .btn{width:100%}.nl .who{width:100%}.nl .who label{flex:1;justify-content:center}
  .fcta .btn{width:100%}
 }
+/* correctifs : chiffres clés sur mobile, case de consentement */
+.kf b{white-space:normal;overflow-wrap:break-word}
+@media(max-width:760px){.kf div{display:block}.kf span{margin-top:4px}}
+.nl .cs{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;line-height:1.5}
+.nl .cs input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--green);cursor:pointer}
   </style>
 <main class="page">
 <nav class="wrap crumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Les flash de la rénovation</li></ol></nav>
