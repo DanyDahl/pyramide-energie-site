@@ -35,7 +35,7 @@ supabase/schema.sql     Tables à créer dans Supabase
 | Nom | Rôle |
 |---|---|
 | `SUPABASE_URL` | Adresse du projet Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | Clé serveur Supabase. Secrète : jamais dans le code ni dans un message. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé secrète Supabase (`sb_secret_…` ou ancienne clé `service_role`). Jamais dans le code ni dans un message. |
 
 Sans ces variables, le site fonctionne, mais l'envoi des formulaires affiche un message d'erreur invitant à appeler.
 

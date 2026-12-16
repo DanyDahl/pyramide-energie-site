@@ -12,7 +12,8 @@ export async function insert(table: string, row: Record<string, unknown>): Promi
     method: 'POST',
     headers: {
       apikey: key!,
-      Authorization: `Bearer ${key}`,
+      // Anciennes clés « service_role » (JWT) : à transmettre aussi en Authorization. Nouvelles clés « sb_secret_… » : apikey suffit.
+      ...(key!.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}),
       'Content-Type': 'application/json',
       Prefer: 'return=minimal',
     },
