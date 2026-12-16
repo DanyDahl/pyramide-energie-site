@@ -132,8 +132,9 @@ h3.sep{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .simbox .rr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;background:#fff;border-radius:14px;padding:10px 14px}
 .simbox .rr span{font-weight:600;font-size:14.5px;color:var(--ink)}.simbox .rr small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}.simbox .rr b{font:700 20px Poppins,sans-serif;color:var(--blue);white-space:nowrap}
 .simbox .sbn{margin:10px 0 0;font-size:12.5px;color:#56656C}
+.simbox>.sbt strong.sm{white-space:normal;overflow-wrap:anywhere;font-size:20px;line-height:1.25}
 .chip.inc{font-variant-numeric:tabular-nums}.none2{margin:0;font-size:14px;color:var(--mute)}
-@media(max-width:560px){.simbox{padding:14px}.simbox>.sbt strong{font-size:30px}.simbox ul li{font-size:12.5px;padding:5px 9px}}
+@media(max-width:560px){.simbox{padding:14px}.simbox>.sbt strong{font-size:30px}.simbox>.sbt strong.sm{font-size:18px}.simbox ul li{font-size:12.5px;padding:5px 9px}}
 .from{display:flex;gap:10px;align-items:center;background:var(--green-l);border-radius:14px;padding:12px 14px;font-size:14px;color:#2F4A08;margin:-6px 0 18px}.from svg{width:18px;height:18px;flex:none}
 
 /* ---------- confirmation ---------- */
@@ -315,7 +316,7 @@ function simBox(S){
   const amount = S.total > 0
     ? `<div class="sbt"><small>Aides estimées${trav ? ' · ' + esc(trav) : ''}</small><strong>${eur(S.total)}</strong></div>
        ${S.full ? `<div class="rz">${I(IC.chk)}<span><b>Votre pompe à chaleur pourrait être financée à 100 %</b>Reste à charge estimé : 0 €</span></div>`
-         : S.reste != null ? `<div class="rr"><span>Reste à charge estimé<small>sur un devis type de ${eur(S.devis || 13000)} TTC</small></span><b>${eur(S.reste)}</b></div>` : ''}`
+         : S.reste != null ? `<div class="rr"><span>Reste à charge estimé<small>sur un devis type de ${eur(S.devis || 12200)} TTC</small></span><b>${eur(S.reste)}</b></div>` : ''}`
     : `<div class="sbt"><small>${esc(trav || 'Votre projet')}</small><strong class="sm">Un conseiller étudie votre situation</strong></div>`;
   return `<div class="simbox"><span class="sbk">${I(IC.calc)}${S.estimation ? 'Votre estimation' : 'Votre simulation'}</span>${amount}
     <ul>${it.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
