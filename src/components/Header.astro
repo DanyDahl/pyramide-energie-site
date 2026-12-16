@@ -20,7 +20,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
       <div class="it"><a class="lk" href="/" aria-current={current('home')}>Accueil</a></div>
 
       <div class="it">
-        <button class="lk" type="button" aria-expanded="false" aria-current={current('sol')}>Rénovation énergétique<Icon name="cv" class="cv" /></button>
+        <button class="lk" type="button" aria-expanded="false" aria-current={current('sol')}>Nos travaux<Icon name="cv" class="cv" /></button>
         <div class="mega sol">
           {SOLUTIONS.map(({ group, items, more }) => (
             <div class="col">
@@ -81,7 +81,7 @@ const current = (key: Section) => (key === section ? 'page' : undefined);
     <div class="db">
       <a class="solo" href="/">Accueil</a>
       <details open={section === 'sol'}>
-        <summary>Rénovation énergétique<Icon name="cv" /></summary>
+        <summary>Nos travaux<Icon name="cv" /></summary>
         <div class="dl">
           {SOLUTIONS.map(({ group, items, more }) => (
             <>

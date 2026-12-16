@@ -901,7 +901,7 @@ const perM2 = Math.floor(AID.cee.H1 * AID.prix / 100) / 10; // € par m², foye
 const AIDE = () => `<div class="aides"><div class="calc"><div class="lbl">Les aides pour cette solution</div>${URG()}
     <div class="r"><span class="op"></span><span class="nm">Prime énergie (CEE)<small>par m² d'isolant posé</small></span><span class="up">jusqu'à</span><b>${String(perM2).replace('.', ',')} €/m²</b></div>
     <div class="per">Soit environ 2 200 € pour 100 m² de murs isolés, plus une TVA réduite à 5,5 %.</div></div>
-  <div class="cta"><a class="btn b-green" href="/simulateur?produit=${PAGE === 'hub' ? 'ite' : PAGE}">Calculer mes aides</a><a class="btn b-wline" href="/#fin">Être contacté</a></div>
+  <div class="cta"><a class="btn b-green" href="/simulateur?produit=${PAGE === 'hub' ? 'ite' : PAGE}">Estimer mes aides</a><a class="btn b-wline" href="/projet">Parlons de votre projet</a></div>
   <p class="note">Montant maximal pour un foyer aux revenus modestes ou très modestes, logement de plus de 2 ans dans les zones climatiques les plus froides. Le même barème s'applique par l'extérieur et par l'intérieur. La prime est déduite directement de notre offre. Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>`;
 /* ---------- rendu ---------- */
 const cardHTML = s => `<article class="card" data-id="${s.id}"><div class="ph"><img src="${s.img}" srcset="${s.img.replace('.webp','-800.webp')} 800w, ${s.img.replace('.webp','-1200.webp')} 1200w, ${s.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}" loading="eager"></div>

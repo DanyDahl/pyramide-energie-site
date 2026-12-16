@@ -810,7 +810,7 @@ document.getElementById('chapters').innerHTML = `<section class="ch" id="${PAGE}
   <div class="aides"><div class="calc"><div class="lbl">Les financements pour cette solution</div>${URG()}
     ${D.aid.lines.map(([l, sub, v]) => `<div class="r"><span class="op"></span><span class="nm">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="up">jusqu'à</span><b>${esc(v)}</b></div>`).join('')}
     <div class="per">${esc(D.aid.per)}</div></div>
-    <div class="cta">${D.sim ? `<a class="btn b-green" href="/simulateur?produit=${D.sim}">Calculer mes aides</a>` : ''}<a class="btn ${D.sim ? 'b-wline' : 'b-green'}" href="/#fin">Être contacté</a><a class="btn b-wline" href="/financements">Tous les financements</a></div>
+    <div class="cta">${D.sim ? `<a class="btn b-green" href="/simulateur?produit=${D.sim}">Estimer mes aides</a>` : ''}<a class="btn ${D.sim ? 'b-wline' : 'b-green'}" href="/projet">Parlons de votre projet</a><a class="btn b-wline" href="/financements">Tous les financements</a></div>
     <p class="note">${esc(D.aid.note)} Montant estimatif : seul un conseiller Pyramide Énergie peut confirmer vos aides réelles, après un échange sur votre projet.</p></div>
 </div></section>`;
 document.getElementById('cards').innerHTML = SOL.filter(s => s.id !== PAGE).map(s => `<article class="card"><div class="ph"><img src="${s.img}" srcset="${s.img.replace('.webp','-800.webp')} 800w, ${s.img.replace('.webp','-1200.webp')} 1200w, ${s.img} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(s.name)}" loading="lazy"></div><div class="tx"><h2><a class="cover" href="${s.url}">${s.name}</a></h2><p>${esc(s.p)}</p><span class="go">Découvrir la solution →</span></div></article>`).join('');

@@ -178,6 +178,7 @@ h3.sep{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
   .recap{break-inside:avoid}.print-head{display:flex!important}
 }
 .print-head{display:none;justify-content:space-between;align-items:center;margin-bottom:18px}.print-head img{height:44px}
+.chips .chip{max-width:100%;white-space:normal;text-align:left}
   </style>
 <main>
 <section class="wrap phero">
@@ -220,7 +221,7 @@ const IC = {
 };
 const TRAV = [['pac-air-eau','Pompe à chaleur air/eau','pac','Remplacer une chaudière'],['pac-air-air','Pompe à chaleur air/air','clim','Chauffer et rafraîchir'],['ballon','Chauffe-eau thermodynamique','ballon','L\'eau chaude'],
   ['murs','Isolation des murs','mur','Extérieur ou intérieur'],['combles','Isolation des combles','toit','Perdus ou aménagés'],['plancher','Isolation du plancher bas','sol','Garage, sous-sol'],
-  ['vmc','Ventilation (VMC)','vmc','Simple ou double flux'],['fenetres','Fenêtres','win','Remplacement'],['interieur','Travaux intérieurs','brush','Cuisine, salle de bain…']];
+  ['vmc','Ventilation (VMC)','vmc','Simple ou double flux'],['fenetres','Fenêtres','win','Remplacement'],['interieur','Rénovation intérieure','brush','Second œuvre, salle de bain…']];
 const NSP = ['nsp','Je ne sais pas encore','quest','Un conseiller m\'aide à choisir'];
 const FAM = [['Chauffage et eau chaude',['pac-air-eau','pac-air-air','ballon']],['Isolation',['murs','combles','plancher']],['Ventilation et fenêtres',['vmc','fenetres']],['Autres projets',['interieur','nsp']]];
 const RQ = '<span class="req" title="Obligatoire" aria-label="obligatoire">*</span>';
@@ -230,9 +231,18 @@ const STATUT = [['po','Propriétaire, j\'y habite'],['pb','Propriétaire, je le 
 const AGE = [['lt2','Moins de 2 ans'],['mid','2 à 15 ans'],['gt15','Plus de 15 ans'],['nsp','Je ne sais pas']];
 const CHAUF = [['gaz','Chaudière gaz'],['fioul','Chaudière fioul'],['elec','Électrique'],['bois','Bois'],['pac','Pompe à chaleur'],['autre','Autre']];
 const DPE = [['A','#009A50'],['B','#4FB548'],['C','#B5D06A'],['D','#F2E600'],['E','#F2B200'],['F','#EB7A2E'],['G','#D7221F']];
+/* Rénovation intérieure : recueil de besoin spécifique */
+const PROFIL = [['part','Particulier'],['copro','Copropriété ou syndic'],['bailleur','Bailleur social'],['invest','Propriétaire bailleur ou investisseur'],['pro','Professionnel (local)']];
+const BIEN = [['maison','Maison','maison'],['appart','Appartement','appart'],['immeuble','Immeuble (parties communes)','appart'],['local','Local professionnel','appart']];
+const INT_TRAV = [['complete','Rénovation complète'],['sdb','Salle de bain'],['cuisine','Cuisine'],['sols','Sols'],['murs','Murs et peinture'],['platre','Plâtrerie, cloisons, faux plafonds'],['macon','Maçonnerie'],['communs','Parties communes'],['autre','Autre']];
+const OCCUP = [['occupe','Occupé pendant les travaux'],['vide','Vide pendant les travaux']];
+const BUDGET = [['lt10','Moins de 10 000 €'],['10-30','10 000 à 30 000 €'],['30-60','30 000 à 60 000 €'],['gt60','Plus de 60 000 €'],['nsp','Je ne sais pas']];
+const DOCS = [['plans','J\'ai des plans'],['photos','J\'ai des photos'],['proj','Projection visuelle souhaitée'],['memoire','Mémoire technique (AG, appel d\'offres)']];
+const hasInt = () => F.travaux.includes('interieur');
+const onlyInt = () => F.travaux.length > 0 && F.travaux.every(v => v === 'interieur');
 const CRE = [['matin','Le matin'],['midi','Le midi'],['aprem','L\'après-midi'],['soir','En fin de journée']];
 const L = (arr, v) => (arr.find(x => x[0] === v) || [, v])[1];
-const F = {travaux: [], prio: [], creneau: [], personnes: 2};
+const F = {travaux: [], prio: [], creneau: [], personnes: 2, intTrav: [], docs: []};
 // Pré-remplissage : page d'origine ou simulation
 {
   const t = new URLSearchParams(location.search).get('travaux'), map = {ite:'murs', iti:'murs', chauffage:'', murs:'murs'};
@@ -323,13 +333,27 @@ function simBox(S){
     <p class="sbn">Estimation sous réserve d'éligibilité : seul un conseiller Pyramide Énergie peut confirmer le montant réel de vos aides.</p>
     <button type="button" class="sbe" id="sbe">Modifier ou compléter mes informations</button></div>`;
 }
+function intBlock(head){
+  return `${head ? '<h2>Parlez-nous de votre projet.</h2><p class="hint">Commençons par vos travaux intérieurs, puis quelques questions sur votre logement pour estimer vos aides.</p>' : ''}
+    <h3${head ? ' style="margin-top:0"' : ''}>Quels travaux intérieurs ?${RQ}</h3><p class="hint" style="margin-top:-6px">Plusieurs choix possibles.</p>${chips('intTrav', INT_TRAV, true)}
+    <div class="fields" style="margin-top:22px"><div class="fd"><label for="sfi">Surface concernée <em>(environ, facultatif)</em></label><div class="unit"><input id="sfi" type="number" inputmode="numeric" min="1" max="100000" value="${esc(F.surfInt || '')}" placeholder="60"><span>m²</span></div></div></div>
+    <h3>Pendant les travaux, le bien sera <em class="opt-l">(facultatif)</em></h3>${chips('occup', OCCUP)}
+    <h3>Budget envisagé <em class="opt-l">(facultatif)</em></h3>${chips('budget', BUDGET)}
+    <h3>Pour préparer votre projet <em class="opt-l">(facultatif)</em></h3>${chips('docs', DOCS, true)}`;
+}
 function body(){
   if (cur === 0) return `<span class="num">Étape 1 sur 3</span><h2>Quels travaux envisagez-vous ?${RQ}</h2><p class="hint">Plusieurs choix possibles. Vous hésitez encore ? Un conseiller vous aide à choisir.</p>
     ${F.sim ? `<div class="from">${I(IC.calc)}Nous avons repris les réponses de votre simulation. Vous pouvez les compléter.</div>` : ''}
     ${FAM.map(([t, ids]) => `<h4 class="fam">${t}</h4><div class="tiles">${ids.map(v => { const x = v === 'nsp' ? NSP : TRAV.find(y => y[0] === v); return tile('travaux', x[0], x[1], x[2], x[3], F.travaux.includes(v)); }).join('')}</div>`).join('')}
     <h3>Quand souhaitez-vous réaliser vos travaux ? <em class="opt-l">(facultatif)</em></h3>${chips('delai', DELAI)}
     <div class="fd full" style="margin-top:20px"><label for="pr">Dites-nous en plus <em>(facultatif)</em></label><textarea id="pr" placeholder="Par exemple : ma chaudière a 20 ans, les chambres à l'étage sont froides…">${esc(F.precisions || '')}</textarea></div>`;
-  if (cur === 1) return `<span class="num">Étape 2 sur 3</span><h2>Parlez-nous de votre logement.</h2><p class="hint">Quelques repères suffisent : le conseiller affinera avec vous.</p><h3 style="margin-top:0">Type de logement${RQ}</h3>
+  if (cur === 1 && onlyInt()) return `<span class="num">Étape 2 sur 3</span><h2>Parlez-nous de votre projet.</h2><p class="hint">Ces informations nous permettent de préparer la visite technique et votre devis, envoyé sous 72 h.</p>
+    <h3 style="margin-top:0">Vous êtes${RQ}</h3>${chips('profil', PROFIL)}
+    <h3>Type de bien${RQ}</h3><div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${BIEN.map(([v, l, ic]) => tile('bien', v, l, ic, '', F.bien === v, 1)).join('')}</div>
+    <div class="fields" style="margin-top:22px"><div class="fd"><label for="cp5">Code postal du bien${RQ}</label><input id="cp5" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(F.cp || '')}" placeholder="95400"><span class="err">Indiquez un code postal à 5 chiffres.</span></div>
+      <div class="fd"><label for="cp6">Commune</label><input id="cp6" autocomplete="address-level2" value="${esc(F.commune || '')}" placeholder="Remplie avec le code postal"><select id="cp6s" hidden aria-label="Choisissez votre commune"></select></div></div>
+    ${intBlock()}`;
+  if (cur === 1) return `<span class="num">Étape 2 sur 3</span>${hasInt() ? intBlock(true) + '<h3 class="sep">Votre logement</h3>' : '<h2>Parlez-nous de votre logement.</h2>'}<p class="hint">Quelques repères suffisent : le conseiller affinera avec vous.</p><h3 style="margin-top:0">Type de logement${RQ}</h3>
     <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${tile('logement','maison','Une maison','maison','',F.logement === 'maison',1)}${tile('logement','appart','Un appartement','appart','',F.logement === 'appart',1)}</div>
     <div class="fields" style="margin-top:22px"><div class="fd"><label for="cp5">Code postal du logement${RQ}</label><input id="cp5" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(F.cp || '')}" placeholder="95400"><span class="err">Indiquez un code postal à 5 chiffres.</span></div>
       <div class="fd"><label for="cp6">Commune</label><input id="cp6" autocomplete="address-level2" value="${esc(F.commune || '')}" placeholder="Remplie avec le code postal"><select id="cp6s" hidden aria-label="Choisissez votre commune"></select></div></div>
@@ -356,10 +380,12 @@ function body(){
 }
 function valid(){
   if (cur === 0) return F.travaux.length > 0;
-  if (cur === 1) return !!F.logement && /^\d{5}$/.test(F.cp || '') && !!F.cat;
+  if (cur === 1 && onlyInt()) return !!F.profil && !!F.bien && /^\d{5}$/.test(F.cp || '') && F.intTrav.length > 0;
+  if (cur === 1) return !!F.logement && /^\d{5}$/.test(F.cp || '') && !!F.cat && (!hasInt() || F.intTrav.length > 0);
   return true;
 }
 function render(){
+  STEPS[1].t = onlyInt() ? 'Votre projet' : 'Votre logement';
   const c = $('card');
   if (cur > LAST) return done();
   c.innerHTML = `<div class="bar"><i style="width:${(cur + (cur ? .5 : .15)) / STEPS.length * 100}%"></i></div><div class="st${dir < 0 ? ' rev' : ''}">${body()}</div>
@@ -373,9 +399,10 @@ function live(){
   const rows = [
     [0, 'Travaux', F.travaux.map(v => v === 'nsp' ? 'À définir' : L(TRAV, v)).join(', ') + (F.precisions ? ' · « ' + F.precisions.slice(0, 60) + (F.precisions.length > 60 ? '…' : '') + ' »' : '')],
     [0, 'Délai', F.delai && L(DELAI, F.delai)],
-    [1, 'Logement', j(F.logement && (F.logement === 'maison' ? 'Maison' : 'Appartement'), F.statut && L(STATUT, F.statut), F.age && F.age !== 'nsp' && L(AGE, F.age), F.surface && F.surface + ' m²')],
+    [1, 'Rénovation intérieure', hasInt() ? j(F.profil && L(PROFIL, F.profil), F.bien && L(BIEN, F.bien), F.intTrav.map(v => L(INT_TRAV, v)).join(', '), F.surfInt && F.surfInt + ' m²', F.budget && L(BUDGET, F.budget)) : ''],
+    [1, 'Logement', !onlyInt() && j(F.logement && (F.logement === 'maison' ? 'Maison' : 'Appartement'), F.statut && L(STATUT, F.statut), F.age && F.age !== 'nsp' && L(AGE, F.age), F.surface && F.surface + ' m²')],
     [1, 'Chauffage', F.chauffage && L(CHAUF, F.chauffage)],
-    [1, 'Foyer', cur > 1 || F.cat ? j(F.personnes + ' pers.', F.cat && 'revenus ' + L(CAT, F.cat).toLowerCase()) : ''],
+    [1, 'Foyer', !onlyInt() && (cur > 1 || F.cat) ? j(F.personnes + ' pers.', F.cat && 'revenus ' + L(CAT, F.cat).toLowerCase()) : ''],
     [2, 'Contact', j([F.prenom, F.nom].filter(Boolean).join(' '), F.tel, F.email, [F.cp, F.commune].filter(Boolean).join(' '), F.creneau.length && 'rappel ' + F.creneau.map(v => L(CRE, v).toLowerCase()).join(', '))],
   ].filter(r => r[2]);
   $('live').innerHTML = rows.length ? `<dl>${rows.map(([st, t, v]) => `<div class="${st < cur ? 'go' : ''}" ${st < cur ? `data-go="${st}" role="button" tabindex="0" title="Modifier"` : ''}><dt>${t}</dt><dd title="${esc(v)}">${esc(v)}</dd>${st < cur ? '<i aria-hidden="true">✎</i>' : ''}</div>`).join('')}</dl>` : '<p class="none">Vos choix apparaîtront ici au fil des étapes.</p>';
@@ -384,7 +411,7 @@ function live(){
 function readFields(){
   const v = id => ($(id) || {}).value;
   if (cur === 0) F.precisions = v('pr') || '';
-  if (cur === 1) Object.assign(F, {surface: v('sf') ? +v('sf') : '', cp: (v('cp5') || '').trim(), commune: (v('cp6') || '').trim()});
+  if (cur === 1) Object.assign(F, {surface: v('sf') ? +v('sf') : (onlyInt() ? '' : F.surface), surfInt: v('sfi') ? +v('sfi') : '', cp: (v('cp5') || '').trim(), commune: (v('cp6') || '').trim()});
   if (cur === LAST) Object.assign(F, {prenom: v('cp1').trim(), nom: v('cp2').trim(), tel: v('cp3').trim(), email: v('cp4').trim(), ok: $('ok').checked});
 }
 function bind(){
@@ -460,7 +487,8 @@ const ref = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); r
 function fiche(){
   return {ref: ref(), cree: new Date().toISOString(), statut: 'nouveau', source: F.sim ? 'simulateur' : (document.referrer ? 'site' : 'direct'),
     travaux: F.travaux, precisions: F.precisions || '', prio: F.prio, delai: F.delai || '', logement: F.logement || '', occupant: F.statut || '', age: F.age || '', surface: F.surface || '', chauffage: F.chauffage || '', dpe: F.dpe || '',
-    personnes: F.personnes, categorie: F.cat || '', rfr: F.rfr || '', prenom: F.prenom, nom: F.nom, tel: F.tel, email: F.email, cp: F.cp, commune: F.commune, creneau: F.creneau, motif: F.sim?.motif || '', simulation: F.sim || estimation()};
+    personnes: F.personnes, categorie: F.cat || '', rfr: F.rfr || '', prenom: F.prenom, nom: F.nom, tel: F.tel, email: F.email, cp: F.cp, commune: F.commune, creneau: F.creneau, motif: F.sim?.motif || '', simulation: F.sim || estimation(),
+    interieur: hasInt() ? {profil: F.profil || '', bien: F.bien || '', travaux: F.intTrav, surface: F.surfInt || '', occupation: F.occup || '', budget: F.budget || '', documents: F.docs} : null};
 }
 let saved = null;
 async function send(){

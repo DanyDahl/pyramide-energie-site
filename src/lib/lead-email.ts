@@ -5,7 +5,7 @@ const LABELS: Record<string, Record<string, string>> = {
   travaux: {
     'pac-air-eau': 'Pompe à chaleur air/eau', 'pac-air-air': 'Pompe à chaleur air/air', ballon: 'Chauffe-eau thermodynamique',
     murs: 'Isolation des murs', combles: 'Isolation des combles', plancher: 'Isolation du plancher bas', vmc: 'Ventilation (VMC)',
-    fenetres: 'Fenêtres', interieur: 'Travaux intérieurs', nsp: 'À définir avec un conseiller',
+    fenetres: 'Fenêtres', interieur: 'Rénovation intérieure', nsp: 'À définir avec un conseiller',
   },
   prio: { factures: 'Réduire les factures', chaud: 'Plus chaud l\'hiver', frais: 'Plus frais l\'été', panne: 'Équipement ancien ou en panne', valeur: 'Valoriser la maison', air: 'Air plus sain', bruit: 'Moins de bruit' },
   delai: { asap: 'Dès que possible', '3m': 'Dans les 3 mois', '6m': 'Dans les 6 mois', info: 'Se renseigne' },
@@ -13,6 +13,12 @@ const LABELS: Record<string, Record<string, string>> = {
   age: { lt2: 'Moins de 2 ans', mid: '2 à 15 ans', gt15: 'Plus de 15 ans', nsp: 'Ne sait pas' },
   chauffage: { gaz: 'Chaudière gaz', fioul: 'Chaudière fioul', elec: 'Électrique', bois: 'Bois', pac: 'Pompe à chaleur', autre: 'Autre' },
   categorie: { tm: 'Très modestes', m: 'Modestes', i: 'Intermédiaires', s: 'Supérieurs', nsp: 'Non communiqués' },
+  profil: { part: 'Particulier', copro: 'Copropriété ou syndic', bailleur: 'Bailleur social', invest: 'Propriétaire bailleur ou investisseur', pro: 'Professionnel (local)' },
+  bien: { maison: 'Maison', appart: 'Appartement', immeuble: 'Immeuble (parties communes)', local: 'Local professionnel' },
+  intTrav: { complete: 'Rénovation complète', sdb: 'Salle de bain', cuisine: 'Cuisine', sols: 'Sols', murs: 'Murs et peinture', platre: 'Plâtrerie, cloisons, faux plafonds', macon: 'Maçonnerie', communs: 'Parties communes', autre: 'Autre' },
+  occup: { occupe: 'Occupé pendant les travaux', vide: 'Vide pendant les travaux' },
+  budget: { lt10: 'Moins de 10 000 €', '10-30': '10 000 à 30 000 €', '30-60': '30 000 à 60 000 €', gt60: 'Plus de 60 000 €', nsp: 'Ne sait pas' },
+  docs: { plans: 'A des plans', photos: 'A des photos', proj: 'Souhaite une projection visuelle', memoire: 'Besoin d\'un mémoire technique' },
   creneau: { matin: 'le matin', midi: 'le midi', aprem: 'l\'après-midi', soir: 'en fin de journée' },
 };
 const label = (k: string, v: unknown) => LABELS[k]?.[String(v)] ?? String(v ?? '');
@@ -21,6 +27,7 @@ const eur = (n: number) => new Intl.NumberFormat('fr-FR').format(Math.round(n)) 
 
 export function leadEmail(f: Record<string, any>) {
   const sim = f.simulation && typeof f.simulation === 'object' ? f.simulation : null;
+  const ri = f.interieur && typeof f.interieur === 'object' ? f.interieur : null;
   const travaux = list('travaux', f.travaux) || 'Non précisé';
   const rows: [string, string][] = [
     ['Téléphone', f.tel],
@@ -29,6 +36,12 @@ export function leadEmail(f: Record<string, any>) {
     ['Adresse', [f.cp, f.commune].filter(Boolean).join(' ')],
     ['Travaux', travaux],
     ['Délai', label('delai', f.delai)],
+    ['Demandeur', ri ? label('profil', ri.profil) : ''],
+    ['Bien', ri ? [label('bien', ri.bien), ri.surface && `${ri.surface} m² concernés`].filter(Boolean).join(' · ') : ''],
+    ['Travaux intérieurs', ri ? list('intTrav', ri.travaux) : ''],
+    ['Pendant les travaux', ri ? label('occup', ri.occupation) : ''],
+    ['Budget envisagé', ri ? label('budget', ri.budget) : ''],
+    ['Préparation', ri ? list('docs', ri.documents) : ''],
     ['Priorités', list('prio', f.prio)],
     ['Logement', [f.logement === 'maison' ? 'Maison' : f.logement === 'appart' ? 'Appartement' : '', f.surface && `${f.surface} m²`, label('age', f.age)].filter(Boolean).join(' · ')],
     ['Occupation', label('occupant', f.occupant)],
