@@ -1,6 +1,8 @@
 // Reçoit une fiche projet (formulaire « Parlons de votre projet ») et l'enregistre dans Supabase.
 import type { APIRoute } from 'astro';
 import { insert, json, clean } from '../../lib/supabase';
+import { mailReady, sendMail } from '../../lib/mail';
+import { leadEmail } from '../../lib/lead-email';
 
 export const prerender = false;
 
@@ -36,9 +38,18 @@ export const POST: APIRoute = async ({ request }) => {
       fiche: f, // fiche complète, pour le conseiller
       source: clean(request.headers.get('referer'), 300),
     });
-    return json({ ok: true });
   } catch (e) {
     console.error(e);
     return json({ ok: false, error: "L'enregistrement a échoué." }, 500);
   }
+
+  // Alerte e-mail au service projet. La demande est déjà enregistrée : un échec d'envoi ne bloque pas le visiteur.
+  if (mailReady) {
+    try {
+      await sendMail(leadEmail({ ...f, prenom, nom, tel }));
+    } catch (e) {
+      console.error('Alerte e-mail non envoyée', e);
+    }
+  }
+  return json({ ok: true });
 };
